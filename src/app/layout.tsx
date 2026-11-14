@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'Mouhib Fahem — Élève Ingénieur en Génie Informatique | ENICarthage',
-  description: 'Portfolio officiel de Mouhib Fahem, élève ingénieur en Génie Informatique à l\'ENICarthage (Dernière année) et Délégué Général des Étudiants. Développeur full-stack (Next.js, Node.js, Spring Boot), certifié CCNA et AWS Cloud Foundations. Recherche un stage PFE dès février 2027.',
+  description: 'Portfolio officiel de Mouhib Fahem, élève ingénieur en Génie Informatique à l\'ENICarthage (Dernière année) et Délégué Général des Étudiants. Développeur full-stack (Next.js, Node.js, Spring Boot), certifié NVIDIA en IA générative, CCNA et AWS Cloud. Recherche un stage PFE dès février 2027.',
   applicationName: 'Mouhib Fahem',
   appleWebApp: {
     title: 'Mouhib Fahem',
@@ -34,6 +34,13 @@ export const metadata: Metadata = {
     'Java',
     'Spring Boot 3',
     'Next.js',
+    'React',
+    'Node.js',
+    'Prisma ORM',
+    'PostgreSQL',
+    'IA Générative',
+    'Modèles de diffusion',
+    'NVIDIA Deep Learning Institute',
     'Sage 100 SaaS',
     'Clickovate',
     'EniGov',
@@ -153,6 +160,9 @@ const structuredDataGraph = {
         'Spring Boot 3',
         'Prisma ORM',
         'PostgreSQL',
+        'IA Générative',
+        'Modèles de Diffusion',
+        'Deep Learning',
         'Sage 100 SaaS Migration',
         'Cisco CCNA Networking',
         'AWS Cloud',
@@ -160,6 +170,7 @@ const structuredDataGraph = {
         'Cybersecurity',
       ],
       'hasCredential': [
+        ['Generative AI with Diffusion Models', 'NVIDIA Deep Learning Institute', 'https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw'],
         ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco', 'https://www.credly.com/badges/d3c2c599-a13b-4135-9858-9597f3bcd8bc/public_url'],
         ['AWS Academy Graduate - Cloud Foundations', 'Amazon Web Services', 'https://www.credly.com/badges/0f3b35a5-7f1d-41c4-a795-bfcca85dbe39/public_url'],
         ['Python Essentials 1', 'Cisco', 'https://www.credly.com/badges/24d3526c-105d-42b2-8c10-83ed6dab4816/public_url'],

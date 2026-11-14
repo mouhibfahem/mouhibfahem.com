@@ -27,16 +27,22 @@ function VerifyLink({ cert }: { cert: Certification }) {
   if (!cert.verifyUrl) {
     return <span className="text-[11px] font-medium text-gray-500">Certificat disponible sur demande</span>;
   }
+  const label = cert.verifyUrl.includes('nvidia')
+    ? 'Vérifier sur NVIDIA'
+    : cert.verifyUrl.includes('credly')
+    ? 'Vérifier sur Credly'
+    : 'Vérifier le certificat';
+
   return (
     <a
       href={cert.verifyUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Vérifier ${cert.title} sur Credly`}
+      aria-label={`Vérifier ${cert.title}`}
       className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
     >
       <BadgeCheck className="w-3.5 h-3.5" />
-      Vérifier sur Credly
+      {label}
       <ArrowUpRight className="w-3 h-3" />
     </a>
   );
@@ -72,12 +78,12 @@ export default function CertificationsSection() {
             Certifications <span className="text-gold-gradient">Vérifiées</span>
           </motion.h2>
           <p className="text-gray-400 text-xs sm:text-base mt-3">
-            {certificationsData.length} certifications — Cisco, AWS, Python Institute et GitHub. Chaque badge est vérifiable publiquement.
+            {certificationsData.length} certifications — NVIDIA Deep Learning Institute, Cisco, AWS, Python Institute et GitHub. Chaque certification est vérifiable publiquement.
           </p>
         </div>
 
         {/* Featured credentials */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-5 sm:mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 mb-5 sm:mb-6">
           {featured.map((cert, idx) => (
             <motion.div
               key={cert.id}

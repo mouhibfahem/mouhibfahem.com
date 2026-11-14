@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Download, Mail, Linkedin, Github, Code, ShieldCheck, Cloud, BadgeCheck, ArrowRight, MapPin } from 'lucide-react';
+import { Download, Mail, Linkedin, Github, Code, ShieldCheck, Cloud, BadgeCheck, ArrowRight, MapPin, Sparkles } from 'lucide-react';
 import { personalData } from '@/data/portfolioData';
 
 const socials = [
@@ -79,7 +79,7 @@ export default function HeroSection() {
             >
               Développeur <span className="text-white font-medium">full-stack</span> — Next.js, React, Node.js, Prisma, PostgreSQL et Spring Boot.
               Stage chez Clickovate <span className="text-gold-300 font-semibold">évalué 19/20</span>, plateforme EniGov
-              {' '}<span className="text-gold-300 font-semibold">en production</span>, certifié <span className="text-white font-medium">CCNA</span> et <span className="text-white font-medium">AWS Cloud Foundations</span>.
+              {' '}<span className="text-gold-300 font-semibold">en production</span>, certifié <span className="text-white font-medium">NVIDIA (IA Générative)</span>, <span className="text-white font-medium">CCNA</span> et <span className="text-white font-medium">AWS Cloud</span>.
             </motion.p>
 
             {/* CTAs */}
@@ -205,6 +205,15 @@ export default function HeroSection() {
               >
                 <Cloud className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-400" />
                 <span>AWS Cloud</span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 5, 0] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
+                className="absolute -bottom-3 right-2 sm:-bottom-4 sm:right-2 z-30 glass-card px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-gold-400/40 text-[10px] sm:text-xs font-semibold text-emerald-300 shadow-lg flex items-center gap-1.5"
+              >
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
+                <span>IA Générative NVIDIA</span>
               </motion.div>
             </div>
           </motion.div>

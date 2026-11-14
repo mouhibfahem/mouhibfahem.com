@@ -30,6 +30,8 @@ export interface ExperienceItem {
   bullets: string[];
   current?: boolean;
   score?: string;
+  docUrl?: string;
+  docLabel?: string;
 }
 
 export interface SkillCategory {
@@ -78,22 +80,22 @@ export const personalData = {
   availability: "Recherche un stage PFE — à partir de février 2027, 4 mois minimum, en présentiel",
   cvPath: "/CV_Mouhib_Fahem.pdf",
   status: "Option Génie Informatique — ENICarthage",
-  currentFocus: "Développement Full-Stack (Next.js · React · Node.js · Prisma · PostgreSQL · Spring Boot), Cloud AWS & Réseaux CCNA",
+  currentFocus: "Développement Full-Stack (Next.js · React · Node.js · Prisma · PostgreSQL · Spring Boot), IA Générative (Diffusion Models certifié NVIDIA), Cloud AWS & Réseaux CCNA",
   specializationPills: [
     "Délégué Général ENICarthage",
     "Next.js & Node.js Full-Stack",
     "Java & Spring Boot 3",
     "Prisma ORM & PostgreSQL",
-    "Migration SaaS & Sage 100",
+    "IA Générative NVIDIA (Diffusion)",
     "Réseaux CCNA Cisco",
     "AWS Cloud Foundations",
     "Docker & DevOps Workflows"
   ],
-  bio: "Mouhib Fahem est élève ingénieur en dernière année de Génie Informatique à l'ENICarthage (ENICar) et Délégué Général des Étudiants de l'école. Issu d'un cycle préparatoire scientifique (MP) à la Faculté des Sciences de Monastir (FSM), il s'est spécialisé en génie logiciel moderne (Next.js, React, Node.js, Spring Boot 3, PostgreSQL, Docker, Réseaux CCNA). Fort de réalisations concrètes en entreprise — comme la migration du logiciel Sage 100 vers une plateforme SaaS en ligne lors de son stage chez Clickovate (évalué 19/20) —, il maîtrise l'ensemble de la chaîne de valeur du développement logiciel. Il est certifié CCNA (Switching, Routing & Wireless Essentials) et AWS Academy Cloud Foundations, et recherche un stage de fin d'études (PFE) à partir de février 2027.",
+  bio: "Mouhib Fahem est élève ingénieur en dernière année de Génie Informatique à l'École Nationale d'Ingénieurs de Carthage (ENICarthage) et Délégué Général des Étudiants de l'école (membre du Conseil Scientifique). Issu du cycle préparatoire scientifique (MP) à la Faculté des Sciences de Monastir (FSM), il s'est spécialisé en développement full-stack moderne (Next.js, React, Node.js, Prisma, PostgreSQL, Spring Boot 3), complété par une expertise en IA générative (modèles de diffusion certifié NVIDIA DLI), en Cloud AWS et en réseaux d'entreprise (CCNA). Fort de réalisations concrètes en entreprise — notamment la migration du logiciel Sage 100 Comptabilité vers une plateforme SaaS en ligne lors de son stage chez Clickovate (évalué 19/20) — et porteur de la plateforme EniGov déployée en production (enigov.tn), il recherche un stage de fin d'études (PFE) d'au moins 4 mois à partir de février 2027 en présentiel.",
   highlights: [
     { label: "Formation Ingénieur", value: "Dernière année", description: "ENICarthage (Promo 2027)" },
     { label: "Dernier Stage", value: "Note 19/20", description: "Clickovate — SaaS Sage 100" },
-    { label: "Certifications", value: "8 badges", description: "CCNA, AWS, Python — vérifiés Credly" },
+    { label: "Certifications", value: "9 certifs", description: "NVIDIA, CCNA, AWS, Python, GitHub" },
     { label: "En production", value: "enigov.tn", description: "Plateforme EniGov déployée" },
   ]
 };
@@ -101,19 +103,19 @@ export const personalData = {
 export const techLogosData: TechLogo[] = [
   { name: "Next.js", category: "Full-Stack" },
   { name: "Node.js & Express", category: "Backend" },
-  { name: "Prisma ORM", category: "Database" },
+  { name: "Prisma ORM", category: "ORM" },
   { name: "PostgreSQL", category: "Database" },
-  { name: "Java (POO / Spring)", category: "Backend" },
   { name: "Spring Boot 3", category: "Framework" },
+  { name: "Java (POO / Spring)", category: "Backend" },
+  { name: "IA Générative (Diffusion)", category: "IA / NVIDIA" },
   { name: "TypeScript", category: "Language" },
   { name: "React", category: "Frontend" },
-  { name: "Tailwind CSS", category: "Frontend" },
   { name: "Oracle Database", category: "Database" },
-  { name: "Docker", category: "DevOps" },
   { name: "AWS Cloud", category: "Cloud" },
   { name: "CCNA Cisco", category: "Networking" },
+  { name: "Docker", category: "DevOps" },
+  { name: "Android (Java/Retrofit)", category: "Mobile" },
   { name: "Git & GitHub", category: "DevOps" },
-  { name: "Android (Java)", category: "Mobile" },
   { name: "Python", category: "AI / Data" },
   { name: "C / C++", category: "Systems" },
 ];
@@ -151,66 +153,65 @@ export const projectsData: Project[] = [
     category: "Web",
     badgeType: "Featured",
     year: "2026",
-    description: "Conception et développement full-stack d'une plateforme web SaaS remplaçant le logiciel desktop Sage 100 Comptabilité pour les cabinets. Réalisé lors du stage chez Clickovate et évalué 19/20.",
+    description: "Conception et développement full-stack d'une plateforme web SaaS remplaçant le logiciel desktop Sage 100 Comptabilité pour les cabinets et entreprises. Réalisé lors du stage chez Clickovate et évalué 19/20 avec félicitations.",
     detailedPoints: [
-      "Backend REST sous Node.js & Express.js avec Prisma ORM sur base PostgreSQL.",
-      "Frontend réactif sous Next.js, React et Tailwind CSS avec prototype Figma (responsive & multi-rôles).",
-      "Reproduction fidèle de la logique métier Sage 100 : Plan comptable tunisien, journaux, écritures et gestion multi-dossiers clients.",
-      "Génération automatique des états financiers en temps réel : Grand-Livre, Balance générale et Report à nouveau des soldes.",
-      "Sécurité renforcée : Authentification JWT, hachage BCrypt, Helmet, rate-limiting et vérification par email."
+      "Développement de bout en bout des modules comptables : plan comptable, journaux, écritures, comptes, tiers, Grand-Livre, Balance générale et Report à Nouveau.",
+      "Backend API REST sous Node.js & Express avec Prisma ORM sur base de données PostgreSQL.",
+      "Frontend réactif sous Next.js, React et Tailwind CSS avec prototype Figma et design multi-rôles.",
+      "Mise en place de la gestion des accès multi-rôles et de la sécurité renforcée (JWT, BCrypt, Helmet, rate-limiting).",
+      "Évalué 19/20 par l'entreprise avec félicitations pour la rigueur d'implémentation et la fiabilité."
     ],
-    tags: ["Next.js", "Node.js", "Express", "Prisma ORM", "PostgreSQL", "Tailwind CSS", "Sage 100"],
+    tags: ["Next.js", "React", "Node.js", "Express", "Prisma ORM", "PostgreSQL", "Tailwind CSS", "Sage 100"],
   },
 
   {
     id: "enigov",
     title: "EniGov",
-    subtitle: "Plateforme Web de Gouvernance Étudiante",
+    subtitle: "Plateforme Web de Gouvernance Étudiante Déployée en Production",
     category: "Web",
     badgeType: "Featured",
     year: "2026",
-    description: "Plateforme web officielle de gouvernance pour la communauté de l'ENICarthage. Développée en équipe et déployée en production sur enigov.tn, permettant la gestion centralisée des réclamations étudiantes, la communication et le suivi des demandes.",
+    description: "Conception, développement et déploiement en production d'une plateforme web dédiée à la gouvernance étudiante à l'ENICarthage. Accessible sur enigov.tn, elle centralise les réclamations étudiantes, la communication et le suivi des requêtes avec l'administration.",
     detailedPoints: [
-      "Conception et développement full-stack réactif et sécurisé.",
-      "Gestion des réclamations étudiantes, communication avec l'administration et suivi des demandes.",
-      "Déploiement en production avec nom de domaine dédié (enigov.tn)."
+      "Conception et développement full-stack réactif et ergonomique pour plus de 800 étudiants.",
+      "Gestion centralisée des réclamations étudiantes, communication directe et suivi transparent des demandes.",
+      "Déploiement en production avec nom de domaine dédié (enigov.tn) et utilisation active par la communauté étudiante."
     ],
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Production"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Production", "enigov.tn"],
     liveUrl: "https://enigov.tn",
   },
-    {
+  {
     id: "scoutini",
     title: "Scoutini Platform",
     subtitle: "Plateforme de Détection & Recrutement de Talents Footballistiques",
     category: "Web",
     badgeType: "Featured",
     year: "2026",
-    description: "Plateforme SaaS full-stack innovante connectant les jeunes talents du football en Tunisie avec les recruteurs, clubs et académies via des cartes de compétences FIFA-like et des vidéos d'essais.",
+    description: "Plateforme SaaS full-stack pour jeunes joueurs, scouts, clubs et académies. Gestion complète des profils, évaluation des compétences techniques via radars FIFA-like et hébergement de vidéos d'essais.",
     detailedPoints: [
-      "Architecture Full-Stack découplée : Frontend réactif sous React / Vite & Backend API REST sous Node.js / Express.",
-      "Modélisation relationnelle robuste avec Prisma ORM & base PostgreSQL (gestion des utilisateurs multi-rôles : Joueurs, Scouts, Clubs, Académies).",
-      "Profils joueurs numériques enrichis : métriques de performance radar (vitesse, technique, physique, passe, tirs) et statistiques de matchs.",
-      "Intégration de séquences vidéo d'essais (Highlight Clips) et filtres de recherche multicritères par région, âge et poste.",
-      "Système de recrutement direct : profils certifiés Scouts, demandes d'essais directes (Trial Requests) et gestion des favoris."
+      "Architecture Full-Stack moderne : Frontend réactif sous React / Vite et Backend API REST sous Node.js / Express.",
+      "Modélisation relationnelle avec Prisma ORM & PostgreSQL pour la gestion multi-rôles (Joueurs, Scouts, Clubs, Académies).",
+      "Profils joueurs numériques enrichis : métriques de performance radar (vitesse, technique, physique, passes, tirs).",
+      "Intégration de séquences vidéo d'essais (Highlights) et filtres de recherche multicritères par région, âge et poste."
     ],
     tags: ["React", "Node.js", "Express", "Prisma ORM", "PostgreSQL", "Tailwind CSS", "Vite", "JWT"],
-    liveUrl: "https://scoutini.vercel.app/",
+    liveUrl: "https://scoutini.vercel.app",
   },
   {
     id: "bengodelivery",
     title: "BengoDelivery",
-    subtitle: "Système Mobile & Backend de Supervision des Livraisons",
+    subtitle: "Application Mobile de Supervision de Livraisons & API Backend",
     category: "Mobile",
     badgeType: "Featured",
     year: "2026",
-    description: "Solution d'ingénierie logicielle basée sur une architecture client-serveur 3-Tiers : application Android (Java/XML, Retrofit), API REST Spring Boot 3.2 sécurisée par JWT/BCrypt, base Oracle et notifications Push temps réel FCM.",
+    description: "Solution d'ingénierie logicielle basée sur une architecture 3 couches : application Android native (Retrofit), API REST Spring Boot 3 sécurisée par JWT et BCrypt, base Oracle et notifications push Firebase Cloud Messaging.",
     detailedPoints: [
-      "Architecture 3-Tiers découplée : Client Android (Retrofit) + Microservices API REST + Base Oracle.",
-      "Sécurité industrielle : Authentification JWT, hachage BCrypt et gestion des sessions.",
-      "Dualité d'expérience utilisateur selon les rôles (contrôleur et livreur).",
-      "Notifications push en temps réel via Firebase Cloud Messaging (FCM)."
+      "Architecture 3 couches : Client mobile Android (Java/XML, Retrofit) + API REST Spring Boot 3 + Base de données Oracle.",
+      "Sécurité industrielle : Authentification stateless JWT, hachage BCrypt et gestion des autorisations.",
+      "Deux parcours dédiés selon le rôle utilisateur (contrôleur et livreur).",
+      "Système de notifications push en temps réel via Firebase Cloud Messaging (FCM)."
     ],
-    tags: ["Android (Java)", "Spring Boot 3", "Oracle DB", "JWT", "BCrypt", "Firebase FCM", "Retrofit"],
+    tags: ["Android (Java)", "Retrofit", "Spring Boot 3", "Oracle DB", "JWT", "BCrypt", "Firebase FCM"],
   },
   {
     id: "minierp",
@@ -219,41 +220,41 @@ export const projectsData: Project[] = [
     category: "Java/Systèmes",
     badgeType: "Académique",
     year: "2025",
-    description: "Application d'entreprise complète pour la gestion des clients, stocks et commandes. Conception Orientée Objet avancée garantissant modularité et réutilisabilité.",
+    description: "Application d'entreprise complète pour la gestion des clients, commandes et articles. Conception Orientée Objet (POO) avancée garantissant modularité et réutilisabilité.",
     detailedPoints: [
-      "Application stricte des principes POO et des Design Patterns d'architecture.",
-      "Module de facturation, gestion de stock temps réel et historique des commandes.",
-      "Structures de données sur-mesure et persistance des transactions."
+      "Application stricte des principes POO, encapsulation et Design Patterns d'architecture.",
+      "Gestion des clients, commandes, catalogue d'articles et calcul des factures.",
+      "Persistance des transactions et modélisation modulaire du domaine métier."
     ],
     tags: ["Java", "POO", "Design Patterns", "Data Structures", "Architecture Modulaire"],
   },
   {
     id: "gl-uml",
-    title: "Spécification & Modélisation Système (GL & UML)",
-    subtitle: "Ingénierie des Besoins & Diagrammes UML",
+    title: "Modélisation Système & Spécifications (GL / UML)",
+    subtitle: "Ingénierie des Besoins & Conception Formelle UML",
     category: "Architecture/UML",
     badgeType: "Académique",
     year: "2025",
-    description: "Analyse des besoins complexes d'un système d'information industriel, rédaction du cahier des charges rigoureux et modélisation complète sous norme UML.",
+    description: "Analyse des besoins complexes d'un système d'information, rédaction du cahier des charges et modélisation complète sous norme UML (cas d'utilisation, classes, séquences).",
     detailedPoints: [
-      "Élaboration des diagrammes UML : Cas d'utilisation, Classes, Séquences, États-Transitions.",
-      "Spécifications fonctionnelles et non-fonctionnelles selon les normes du Génie Logiciel.",
-      "Définition des scénarios nominaux et d'exception."
+      "Diagrammes de cas d'utilisation, diagrammes de classes et diagrammes de séquences détaillés.",
+      "Spécifications fonctionnelles et non-fonctionnelles selon les standards du Génie Logiciel.",
+      "Modélisation des architectures logicielles et définition des scénarios nominaux et d'exception."
     ],
-    tags: ["UML", "Génie Logiciel", "Diagrammes de Séquence", "Spécifications Systèmes"],
+    tags: ["UML", "Génie Logiciel", "Diagrammes de Séquence", "Diagrammes de Classes", "Spécifications"],
   },
   {
     id: "cpp-algos",
-    title: "Programmation Avancée C / C++",
-    subtitle: "Algorithmique & Optimisation Bas Niveau",
+    title: "Algorithmes & Structures de Données (C / C++)",
+    subtitle: "Programmation Bas Niveau & Optimisation Algorithmique",
     category: "Algorithmique",
     badgeType: "Académique",
     year: "2024 - 2025",
-    description: "Implémentation d'algorithmes complexes et de structures de données optimisées pour la résolution de problèmes informatiques à haute performance.",
+    description: "Implémentation d'algorithmes avancés et de structures de données optimisées en C et C++ avec gestion manuelle de la mémoire et analyse de complexité.",
     detailedPoints: [
-      "Gestion manuelle et sécurisée de la mémoire (pointeurs, allocations dynamiques).",
-      "Implémentation d'arbres, graphes, tables de hachage et algorithmes de tri/recherche.",
-      "Analyse asymptotique de complexité spatiale et temporelle (Big-O)."
+      "Gestion manuelle rigoureuse de la mémoire (pointeurs, allocations dynamiques, gestion des fuites mémoire).",
+      "Implémentation d'arbres binaires, graphes, tables de hachage, piles, files et algorithmes de tri/recherche.",
+      "Analyse asymptotique de complexité temporelle et spatiale (notation Grand O)."
     ],
     tags: ["C", "C++", "Pointeurs & Mémoire", "Graphes & Arbres", "Algorithmique Avancée"],
   }
@@ -264,121 +265,152 @@ export const experienceData: ExperienceItem[] = [
     id: "clickovate",
     period: "Juin 2026 – Août 2026",
     role: "Stagiaire Développeur Full-Stack",
-    organization: "Clickovate (Agence de Développement Web & Mobile)",
+    organization: "Clickovate",
     type: "Stage",
     current: false,
     score: "19 / 20",
     bullets: [
-      "Conception et développement full-stack d'une plateforme web SaaS de comptabilité en ligne remplaçant le logiciel desktop Sage 100.",
-      "Architecture backend sous Node.js / Express.js avec Prisma ORM et base de données PostgreSQL.",
-      "Frontend sous Next.js, React et Tailwind CSS avec interface responsive multi-rôles (Admin, Comptable, Client, Agent).",
-      "Implémentation de la logique métier comptable tunisienne : Plan comptable, journaux, écritures, Grand-Livre, Balance générale et Report à nouveau automatique des soldes.",
-      "Sécurité renforcée (JWT, BCrypt, Helmet, verifications d'email) — Évalué 19/20 par l'entreprise avec félicitations."
+      "Conception et développement d'une plateforme SaaS de comptabilité destinée à remplacer le logiciel Sage 100 Comptabilité.",
+      "Développement des modules comptables : plan comptable, journaux, écritures, comptes, tiers, Grand-Livre, Balance générale et Report à Nouveau.",
+      "Développement front-end (Next.js, React) et back-end (Node.js, Express, Prisma, PostgreSQL) de bout en bout.",
+      "Mise en place de la gestion des accès multi-rôles et de la sécurité renforcée de la plateforme.",
+      "Stage évalué 19/20 par l'entreprise avec félicitations pour la rigueur technique et la complétude des livrables."
     ]
   },
   {
     id: "delegue-general",
     period: "2024 – Présent",
     role: "Délégué Général des Étudiants",
-    organization: "ENICarthage",
+    organization: "ENICarthage (École Nationale d'Ingénieurs de Carthage)",
     type: "Associatif",
     current: true,
+    docUrl: "https://drive.google.com/file/d/1dnqszncYW9vSiAsofi-zd8RPCSqCVxdP/view",
+    docLabel: "Attestation de remerciements",
     bullets: [
-      "Représentant officiel et porte-parole des élèves ingénieurs auprès de la Direction de l'ENICarthage.",
-      "Coordination académique, médiation pédagogique et résolution des problématiques de promotion.",
-      "Membre du Conseil Scientifique de l'école.",
-      "Organisation des assemblées et gestion de la stratégie de communication interne."
+      "Représentation officielle de 800 étudiants auprès de l'administration et de la direction de l'ENICarthage.",
+      "Membre du Conseil Scientifique de l'école (récompensé par une attestation officielle de remerciements).",
+      "Initiative et réalisation d'EniGov (enigov.tn), utilisée par les étudiants pour la résolution de problématiques académiques.",
+      "Pilotage et coordination des délégués de classe de l'ensemble des filières, en binôme avec la déléguée générale adjointe."
     ]
   },
   {
     id: "microsoft-tech-club",
-    period: "2024 – Présent",
+    period: "2024 – 2026",
     role: "Secrétaire Général",
     organization: "Microsoft Tech Club ENICarthage",
     type: "Associatif",
-    current: true,
+    current: false,
     bullets: [
-      "Pilotage stratégique et organisation de hackathons, conférences et workshops technologiques.",
-      "Gestion de l'équipe bureau, planification des formations techniques et gestion des partenariats."
+      "Organisation d'événements technologiques, hackathons et formations techniques pour les élèves ingénieurs.",
+      "Coordination d'équipe, planification des plannings de formation et gestion logistique."
     ]
   },
   {
     id: "tunisie-telecom",
     period: "Juillet 2025",
-    role: "Stagiaire Ingénieur Réseau",
+    role: "Stagiaire Réseau & Télécom",
     organization: "Tunisie Telecom",
     type: "Stage",
     bullets: [
-      "Diagnostic et résolution des dérangements du réseau de télécommunication d'entreprise.",
-      "Suivi et cartographie des réclamations clients à travers le système d'information géographique (GIS).",
-      "Intervention terrain aux côtés des équipes d'infrastructure télécom (RG, SR, PC, Fibre Optique)."
+      "Traitement des dérangements réseau et suivi des réclamations clients avec les équipes techniques.",
+      "Découverte des infrastructures télécom (RG, SR, PC, fibre optique)."
     ]
   }
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
+    category: "Backend & Frameworks",
+    iconName: "Layers",
+    skills: [
+      { name: "Node.js", level: "Avancé" },
+      { name: "Express.js", level: "Avancé" },
+      { name: "Spring Boot 3", level: "Avancé" },
+      { name: "JPA / JDBC", level: "Maîtrisé" },
+      { name: "Prisma ORM", level: "Avancé" },
+      { name: "API REST", level: "Avancé" },
+      { name: "JWT / BCrypt", level: "Avancé" }
+    ]
+  },
+  {
+    category: "Frontend & Mobile",
+    iconName: "Code2",
+    skills: [
+      { name: "React", level: "Avancé" },
+      { name: "Next.js", level: "Avancé" },
+      { name: "TypeScript / JS", level: "Avancé" },
+      { name: "HTML5 / CSS3", level: "Avancé" },
+      { name: "Angular", level: "Intermédiaire" },
+      { name: "Android (Java/XML)", level: "Maîtrisé" },
+      { name: "Retrofit & FCM", level: "Maîtrisé" }
+    ]
+  },
+  {
+    category: "IA & Deep Learning",
+    iconName: "Sparkles",
+    skills: [
+      { name: "Modèles de diffusion", level: "Certifié NVIDIA" },
+      { name: "IA Générative", level: "Certifié NVIDIA" },
+      { name: "Deep Learning", level: "Pratique" },
+      { name: "Python", level: "Certifié PE1 & PE2" },
+      { name: "Data Science", level: "Certifié Cisco" }
+    ]
+  },
+  {
     category: "Langages de Programmation",
     iconName: "Code2",
     skills: [
-      { name: "TypeScript / JavaScript", level: "Avancé" },
-      { name: "Java (POO, Spring Boot, JDBC)", level: "Avancé" },
+      { name: "Java (POO, Spring)", level: "Avancé" },
+      { name: "Python", level: "Certifié" },
+      { name: "TypeScript / JS", level: "Avancé" },
       { name: "SQL", level: "Avancé" },
-      { name: "Python", level: "Certifié PE1 & PE2" },
-      { name: "C / C++", level: "Maîtrisé" },
-      { name: "HTML5 / CSS3", level: "Avancé" }
+      { name: "C / C++", level: "Maîtrisé" }
     ]
   },
   {
-    category: "Frameworks & Outils DevOps",
-    iconName: "Layers",
-    skills: [
-      { name: "Next.js & React", level: "Avancé" },
-      { name: "Node.js & Express", level: "Avancé" },
-      { name: "Spring Boot 3", level: "Avancé" },
-      { name: "Prisma ORM", level: "Avancé" },
-      { name: "Angular", level: "Intermédiaire" },
-      { name: "Android (Java/XML)", level: "Maîtrisé" },
-      { name: "Docker", level: "Intermédiaire" },
-      { name: "AWS Cloud (Foundations)", level: "Certifié" },
-      { name: "Git & GitHub Workflows", level: "Avancé" },
-      { name: "Maven / VS Code / Figma", level: "Maîtrisé" }
-    ]
-  },
-  {
-    category: "Bases de Données & Data",
+    category: "Bases de Données",
     iconName: "Database",
     skills: [
       { name: "PostgreSQL", level: "Avancé" },
       { name: "Oracle Database", level: "Avancé" },
       { name: "MySQL", level: "Avancé" },
-      { name: "MongoDB (NoSQL)", level: "Intermédiaire" },
+      { name: "MongoDB", level: "Intermédiaire" },
       { name: "SQLite", level: "Maîtrisé" }
     ]
   },
   {
-    category: "Réseaux & Infrastructures (CCNA)",
+    category: "Réseaux & Sécurité (CCNA)",
     iconName: "Network",
     skills: [
-      { name: "TCP/IP, IPv4 & IPv6", level: "Solide" },
-      { name: "Switching & Routing Dynamique", level: "Solide" },
-      { name: "VLAN & Inter-VLAN Routing", level: "Solide" },
-      { name: "Protocols STP & OSPF", level: "Maîtrisé" },
-      { name: "Wireless Networks & DHCP", level: "Maîtrisé" },
-      { name: "Sécurité NAT & ACLs", level: "Maîtrisé" },
-      { name: "Fondamentaux Cybersécurité & IoT", level: "Certifié" }
+      { name: "TCP/IP, IPv4 & IPv6", level: "CCNA SRWE" },
+      { name: "VLAN & Inter-VLAN", level: "CCNA SRWE" },
+      { name: "STP & OSPF Routing", level: "CCNA SRWE" },
+      { name: "DHCP, NAT & ACLs", level: "CCNA SRWE" },
+      { name: "Wireless Networks", level: "CCNA SRWE" },
+      { name: "Cybersécurité & IoT", level: "Certifié Cisco" }
     ]
   },
   {
-    category: "Génie Logiciel & Soft Skills",
+    category: "Outils & DevOps",
     iconName: "Cpu",
     skills: [
-      { name: "Architectures SaaS & Full-Stack", level: "Expert" },
-      { name: "Programmation Orientée Objet (POO)", level: "Expert" },
-      { name: "API REST & Sécurité JWT", level: "Avancé" },
-      { name: "Modélisation UML & Design Patterns", level: "Avancé" },
-      { name: "Leadership & Gestion d'Équipe", level: "Expert" },
-      { name: "Communication, Rigueur & Autonomie", level: "Expert" }
+      { name: "Git & GitHub", level: "Avancé" },
+      { name: "Docker", level: "Intermédiaire" },
+      { name: "AWS Cloud", level: "Certifié" },
+      { name: "Maven", level: "Maîtrisé" },
+      { name: "Figma", level: "Maîtrisé" },
+      { name: "VS Code", level: "Avancé" }
+    ]
+  },
+  {
+    category: "Concepts & Génie Logiciel",
+    iconName: "Cpu",
+    skills: [
+      { name: "POO Avancée", level: "Expert" },
+      { name: "Architecture Client-Serveur / SaaS", level: "Expert" },
+      { name: "Modélisation UML", level: "Avancé" },
+      { name: "Génie Logiciel", level: "Avancé" },
+      { name: "Leadership & Gestion d'Équipe", level: "Délégué Général" }
     ]
   }
 ];
@@ -386,6 +418,17 @@ export const skillCategories: SkillCategory[] = [
 const credlyBadge = (id: string) => `https://www.credly.com/badges/${id}/public_url`;
 
 export const certificationsData: Certification[] = [
+  {
+    id: "nvidia-diffusion-models",
+    title: "Generative AI with Diffusion Models",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "Novembre 2026",
+    badgeText: "IA Générative",
+    description: "Fondements et architecture des modèles de diffusion : pipelines de génération d'images, conditionnement de texte, débruitage itératif, échantillonnage et applications d'IA générative.",
+    image: "/badges/nvidia-diffusion-models.svg",
+    verifyUrl: "https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw",
+    featured: true,
+  },
   {
     id: "ccna",
     title: "CCNA : Switching, Routing, and Wireless Essentials",
@@ -465,6 +508,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2024",
     badgeText: "DevOps",
     description: "Gestion de version avec Git, workflows GitHub et pratiques de développement collaboratif.",
+    verifyUrl: "https://www.credly.com/users/mouhib-fahem",
   }
 ];
 

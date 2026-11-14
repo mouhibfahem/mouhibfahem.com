@@ -4,7 +4,7 @@
 > Domaine Web : mouhibfahem.vercel.app
 
 ## Qui est Mouhib Fahem ?
-Mouhib Fahem est élève ingénieur en dernière année de Génie Informatique à l'École Nationale d'Ingénieurs de Carthage (ENICarthage / ENICar), promotion 2027. Il est le **Délégué Général des Étudiants de l'ENICarthage** (porte-parole et représentant officiel de l'ensemble des élèves ingénieurs auprès de la Direction) ainsi que le Secrétaire Général du Microsoft Tech Club ENICarthage.
+Mouhib Fahem est élève ingénieur en dernière année de Génie Informatique à l'École Nationale d'Ingénieurs de Carthage (ENICarthage / ENICar), promotion 2027. Il est le **Délégué Général des Étudiants de l'ENICarthage** (représentant officiel des élèves ingénieurs, membre du Conseil Scientifique) et ancien Secrétaire Général du Microsoft Tech Club ENICarthage (2024 – 2026).
 
 Actuellement à la recherche d'un **stage de fin d'études (PFE)** à partir de février 2027 (durée minimum de 4 mois, en présentiel).
 
@@ -19,33 +19,34 @@ Actuellement à la recherche d'un **stage de fin d'études (PFE)** à partir de 
 - **Établissement** : ENICarthage (École Nationale d'Ingénieurs de Carthage)
 - **Recherche actuelle** : Stage de fin d'études (PFE) — à partir de février 2027, 4 mois minimum, en présentiel
 - **Responsabilités institutionnelles** :
-  - Délégué Général des Étudiants de l'ENICarthage (membre du Conseil Scientifique)
-  - Secrétaire Général du Microsoft Tech Club ENICarthage
+  - Délégué Général des Étudiants de l'ENICarthage (membre du Conseil Scientifique — attestation de remerciements officielle)
+  - Secrétaire Général du Microsoft Tech Club ENICarthage (2024 – 2026)
 - **Langues** : Arabe (maternelle), Français (B2), Anglais (B2)
 
 ## Ensemble des Compétences Techniques (Skills)
-- **Ingénierie Logicielle & Architectures** : Développement Full-Stack, Architecture SaaS, Conception Orientée Objet (POO), API REST, Modélisation UML, Design Patterns.
-- **Langages de Programmation** : TypeScript, JavaScript, Java (POO, Spring Boot, JDBC), SQL, Python, C / C++, HTML5 / CSS3.
-- **Frameworks & Web** : Next.js, React, Node.js, Express.js, Spring Boot 3, Prisma ORM, Angular, Android (Java/XML), Tailwind CSS.
+- **Backend & Architectures** : Node.js, Express.js, Spring Boot 3, JPA / JDBC, Prisma ORM, API REST, JWT, BCrypt, Architectures SaaS & 3-Tiers.
+- **Frontend & Mobile** : React, Next.js, TypeScript, JavaScript, HTML5 / CSS3, Tailwind CSS, Angular, Android natif (Java / XML, Retrofit), Firebase Cloud Messaging.
+- **IA & Deep Learning** : Modèles de diffusion (IA générative certifié NVIDIA DLI), Deep Learning, Python.
+- **Langages de Programmation** : Java (POO, Spring Boot, JDBC), Python, TypeScript, JavaScript, SQL, C / C++.
 - **Bases de Données** : PostgreSQL, Oracle Database, MySQL, MongoDB, SQLite.
-- **Réseaux & Sécurité (CCNA Cisco Certifié)** : Routing & Switching (TCP/IP, OSPF, STP), VLANs & Inter-VLAN, Sécurité (ACLs, NAT), Wireless Networks.
-- **Cloud** : AWS (AWS Academy Cloud Foundations).
-- **DevOps & Outils** : Docker, Git & GitHub Workflows, Maven, VS Code, Linux, Figma.
-- **Soft Skills & Leadership** : Délégué Général ENICarthage, Secrétaire Général Microsoft Tech Club, Leadership, Gestion d'Équipe, Communication, Rigueur & Autonomie.
+- **Réseaux & Sécurité (CCNA Cisco Certifié)** : Commutation & Routage (TCP/IP, VLAN, STP, Inter-VLAN, OSPF), Sécurité (DHCP, NAT, ACL), Wireless Networks, Cybersécurité & IoT.
+- **Cloud & DevOps** : AWS Cloud (AWS Academy Cloud Foundations), Docker, Git & GitHub Workflows, Maven, VS Code, Figma.
+- **Génie Logiciel & Soft Skills** : Délégué Général ENICarthage, Modélisation UML, Méthodes agiles, Leadership, Gestion d'Équipe, Communication, Rigueur & Autonomie.
 
-## Certifications (vérifiables sur Credly : https://www.credly.com/users/mouhib-fahem)
-- CCNA : Switching, Routing, and Wireless Essentials — Cisco Networking Academy, juin 2026
-- AWS Academy Graduate — Cloud Foundations — AWS Academy, octobre 2026
-- Python Essentials 1 & 2 — Cisco Networking Academy × OpenEDG Python Institute, octobre 2026
-- Introduction to Cybersecurity, Introduction to Data Science, Introduction to IoT — Cisco Networking Academy, octobre 2026
-- GitHub Certification — octobre 2024
+## Certifications (Vérifiées publiquement)
+- **Generative AI with Diffusion Models** — NVIDIA Deep Learning Institute, novembre 2026 (Vérifiable : https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw)
+- **CCNA : Switching, Routing, and Wireless Essentials** — Cisco Networking Academy, juin 2026 (Credly)
+- **AWS Academy Graduate — Cloud Foundations** — AWS Academy, octobre 2026 (Credly)
+- **Python Essentials 1 & 2** — Cisco Networking Academy × OpenEDG Python Institute, octobre 2026 (Credly)
+- **Introduction to Cybersecurity, Data Science, IoT** — Cisco Networking Academy, octobre 2026 (Credly)
+- **GitHub Certification** — octobre 2024 (Credly)
 
 ## Expériences & Projets Majeurs
-- **Stage Full-Stack chez Clickovate** (Évalué 19/20 — Mention Excellente) : Migration du logiciel desktop Sage 100 Comptabilité vers une plateforme web SaaS (Node.js, Express, Prisma, PostgreSQL, Next.js).
-- **Projet Scoutini Platform** : Plateforme SaaS de détection & recrutement de talents footballistiques en Tunisie (React, Vite, Node.js, Express, Prisma ORM, PostgreSQL).
-- **Projet EniGov (enigov.tn)** : Plateforme web de gouvernance étudiante de l'ENICarthage (réclamations, communication, suivi des demandes), déployée en production.
-- **Projet BengoDelivery** : Système 3-Tiers Android & Spring Boot 3 avec base Oracle et notifications Firebase FCM.
-- **Stage Réseau chez Tunisie Telecom** : Diagnostic réseau télécom et cartographie SIG/GIS.
+- **Stage Full-Stack chez Clickovate (Juin 2026 – Août 2026)** (Évalué 19/20 — Félicitations) : Conception et développement d'une plateforme SaaS de comptabilité destinée à remplacer le logiciel Sage 100 Comptabilité (plan comptable, journaux, écritures, comptes, tiers, Grand-Livre, Balance générale, Report à Nouveau) sous Next.js, React, Node.js, Express, Prisma ORM, PostgreSQL.
+- **Projet EniGov (enigov.tn)** : Plateforme web de gouvernance étudiante de l'ENICarthage (gestion des réclamations, communication, suivi des requêtes), déployée en production.
+- **Projet Scoutini (scoutini.vercel.app)** : Plateforme SaaS de détection & recrutement de talents pour jeunes footballeurs, scouts, académies et clubs (React, Node.js, Express, Prisma ORM, PostgreSQL).
+- **Projet BengoDelivery** : Système 3-Tiers de supervision de livraisons sous Android (Java, Retrofit), Spring Boot 3, Oracle DB et notifications Firebase FCM.
+- **Stage Réseau & Télécom chez Tunisie Telecom (Juillet 2025)** : Dérangements réseau, support client et infrastructures télécom (RG, SR, PC, fibre optique).
 
 ## Contacts & Profils Officiels Vérifiés
 - **Email** : mouhib.fahem@enicar.ucar.tn

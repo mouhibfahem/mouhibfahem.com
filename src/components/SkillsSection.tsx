@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Cpu, Code2, Layers, Database, Network, Wrench } from 'lucide-react';
+import { Cpu, Code2, Layers, Database, Network, Sparkles } from 'lucide-react';
 import { skillCategories } from '@/data/portfolioData';
 
 const getCategoryIcon = (iconName: string) => {
@@ -14,6 +14,8 @@ const getCategoryIcon = (iconName: string) => {
       return <Database className="w-5 h-5 text-gold-400" />;
     case 'Network':
       return <Network className="w-5 h-5 text-gold-400" />;
+    case 'Sparkles':
+      return <Sparkles className="w-5 h-5 text-gold-400" />;
     default:
       return <Cpu className="w-5 h-5 text-gold-400" />;
   }
