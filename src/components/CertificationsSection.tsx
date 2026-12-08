@@ -65,7 +65,7 @@ export default function CertificationsSection() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border border-gold-400/30 text-xs font-semibold text-gold-300 uppercase tracking-widest mb-4"
           >
             <Award className="w-3.5 h-3.5" />
-            <span>04. Certifications & Langues</span>
+            <span>Certifications &amp; Langues</span>
           </motion.div>
 
           <motion.h2
@@ -91,7 +91,7 @@ export default function CertificationsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.12 }}
-              className="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden group border-gold-400/30 hover:border-gold-400/60"
+              className="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden group hover:border-gold-400/60"
             >
               <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold-400/10 blur-3xl pointer-events-none" />
               <div className="relative flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">

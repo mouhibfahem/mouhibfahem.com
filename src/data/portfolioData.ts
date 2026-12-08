@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Web' | 'Mobile' | 'Java/Systèmes' | 'Architecture/UML' | 'Algorithmique';
+  category: 'Web' | 'Mobile' | 'Cybersécurité' | 'Java/Systèmes' | 'Architecture/UML' | 'Algorithmique';
   badgeType: 'Featured' | 'Académique' | 'Production';
   year: string;
   description: string;
@@ -74,24 +74,24 @@ export const personalData = {
   phone: "+216 24 640 474",
   location: "Tunis, Tunisie",
   linkedin: "https://www.linkedin.com/in/mouhib-fahem-17a1b4342/",
-  linkedinDisplay: "linkedin.com/in/mouhib-fahem",
+  linkedinDisplay: "linkedin.com/in/mouhib-fahem-17a1b4342",
   github: "https://github.com/mouhibfahem",
   credly: "https://www.credly.com/users/mouhib-fahem",
   availability: "Recherche un stage PFE — à partir de février 2027, 4 mois minimum, en présentiel",
   cvPath: "/CV_Mouhib_Fahem.pdf",
   status: "Option Génie Informatique — ENICarthage",
-  currentFocus: "Développement Full-Stack (Next.js · React · Node.js · Prisma · PostgreSQL · Spring Boot), IA Générative (Diffusion Models certifié NVIDIA), Cloud AWS & Réseaux CCNA",
+  currentFocus: "Développement Full-Stack (Next.js · React · Node.js · Spring Boot) · Cybersécurité & SOC (Suricata · Wazuh · Splunk · MITRE) · Cloud AWS · Réseaux CCNA · IA générative (NVIDIA)",
   specializationPills: [
     "Délégué Général ENICarthage",
-    "Next.js & Node.js Full-Stack",
-    "Java & Spring Boot 3",
-    "Prisma ORM & PostgreSQL",
-    "IA Générative NVIDIA (Diffusion)",
+    "Full-Stack Next.js & Node.js",
+    "Spring Boot 3 & Java",
+    "Cybersécurité & SOC (SIEM)",
     "Réseaux CCNA Cisco",
-    "AWS Cloud Foundations",
-    "Docker & DevOps Workflows"
+    "Cloud AWS Foundations",
+    "IA Générative NVIDIA",
+    "Docker & CI/CD"
   ],
-  bio: "Mouhib Fahem est élève ingénieur en dernière année de Génie Informatique à l'École Nationale d'Ingénieurs de Carthage (ENICarthage) et Délégué Général des Étudiants de l'école (membre du Conseil Scientifique). Issu du cycle préparatoire scientifique (MP) à la Faculté des Sciences de Monastir (FSM), il s'est spécialisé en développement full-stack moderne (Next.js, React, Node.js, Prisma, PostgreSQL, Spring Boot 3), complété par une expertise en IA générative (modèles de diffusion certifié NVIDIA DLI), en Cloud AWS et en réseaux d'entreprise (CCNA). Fort de réalisations concrètes en entreprise — notamment la migration du logiciel Sage 100 Comptabilité vers une plateforme SaaS en ligne lors de son stage chez Clickovate (évalué 19/20) — et porteur de la plateforme EniGov déployée en production (enigov.tn), il recherche un stage de fin d'études (PFE) d'au moins 4 mois à partir de février 2027 en présentiel.",
+  bio: "Élève ingénieur en dernière année de Génie Informatique à l'ENICarthage et Délégué Général des Étudiants, orienté développement full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences complémentaires en cybersécurité & SOC, cloud et IA générative. Stage noté 19/20 chez Clickovate (migration de Sage 100 Comptabilité vers une plateforme SaaS) et porteur d'EniGov, déployée en production sur enigov.tn et utilisée par plus de 800 étudiants. À la recherche d'un stage de fin d'études (PFE) d'au moins 4 mois à partir de février 2027.",
   highlights: [
     { label: "Formation Ingénieur", value: "Dernière année", description: "ENICarthage (Promo 2027)" },
     { label: "Dernier Stage", value: "Note 19/20", description: "Clickovate — SaaS Sage 100" },
@@ -155,7 +155,7 @@ export const projectsData: Project[] = [
     year: "2026",
     description: "Conception et développement full-stack d'une plateforme web SaaS remplaçant le logiciel desktop Sage 100 Comptabilité pour les cabinets et entreprises. Réalisé lors du stage chez Clickovate et évalué 19/20 avec félicitations.",
     detailedPoints: [
-      "Développement de bout en bout des modules comptables : plan comptable, journaux, écritures, comptes, tiers, Grand-Livre, Balance générale et Report à Nouveau.",
+      "Développement de bout en bout des modules comptables cœur de la plateforme (plan comptable, journaux, écritures, Grand-Livre, balances).",
       "Backend API REST sous Node.js & Express avec Prisma ORM sur base de données PostgreSQL.",
       "Frontend réactif sous Next.js, React et Tailwind CSS avec prototype Figma et design multi-rôles.",
       "Mise en place de la gestion des accès multi-rôles et de la sécurité renforcée (JWT, BCrypt, Helmet, rate-limiting).",
@@ -196,6 +196,37 @@ export const projectsData: Project[] = [
     ],
     tags: ["React", "Node.js", "Express", "Prisma ORM", "PostgreSQL", "Tailwind CSS", "Vite", "JWT"],
     liveUrl: "https://scoutini.vercel.app",
+  },
+  {
+    id: "soc-lab",
+    title: "SOC de Laboratoire",
+    subtitle: "Détection & Réponse aux Intrusions (Blue Team)",
+    category: "Cybersécurité",
+    badgeType: "Featured",
+    year: "2026",
+    description: "Chaîne SOC complète de détection d'intrusions déployée sur 6 machines virtuelles réparties en 2 réseaux isolés. Projet de cybersécurité réalisé en équipe de 4.",
+    detailedPoints: [
+      "Déploiement d'une chaîne SOC complète : NIDS (Suricata, Zeek), HIDS (Wazuh), SIEM (Splunk) et tableaux de bord Grafana.",
+      "Règles de détection personnalisées (Wazuh) et corrélation réseau + hôte dans Splunk : 5 alertes, 3 tableaux de bord (20 panneaux).",
+      "Scénarios d'attaque simulés (Kali) mappés sur MITRE ATT&CK, registre de tests et configurations versionnées (Git)."
+    ],
+    tags: ["Suricata", "Zeek", "Wazuh", "Splunk", "Grafana", "MITRE ATT&CK", "Linux", "Git"],
+  },
+  {
+    id: "smart-healthcare",
+    title: "Smart Healthcare",
+    subtitle: "Architecture Orientée Services (SOAP · REST · GraphQL · gRPC)",
+    category: "Web",
+    badgeType: "Featured",
+    year: "2026",
+    description: "Plateforme e-santé intégrant quatre styles de services web dans une architecture orientée services, conteneurisée et déployée en production.",
+    detailedPoints: [
+      "Intégration de 4 styles de services dans une même architecture : SOAP, REST, GraphQL et gRPC.",
+      "25 tests d'intégration automatisés et conteneurisation Docker.",
+      "Déployée en production sur Render."
+    ],
+    tags: ["SOAP", "REST", "GraphQL", "gRPC", "Node.js", "Docker", "Render"],
+    liveUrl: "https://matri-sante.onrender.com",
   },
   {
     id: "bengodelivery",
@@ -271,7 +302,7 @@ export const experienceData: ExperienceItem[] = [
     score: "19 / 20",
     bullets: [
       "Conception et développement d'une plateforme SaaS de comptabilité destinée à remplacer le logiciel Sage 100 Comptabilité.",
-      "Développement des modules comptables : plan comptable, journaux, écritures, comptes, tiers, Grand-Livre, Balance générale et Report à Nouveau.",
+      "Développement des modules comptables cœur de la plateforme (plan comptable, journaux, écritures, Grand-Livre, balances).",
       "Développement front-end (Next.js, React) et back-end (Node.js, Express, Prisma, PostgreSQL) de bout en bout.",
       "Mise en place de la gestion des accès multi-rôles et de la sécurité renforcée de la plateforme.",
       "Stage évalué 19/20 par l'entreprise avec félicitations pour la rigueur technique et la complétude des livrables."
@@ -379,15 +410,27 @@ export const skillCategories: SkillCategory[] = [
     ]
   },
   {
-    category: "Réseaux & Sécurité (CCNA)",
+    category: "Cybersécurité & SOC",
+    iconName: "Shield",
+    skills: [
+      { name: "SOC / Blue Team" },
+      { name: "SIEM — Splunk" },
+      { name: "NIDS — Suricata & Zeek" },
+      { name: "HIDS — Wazuh" },
+      { name: "MITRE ATT&CK" },
+      { name: "Détection d'intrusions" },
+      { name: "Introduction Cybersécurité", level: "Certifié Cisco" }
+    ]
+  },
+  {
+    category: "Réseaux d'entreprise (CCNA)",
     iconName: "Network",
     skills: [
       { name: "TCP/IP, IPv4 & IPv6", level: "CCNA SRWE" },
       { name: "VLAN & Inter-VLAN", level: "CCNA SRWE" },
       { name: "STP & OSPF Routing", level: "CCNA SRWE" },
       { name: "DHCP, NAT & ACLs", level: "CCNA SRWE" },
-      { name: "Wireless Networks", level: "CCNA SRWE" },
-      { name: "Cybersécurité & IoT", level: "Certifié Cisco" }
+      { name: "Wireless Networks", level: "CCNA SRWE" }
     ]
   },
   {

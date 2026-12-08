@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Cpu, Code2, Layers, Database, Network, Sparkles } from 'lucide-react';
+import { Cpu, Code2, Layers, Database, Network, Sparkles, ShieldCheck } from 'lucide-react';
 import { skillCategories } from '@/data/portfolioData';
 
 const getCategoryIcon = (iconName: string) => {
@@ -14,6 +14,8 @@ const getCategoryIcon = (iconName: string) => {
       return <Database className="w-5 h-5 text-gold-400" />;
     case 'Network':
       return <Network className="w-5 h-5 text-gold-400" />;
+    case 'Shield':
+      return <ShieldCheck className="w-5 h-5 text-gold-400" />;
     case 'Sparkles':
       return <Sparkles className="w-5 h-5 text-gold-400" />;
     default:
@@ -35,7 +37,7 @@ export default function SkillsSection() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border border-gold-400/30 text-xs font-semibold text-gold-300 uppercase tracking-widest mb-4"
           >
             <Cpu className="w-3.5 h-3.5" />
-            <span>05. Compétences</span>
+            <span>Compétences</span>
           </motion.div>
 
           <motion.h2

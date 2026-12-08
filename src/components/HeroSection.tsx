@@ -77,9 +77,9 @@ export default function HeroSection() {
               transition={{ duration: 0.7, delay: 0.25 }}
               className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8"
             >
-              Développeur <span className="text-white font-medium">full-stack</span> — Next.js, React, Node.js, Prisma, PostgreSQL et Spring Boot.
+              Développeur <span className="text-white font-medium">full-stack</span> (Next.js, React, Node.js, Spring Boot), avec des compétences complémentaires en <span className="text-white font-medium">cybersécurité &amp; SOC</span>, cloud et IA générative.
               Stage chez Clickovate <span className="text-gold-300 font-semibold">évalué 19/20</span>, plateforme EniGov
-              {' '}<span className="text-gold-300 font-semibold">en production</span>, certifié <span className="text-white font-medium">NVIDIA (IA Générative)</span>, <span className="text-white font-medium">CCNA</span> et <span className="text-white font-medium">AWS Cloud</span>.
+              {' '}<span className="text-gold-300 font-semibold">en production</span>, certifié <span className="text-white font-medium">NVIDIA</span>, <span className="text-white font-medium">CCNA</span> et <span className="text-white font-medium">AWS Cloud</span>.
             </motion.p>
 
             {/* CTAs */}
@@ -162,7 +162,7 @@ export default function HeroSection() {
             <div className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[400px] aspect-[3/4] rounded-3xl p-1 bg-gradient-to-b from-gold-300/50 via-gold-500/25 to-gold-700/10 shadow-gold-glow">
               <div className="w-full h-full rounded-[22px] overflow-hidden relative border border-gold-400/30 group">
                 <img
-                  src="/mouhib.jpg"
+                  src="/mouhib-hero.jpg"
                   alt="Mouhib Fahem - Élève Ingénieur ENICarthage"
                   className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700"
                 />
@@ -195,7 +195,7 @@ export default function HeroSection() {
                 className="absolute top-1/3 right-2 sm:-right-4 z-30 glass-card px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-gold-400/40 text-[10px] sm:text-xs font-semibold text-gray-200 shadow-lg flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-400" />
-                <span>CCNA Cisco</span>
+                <span>Cybersécurité &amp; SOC</span>
               </motion.div>
 
               <motion.div

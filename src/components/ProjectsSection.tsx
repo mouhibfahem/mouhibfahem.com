@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FolderGit2, ExternalLink, Check, Calendar, Info, X } from 'lucide-react';
 import { projectsData, Project } from '@/data/portfolioData';
 
-const categories = ['Tous', 'Web', 'Mobile', 'Java/Systèmes', 'Architecture/UML', 'Algorithmique'];
+const categories = ['Tous', 'Web', 'Cybersécurité', 'Mobile', 'Java/Systèmes', 'Architecture/UML', 'Algorithmique'];
 
 export default function ProjectsSection() {
   const [selectedCategory, setSelectedCategory] = useState('Tous');
@@ -39,7 +39,7 @@ export default function ProjectsSection() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border border-gold-400/30 text-xs font-semibold text-gold-300 uppercase tracking-widest mb-4"
           >
             <FolderGit2 className="w-3.5 h-3.5" />
-            <span>03. Projets</span>
+            <span>Projets</span>
           </motion.div>
 
           <motion.h2

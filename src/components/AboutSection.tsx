@@ -25,7 +25,7 @@ export default function AboutSection() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border border-gold-400/30 text-xs font-semibold text-gold-300 uppercase tracking-widest mb-4"
           >
             <User className="w-3.5 h-3.5" />
-            <span>01. À propos</span>
+            <span>À propos</span>
           </motion.div>
           
           <motion.h2
@@ -90,9 +90,6 @@ export default function AboutSection() {
               <div className="space-y-4 text-gray-300 leading-relaxed font-light text-base">
                 <p>
                   {personalData.bio}
-                </p>
-                <p className="text-gray-400 text-sm">
-                  Issu du cycle préparatoire scientifique et actuellement en dernière année de diplôme d'ingénieur à l'ENICarthage, je combine des fondations mathématiques et algorithmiques avec une spécialisation approfondie en génie logiciel moderne (Spring Boot 3, Next.js, Node.js, Oracle, PostgreSQL, Docker, CCNA).
                 </p>
               </div>
 
