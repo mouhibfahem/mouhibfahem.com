@@ -493,7 +493,7 @@ export const certificationsData: Certification[] = [
     date: "Juin 2026",
     badgeText: "Réseaux",
     description: "Architectures réseau d'entreprise : commutation, VLAN & Inter-VLAN, STP, routage OSPF, DHCP, NAT, ACL et réseaux sans fil.",
-    image: "/badges/ccna-srwe.png",
+    image: "/badges/ccna-srwe.webp",
     verifyUrl: credlyBadge("d3c2c599-a13b-4135-9858-9597f3bcd8bc"),
     featured: true,
   },
@@ -504,7 +504,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2026",
     badgeText: "Cloud",
     description: "Fondamentaux du cloud AWS : services cœur (EC2, S3, VPC, RDS), sécurité, architecture, tarification et support.",
-    image: "/badges/aws-cloud-foundations.png",
+    image: "/badges/aws-cloud-foundations.webp",
     verifyUrl: credlyBadge("0f3b35a5-7f1d-41c4-a795-bfcca85dbe39"),
     featured: true,
   },
@@ -515,7 +515,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2026",
     badgeText: "Programmation",
     description: "Python intermédiaire : modules et packages, exceptions, chaînes, programmation orientée objet et gestion de fichiers.",
-    image: "/badges/python-essentials-2.png",
+    image: "/badges/python-essentials-2.webp",
     verifyUrl: credlyBadge("5f92e95e-7c76-4b1d-89ad-d50f73e0b4a7"),
   },
   {
@@ -525,7 +525,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2026",
     badgeText: "Programmation",
     description: "Bases de la programmation Python : types, opérateurs, contrôle de flux, fonctions, listes, tuples et dictionnaires.",
-    image: "/badges/python-essentials-1.png",
+    image: "/badges/python-essentials-1.webp",
     verifyUrl: credlyBadge("24d3526c-105d-42b2-8c10-83ed6dab4816"),
   },
   {
@@ -535,7 +535,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2026",
     badgeText: "Cybersécurité",
     description: "Menaces, vulnérabilités et attaques courantes, protection des données et des systèmes, bonnes pratiques de sécurité.",
-    image: "/badges/intro-cybersecurity.png",
+    image: "/badges/intro-cybersecurity.webp",
     verifyUrl: credlyBadge("dbec3510-adc7-4829-a308-94db07e99b3a"),
   },
   {
@@ -545,7 +545,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2026",
     badgeText: "Data",
     description: "Cycle de vie de la donnée, analyse et visualisation, et rôle de la data science dans la prise de décision.",
-    image: "/badges/intro-data-science.png",
+    image: "/badges/intro-data-science.webp",
     verifyUrl: credlyBadge("4624f1cb-aaf3-4c20-b5b1-2efd723d215f"),
   },
   {
@@ -555,7 +555,7 @@ export const certificationsData: Certification[] = [
     date: "Octobre 2026",
     badgeText: "IoT",
     description: "Objets connectés, capteurs, transformation numérique et enjeux de sécurité de l'Internet des Objets.",
-    image: "/badges/intro-iot.png",
+    image: "/badges/intro-iot.webp",
     verifyUrl: credlyBadge("fa35c7b4-7d86-4db5-92d9-3b058c6ce2b6"),
   },
   {

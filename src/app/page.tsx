@@ -2,6 +2,8 @@ import LiveFrame from '@/components/LiveFrame';
 import HeroNetwork from '@/components/HeroNetwork';
 import HeroTerminal from '@/components/HeroTerminal';
 import CommandPalette, { PaletteButton } from '@/components/CommandPalette';
+import Logo from '@/components/Logo';
+import KeyboardNav from '@/components/KeyboardNav';
 import PingBadge from '@/components/PingBadge';
 import CodeSkills from '@/components/CodeSkills';
 import StatusBar from '@/components/StatusBar';
@@ -137,7 +139,10 @@ export default function Home() {
 
       <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night/95 backdrop-blur-md">
         <nav className="wrap flex items-center justify-between py-4 text-white">
-          <a href="#" className="text-lg font-semibold tracking-tight">Mouhib Fahem</a>
+          <a href="#" className="group flex items-center gap-3 text-lg font-semibold tracking-tight">
+            <Logo className="h-8 w-8 transition-transform duration-200 group-hover:-rotate-6" />
+            Mouhib Fahem
+          </a>
           <div className="flex items-center gap-6 text-[15px] text-white/70">
             <a href="#enigov" className="hidden transition-colors hover:text-white sm:inline">EniGov</a>
             <a href="#scoutini" className="hidden transition-colors hover:text-white sm:inline">Scoutini</a>
@@ -154,6 +159,7 @@ export default function Home() {
 
       <SectionRail />
       <CommandPalette />
+      <KeyboardNav />
 
       <main id="main">
         {/* Présentation */}
@@ -167,9 +173,9 @@ export default function Home() {
                 </p>
                 <TunisClock />
               </div>
+              {/* Pas d'animation d'entrée sur le nom : c'est l'élément principal, il doit s'afficher tout de suite */}
               <h1
-                className="enter mt-7 text-[clamp(3.75rem,9vw,8.25rem)] font-semibold leading-[0.9] tracking-[-0.04em]"
-                style={{ animationDelay: '60ms' }}
+                className="mt-7 text-[clamp(3.75rem,9vw,8.25rem)] font-semibold leading-[0.9] tracking-[-0.04em]"
               >
                 <span className="outline-text">Mouhib</span>
                 <br />
@@ -311,10 +317,10 @@ export default function Home() {
           <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
             <div className="relative">
               <img
-                src="/mouhibfh.jpg"
+                src="/mouhib-costume.webp"
                 alt="Mouhib Fahem en costume, délégué général des étudiants"
-                width={600}
-                height={750}
+                width={900}
+                height={1200}
                 loading="lazy"
                 className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_15%]"
               />
@@ -392,8 +398,23 @@ export default function Home() {
           <div className="wrap">
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">De Ben Guerdane à Tunis</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
-              Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois commits.
+              Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois sauts.
             </p>
+            <div className="mt-12 overflow-x-auto rounded-xl border border-white/10 bg-[#0B1424] px-5 py-4 font-mono text-[13px] leading-6">
+              <p>
+                <span className="text-sky">~ $ </span>traceroute tunis
+              </p>
+              <p className="text-white/60">traceroute vers tunis (ENICarthage), 3 sauts maximum</p>
+              {route.map((r, i) => (
+                <p key={r.place} className="whitespace-pre text-white/75">
+                  {` ${i + 1}  `}
+                  <span className="text-white">{r.place.toLowerCase().replace(/\s+/g, '-').padEnd(14)}</span>
+                  <span className="text-sky">{r.when.replace(' à ', '-').padEnd(12)}</span>
+                  {r.msg}
+                  {i === route.length - 1 && <span className="text-emerald-400">{'   ✓ destination atteinte'}</span>}
+                </p>
+              ))}
+            </div>
             <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
               <span aria-hidden className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/20 md:left-2 md:right-8 md:top-[7px] md:h-px md:w-auto" />
               {route.map((r, i) => (
@@ -404,14 +425,8 @@ export default function Home() {
                       i === route.length - 1 ? 'border-sky bg-sky shadow-[0_0_0_6px_rgba(122,167,255,0.18)]' : 'border-white bg-night'
                     }`}
                   />
-                  <p className="flex flex-wrap items-center gap-2 font-mono text-[13px] text-white/50">
-                    <span className="text-sky">{r.hash}</span>
-                    {r.msg}
-                    {i === route.length - 1 && (
-                      <span className="rounded border border-sky/50 px-1.5 text-[11px] text-sky">HEAD</span>
-                    )}
-                  </p>
-                  <p className="mt-4 text-4xl font-semibold tracking-tight">{r.place}</p>
+                  <p className="font-mono text-[13px] text-sky">saut {i + 1}</p>
+                  <p className="mt-3 text-4xl font-semibold tracking-tight">{r.place}</p>
                   <p className="mt-2 text-white/60">{r.when}</p>
                   <p className="mt-5 text-lg">{r.what}</p>
                   <p className="mt-1 text-white/60">{r.school}</p>
@@ -545,9 +560,7 @@ export default function Home() {
               <p>© {new Date().getFullYear()} Mouhib Fahem</p>
               <p>{personalData.location}</p>
             </div>
-            <p aria-hidden className="select-none overflow-hidden whitespace-nowrap text-center text-[13.5vw] font-semibold leading-[0.8] tracking-[-0.05em] text-white/[0.05]">
-              Mouhib Fahem
-            </p>
+            <p aria-hidden data-text="Mouhib Fahem" className="wordmark select-none overflow-hidden whitespace-nowrap text-center text-[13.5vw] font-semibold leading-[0.8] tracking-[-0.05em] text-white/[0.05]"></p>
             <StatusBar />
           </footer>
         </section>

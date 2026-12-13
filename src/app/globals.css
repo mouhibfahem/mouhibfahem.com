@@ -153,6 +153,23 @@ h1 {
   animation: palette-in 180ms var(--ease-out);
 }
 
+/* Curseur du logo : clignote doucement au survol */
+.group:hover .logo-caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Décor dessiné en CSS : ignoré par les lecteurs d'écran et les audits de contraste */
+.code-line::before {
+  content: attr(data-n);
+  padding-right: 1rem;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.2);
+  user-select: none;
+}
+.wordmark::before {
+  content: attr(data-text);
+}
+
 /* Entrée unique du haut de page au chargement */
 @keyframes enter {
   from {
@@ -184,7 +201,8 @@ h1 {
   .type-line,
   .caret,
   .flow-dot,
-  .palette-in {
+  .palette-in,
+  .logo-caret {
     animation: none;
   }
   .packets {

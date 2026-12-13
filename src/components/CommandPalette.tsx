@@ -39,6 +39,7 @@ export default function CommandPalette() {
       { label: 'GitHub', hint: 'Lien externe', run: () => open(personalData.github) },
       { label: 'Ouvrir enigov.tn', hint: 'Lien externe', run: () => open('https://enigov.tn') },
       { label: 'Ouvrir scoutini.com', hint: 'Lien externe', run: () => open('https://www.scoutini.com') },
+      { label: 'Raccourcis clavier', hint: 'j  k  g  ?', run: () => window.dispatchEvent(new Event('open-shortcuts')) },
     ],
     [],
   );
@@ -58,7 +59,7 @@ export default function CommandPalette() {
     window.addEventListener('open-palette', onOpen);
     // Message pour les curieux qui ouvrent la console.
     console.log(
-      '%cVous lisez la console ?%c\nOn devrait parler : ' + personalData.email + '\nAstuce : Ctrl+K pour naviguer au clavier.',
+      '%cVous lisez la console ?%c\nOn devrait parler : ' + personalData.email + '\nAstuce : Ctrl+K pour la palette, ? pour les raccourcis clavier.',
       'font: 600 16px system-ui; color: #7AA7FF',
       'font: 13px system-ui; color: inherit',
     );
@@ -145,7 +146,7 @@ export function PaletteButton() {
       type="button"
       onClick={() => window.dispatchEvent(new Event('open-palette'))}
       className="press hidden items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/70 hover:border-white/35 hover:text-white lg:inline-flex"
-      aria-label="Ouvrir la palette de commandes (Ctrl+K)"
+      aria-label="Ctrl K, ouvrir la palette de commandes"
     >
       <svg aria-hidden viewBox="0 0 20 20" className="h-3.5 w-3.5 fill-current">
         <path d="M8.5 3a5.5 5.5 0 0 1 4.38 8.82l3.65 3.65-1.06 1.06-3.65-3.65A5.5 5.5 0 1 1 8.5 3Zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />

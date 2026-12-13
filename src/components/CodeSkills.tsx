@@ -1,11 +1,11 @@
 // Les compétences présentées comme un fichier TypeScript ouvert dans un éditeur.
 type Group = { key: string; items: string[] };
 
-const P = ({ c }: { c: string }) => <span className="text-white/40">{c}</span>;
+const P = ({ c }: { c: string }) => <span className="text-white/55">{c}</span>;
 
 export default function CodeSkills({ groups }: { groups: Group[] }) {
   const lines: React.ReactNode[] = [
-    <span key="c" className="text-white/35">{'// Ce que j’utilise au quotidien, groupé par domaine'}</span>,
+    <span key="c" className="text-white/55">{'// Ce que j’utilise au quotidien, groupé par domaine'}</span>,
     <>
       <span className="text-sky">export const</span> <span className="text-white">mouhib</span> <P c="= {" />
     </>,
@@ -33,12 +33,11 @@ export default function CodeSkills({ groups }: { groups: Group[] }) {
         <span className="border-r border-white/10 border-t-2 border-t-sky bg-[#0B1424] px-4 py-2.5 font-mono text-[13px] text-white/85">
           competences.ts
         </span>
-        <span className="px-4 py-2.5 font-mono text-[13px] text-white/35">projets.md</span>
+        <span className="px-4 py-2.5 font-mono text-[13px] text-white/55">projets.md</span>
       </div>
       <ol className="py-5 font-mono text-[13px] leading-7 sm:text-sm">
         {lines.map((l, i) => (
-          <li key={i} className="grid grid-cols-[3rem_1fr] pr-5">
-            <span aria-hidden className="select-none pr-4 text-right text-white/20">{i + 1}</span>
+          <li key={i} data-n={i + 1} className="code-line grid grid-cols-[3rem_1fr] pr-5">
             <span className="min-w-0 whitespace-pre-wrap break-words">{l}</span>
           </li>
         ))}

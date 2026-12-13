@@ -5,7 +5,7 @@ export default function StackFlow({ steps }: { steps: { layer: string; tech: str
       {steps.map((s, i) => (
         <li key={s.layer} className="flex flex-1 items-center">
           <div className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5">
-            <p className="font-mono text-[11px] text-white/45">{s.layer}</p>
+            <p className="font-mono text-[11px] text-white/65">{s.layer}</p>
             <p className="mt-0.5 text-sm font-medium text-white">{s.tech}</p>
           </div>
           {i < steps.length - 1 && (

@@ -18,7 +18,7 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-        display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
+        display: ['var(--font-sans)', 'sans-serif'],
       },
       boxShadow: {
         frame: '0 1px 2px rgba(11,27,51,.06), 0 24px 48px -24px rgba(11,27,51,.25)',
