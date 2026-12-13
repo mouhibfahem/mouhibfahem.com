@@ -1,4 +1,4 @@
-import LiveProjects from '@/components/LiveProjects';
+import LiveFrame from '@/components/LiveFrame';
 import {
   personalData,
   projectsData,
@@ -88,7 +88,7 @@ const facts = [
   { value: 'Délégué général', label: 'des étudiants de l’ENICarthage' },
   { value: '2 plateformes', label: 'en ligne, EniGov et Scoutini' },
   { value: '9 certifications', label: 'dont Cisco CCNA, AWS et NVIDIA' },
-  { value: 'Février 2027', label: 'début de stage PFE souhaité' },
+  { value: 'Promotion 2027', label: 'dernière année du cycle d’ingénieur' },
 ];
 
 function SectionTitle({ title, intro }: { title: string; intro?: string }) {
@@ -111,7 +111,8 @@ export default function Home() {
         <nav className="wrap flex items-center justify-between py-6 text-white">
           <a href="#" className="text-lg font-semibold tracking-tight">Mouhib Fahem</a>
           <div className="flex items-center gap-6 text-[15px] text-white/75">
-            <a href="#plateformes" className="hidden hover:text-white sm:inline">Plateformes</a>
+            <a href="#enigov" className="hidden hover:text-white sm:inline">EniGov</a>
+            <a href="#scoutini" className="hidden hover:text-white sm:inline">Scoutini</a>
             <a href="#projets" className="hidden hover:text-white md:inline">Projets</a>
             <a href="#delegue" className="hidden hover:text-white md:inline">Délégué</a>
             <a href="#parcours" className="hidden hover:text-white md:inline">Parcours</a>
@@ -137,7 +138,7 @@ export default function Home() {
                 <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">
                   Télécharger mon CV
                 </a>
-                <a href="#plateformes" className="btn text-white ring-1 ring-white/30 hover:ring-white/60">
+                <a href="#enigov" className="btn text-white ring-1 ring-white/30 hover:ring-white/60">
                   Voir mes plateformes
                 </a>
               </div>
@@ -164,18 +165,29 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Plateformes en direct */}
-        <section id="plateformes" className="scroll-mt-4 py-24 sm:py-32">
-          <div className="wrap">
-            <SectionTitle
-              title="Mes plateformes en ligne"
-              intro="Ce ne sont pas des captures : les deux sites tournent ici en direct. Faites défiler, cliquez, explorez."
-            />
-            <div className="mt-14">
-              <LiveProjects projects={live} />
+        {live.map((p, i) => (
+          <section key={p.id} id={p.id} className={`scroll-mt-4 py-24 sm:py-32 ${i % 2 ? 'bg-surface' : ''}`}>
+            <div className="wrap">
+              <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-end lg:gap-16">
+                <div>
+                  <p className="inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 text-sm font-medium text-teal">
+                    <span className="h-2 w-2 rounded-full bg-teal" aria-hidden />
+                    En ligne
+                  </p>
+                  <h2 className="mt-5 text-5xl font-semibold tracking-tighter text-ink sm:text-7xl">{p.title}</h2>
+                  <p className="mt-3 text-lg text-muted">{p.role}</p>
+                </div>
+                <div>
+                  <p className="text-lg leading-relaxed text-ink">{p.text}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{p.tags.join(', ')}</p>
+                </div>
+              </div>
+              <div className="mt-12">
+                <LiveFrame url={p.url} title={p.title} />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ))}
 
         {/* Délégué */}
         <section id="delegue" className="scroll-mt-4 bg-surface py-24 sm:py-32">
@@ -334,9 +346,9 @@ export default function Home() {
         <section id="contact" className="scroll-mt-4 bg-night py-24 text-white sm:py-32">
           <div className="wrap">
             <h2 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter sm:text-7xl">
-              Je cherche un stage de fin d&apos;études à partir de février 2027.
+              Un projet, une question, une opportunité ? Écrivez-moi.
             </h2>
-            <p className="mt-6 max-w-2xl text-lg text-white/70">4 mois minimum, en présentiel. Écrivez-moi, je réponds rapidement.</p>
+            <p className="mt-6 max-w-2xl text-lg text-white/70">Je réponds rapidement, par email ou sur LinkedIn.</p>
             <div className="mt-12 flex flex-wrap gap-3">
               <a href={`mailto:${personalData.email}`} className="btn bg-white text-night hover:bg-white/90">
                 Écrire un email

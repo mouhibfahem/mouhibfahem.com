@@ -45,7 +45,6 @@ export const metadata: Metadata = {
     'BengoDelivery',
     'CCNA',
     'AWS Cloud Foundations',
-    'Stage PFE 2027',
     'Portfolio'
   ],
   authors: [{ name: 'Mouhib Fahem', url: 'https://mouhibfahem.cv' }],
@@ -127,15 +126,11 @@ const structuredDataGraph = {
         'https://www.facebook.com/mouhib.fahem.5',
       ],
       'jobTitle': 'Élève Ingénieur en Génie Informatique',
-      'description': 'Élève ingénieur tunisien né en 2003, originaire de Ben Guerdane (Médenine), en dernière année de Génie Informatique à l\'ENICarthage (promo 2027) et Délégué Général des Étudiants. Porteur d\'EniGov (enigov.tn) et fondateur de Scoutini (scoutini.com). Développeur full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences en cybersécurité & SOC, réseaux CCNA, cloud AWS et IA générative (NVIDIA). Recherche un stage PFE dès février 2027.',
+      'description': 'Élève ingénieur tunisien né en 2003, originaire de Ben Guerdane (Médenine), en dernière année de Génie Informatique à l\'ENICarthage (promo 2027) et Délégué Général des Étudiants. Porteur d\'EniGov (enigov.tn) et fondateur de Scoutini (scoutini.com). Développeur full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences en cybersécurité & SOC, réseaux CCNA, cloud AWS et IA générative (NVIDIA).',
       'birthDate': '2003',
       'nationality': { '@type': 'Country', 'name': 'Tunisie' },
       'homeLocation': { '@type': 'Place', 'name': 'Tunis, Tunisie' },
       'knowsLanguage': ['ar', 'fr', 'en'],
-      'seeks': {
-        '@type': 'Demand',
-        'description': 'Stage de fin d\'études (PFE) à partir de février 2027, 4 mois minimum, en présentiel',
-      },
       'affiliation': {
         '@type': 'EducationalOrganization',
         'name': 'ENICarthage (École Nationale d\'Ingénieurs de Carthage)',

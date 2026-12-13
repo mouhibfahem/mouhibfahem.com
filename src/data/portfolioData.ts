@@ -78,7 +78,6 @@ export const personalData = {
   linkedinDisplay: "linkedin.com/in/mouhib-fahem",
   github: "https://github.com/mouhibfahem",
   credly: "https://www.credly.com/users/mouhib-fahem",
-  availability: "Recherche un stage PFE — à partir de février 2027, 4 mois minimum, en présentiel",
   cvPath: "/CV_Mouhib_Fahem.pdf",
   status: "Option Génie Informatique — ENICarthage",
   currentFocus: "Développement Full-Stack (Next.js · React · Node.js · Spring Boot) · Cybersécurité & SOC (Suricata · Wazuh · Splunk · MITRE) · Cloud AWS · Réseaux CCNA · IA générative (NVIDIA)",
@@ -93,7 +92,7 @@ export const personalData = {
     "IA Générative NVIDIA",
     "Docker & CI/CD"
   ],
-  bio: "Élève ingénieur en dernière année de Génie Informatique à l'ENICarthage et Délégué Général des Étudiants, orienté développement full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences complémentaires en cybersécurité & SOC, cloud et IA générative. Stage noté 19/20 chez Clickovate (migration de Sage 100 Comptabilité vers une plateforme SaaS) et porteur d'EniGov, déployée en production sur enigov.tn et utilisée par plus de 800 étudiants. À la recherche d'un stage de fin d'études (PFE) d'au moins 4 mois à partir de février 2027.",
+  bio: "Élève ingénieur en dernière année de Génie Informatique à l'ENICarthage et Délégué Général des Étudiants, orienté développement full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences complémentaires en cybersécurité & SOC, cloud et IA générative. Stage noté 19/20 chez Clickovate (migration de Sage 100 Comptabilité vers une plateforme SaaS) et porteur d'EniGov, déployée en production sur enigov.tn et utilisée par plus de 800 étudiants.",
   highlights: [
     { label: "Formation Ingénieur", value: "Dernière année", description: "ENICarthage (Promo 2027)" },
     { label: "Dernier Stage", value: "Note 19/20", description: "Clickovate — SaaS Sage 100" },
