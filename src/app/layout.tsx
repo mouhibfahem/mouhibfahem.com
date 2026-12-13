@@ -130,7 +130,14 @@ const structuredDataGraph = {
         'https://www.credly.com/users/mouhib-fahem',
       ],
       'jobTitle': 'Élève Ingénieur en Génie Informatique',
-      'description': 'Élève ingénieur en dernière année de Génie Informatique à l\'ENICarthage, développeur logiciel full-stack et réseaux CCNA.',
+      'description': 'Élève ingénieur en dernière année de Génie Informatique à l\'ENICarthage (promo 2027) et Délégué Général des Étudiants. Développeur full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences en cybersécurité & SOC, réseaux CCNA, cloud AWS et IA générative (NVIDIA). Créateur d\'EniGov (enigov.tn) ; stage Clickovate noté 19/20. Recherche un stage PFE dès février 2027.',
+      'nationality': { '@type': 'Country', 'name': 'Tunisie' },
+      'homeLocation': { '@type': 'Place', 'name': 'Tunis, Tunisie' },
+      'knowsLanguage': ['ar', 'fr', 'en'],
+      'seeks': {
+        '@type': 'Demand',
+        'description': 'Stage de fin d\'études (PFE) à partir de février 2027, 4 mois minimum, en présentiel',
+      },
       'affiliation': {
         '@type': 'EducationalOrganization',
         'name': 'ENICarthage (École Nationale d\'Ingénieurs de Carthage)',
@@ -175,6 +182,12 @@ const structuredDataGraph = {
         'AWS Cloud',
         'Python',
         'Cybersecurity',
+        'Security Operations Center (SOC)',
+        'Splunk',
+        'Wazuh',
+        'Suricata',
+        'MITRE ATT&CK',
+        'Docker',
       ],
       'hasCredential': [
         ['Generative AI with Diffusion Models', 'NVIDIA Deep Learning Institute', 'https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw'],
@@ -208,6 +221,7 @@ const structuredDataGraph = {
       '@type': 'WebApplication',
       '@id': 'https://mouhibfahem.cv/#scoutini',
       'name': 'Scoutini Platform',
+      'url': 'https://scoutini.com',
       'applicationCategory': 'SportsApplication',
       'operatingSystem': 'Web Browser',
       'author': {

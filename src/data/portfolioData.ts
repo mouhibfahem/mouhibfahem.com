@@ -195,7 +195,7 @@ export const projectsData: Project[] = [
       "Intégration de séquences vidéo d'essais (Highlights) et filtres de recherche multicritères par région, âge et poste."
     ],
     tags: ["React", "Node.js", "Express", "Prisma ORM", "PostgreSQL", "Tailwind CSS", "Vite", "JWT"],
-    liveUrl: "https://scoutini.vercel.app",
+    liveUrl: "https://scoutini.com",
   },
   {
     id: "soc-lab",
