@@ -1,7 +1,7 @@
 // Petit terminal : les lignes apparaissent une à une, une seule fois au chargement.
 const lines: { text: string; kind: 'cmd' | 'out' | 'ok' }[] = [
   { text: 'whoami', kind: 'cmd' },
-  { text: 'mouhib-fahem, élève ingénieur logiciel', kind: 'out' },
+  { text: 'mouhib-fahem, ingénieur logiciel', kind: 'out' },
   { text: 'curl -sI enigov.tn scoutini.com', kind: 'cmd' },
   { text: '200 OK   enigov.tn', kind: 'ok' },
   { text: '200 OK   scoutini.com', kind: 'ok' },
@@ -9,7 +9,7 @@ const lines: { text: string; kind: 'cmd' | 'out' | 'ok' }[] = [
 
 export default function HeroTerminal() {
   return (
-    <div className="w-[21rem] overflow-hidden rounded-xl border border-white/10 bg-[#0B1424]/90 font-mono text-[13px] shadow-showcase backdrop-blur">
+    <div className="w-[19.5rem] overflow-hidden rounded-xl border border-white/10 bg-[#0B1424]/90 font-mono text-[13px] shadow-showcase backdrop-blur">
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden>
         <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/80" />

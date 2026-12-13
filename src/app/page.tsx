@@ -194,35 +194,22 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="enter relative mx-auto mb-10 w-full max-w-[26rem] self-center lg:ml-auto xl:mb-40 xl:mt-8" style={{ animationDelay: '100ms' }}>
-              <div className="relative pt-10">
-                {/* Panneau plus bas que le portrait : la tête sort du cadre */}
-                <div className="portrait-panel absolute inset-x-0 bottom-0 top-[22%] overflow-hidden rounded-[28px] border border-white/10">
-                  <div aria-hidden className="hero-grid absolute inset-0 opacity-70" />
-                  <div aria-hidden className="glow absolute inset-x-[-20%] bottom-[-10%] top-[10%]" />
-                  <p
-                    aria-hidden
-                    className="outline-text-soft absolute inset-x-0 top-6 select-none text-center text-[5.5rem] font-bold leading-[0.85] tracking-tight"
-                    style={{ fontStretch: '125%' }}
-                  >
-                    FULL
-                    <br />
-                    STACK
-                  </p>
-                </div>
+            <div className="enter relative mx-auto mb-10 w-full max-w-[24rem] self-center lg:ml-auto xl:my-12" style={{ animationDelay: '100ms' }}>
+              <figure className="relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgba(74,124,255,0.55)]">
                 <img
-                  src="/mouhib-cuir.webp"
+                  src="/mouhib-studio.webp"
                   alt="Portrait de Mouhib Fahem en veste en cuir noire"
-                  width={1000}
-                  height={1547}
-                  className="rim-light fade-bottom relative z-10 mx-auto block w-[84%]"
+                  width={864}
+                  height={1152}
+                  className="block aspect-[3/4] w-full object-cover"
                 />
-                <p className="absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-full bg-night/70 px-3 py-1 text-xs text-white/80 ring-1 ring-white/10 backdrop-blur">
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/70 to-transparent" />
+                <figcaption className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full bg-night/70 px-3 py-1 text-xs text-white/85 ring-1 ring-white/10 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
                   Ben Guerdane, Tunis
-                </p>
-              </div>
-              <div className="enter absolute -bottom-32 -left-32 z-30 hidden xl:block" style={{ animationDelay: '400ms' }}>
+                </figcaption>
+              </figure>
+              <div className="enter relative z-30 -mt-12 -ml-24 hidden xl:block" style={{ animationDelay: '400ms' }}>
                 <HeroTerminal />
               </div>
             </div>
