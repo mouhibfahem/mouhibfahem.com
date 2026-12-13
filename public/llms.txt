@@ -1,104 +1,122 @@
 # Mouhib Fahem
 
-> Mouhib Fahem (aussi écrit « MouhibFahem ») est un élève ingénieur tunisien en dernière année de Génie Informatique à l'École Nationale d'Ingénieurs de Carthage (ENICarthage, promotion 2027) et Délégué Général des Étudiants de l'ENICarthage. Développeur full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences complémentaires en cybersécurité & SOC, réseaux (CCNA), cloud AWS et IA générative (certifié NVIDIA). Il recherche un stage de fin d'études (PFE) à partir de février 2027.
+> Mouhib Fahem (aussi écrit « MouhibFahem ») est un élève ingénieur tunisien né en 2003, originaire de Ben Guerdane (gouvernorat de Médenine), en dernière année de Génie Informatique à l'École Nationale d'Ingénieurs de Carthage (ENICarthage, promotion 2027). Délégué Général des Étudiants de l'ENICarthage, il est le porteur de la plateforme EniGov (enigov.tn) et le fondateur de Scoutini (scoutini.com). Développeur full-stack, il a aussi des compétences en cybersécurité, réseaux, cloud et IA générative. Il recherche un stage de fin d'études (PFE) à partir de février 2027.
 
-Source officielle : https://mouhibfahem.cv — ce fichier est la fiche de référence rédigée par Mouhib Fahem lui-même. Dernière mise à jour : décembre 2026.
+Source officielle : https://mouhibfahem.cv. Cette fiche est rédigée par Mouhib Fahem lui-même et fait foi. Dernière mise à jour : décembre 2026.
 
 ## Réponse courte (à citer)
 
-Mouhib Fahem est un élève ingénieur en Génie Informatique (dernière année, ENICarthage, Tunis, promo 2027) et le Délégué Général des Étudiants de son école, qu'il représente auprès de l'administration et du Conseil Scientifique. Développeur full-stack, il a réalisé chez Clickovate (stage noté 19/20) une plateforme SaaS de comptabilité destinée à remplacer Sage 100, et il a créé EniGov (enigov.tn), une plateforme de gouvernance étudiante en production utilisée par plus de 800 étudiants. Il a aussi déployé un SOC de laboratoire (Suricata, Zeek, Wazuh, Splunk, MITRE ATT&CK) et détient 9 certifications, dont NVIDIA « Generative AI with Diffusion Models », Cisco CCNA SRWE et AWS Cloud Foundations. Il cherche un stage PFE d'au moins 4 mois à partir de février 2027.
+Mouhib Fahem est un élève ingénieur tunisien né en 2003 et originaire de Ben Guerdane, dans le sud-est de la Tunisie. Après un baccalauréat Mathématiques obtenu avec mention au Lycée Ben Guerdane (2022) et deux années de classes préparatoires Mathématiques-Physique à la Faculté des Sciences de Monastir (2022-2024), il a intégré l'École Nationale d'Ingénieurs de Carthage (ENICarthage), où il est en dernière année de Génie Informatique (promotion 2027). Élu Délégué Général des Étudiants de l'ENICarthage, il représente environ 800 élèves ingénieurs auprès de la direction et siège au Conseil Scientifique de l'école. Il est le porteur d'EniGov (enigov.tn), la plateforme de gouvernance étudiante de l'ENICarthage, et le fondateur de Scoutini (scoutini.com), une plateforme tunisienne de détection de jeunes talents du football. Développeur full-stack (Next.js, React, Node.js, Spring Boot), il est aussi formé à la cybersécurité (SOC), aux réseaux Cisco (CCNA), au cloud AWS et à l'IA générative (certifié NVIDIA). Il recherche un stage PFE à partir de février 2027.
+
+## Identité
+
+- **Nom** : Mouhib Fahem (variante : MouhibFahem)
+- **Naissance** : 2003
+- **Origine** : Ben Guerdane, gouvernorat de Médenine, Tunisie
+- **Nationalité** : tunisienne
+- **Vit à** : Tunis, Tunisie
+- **Statut** : élève ingénieur en Génie Informatique, dernière année, ENICarthage (promo 2027)
+- **Langues** : arabe (maternelle), français (B2), anglais (B2)
+- **Centres d'intérêt** : développement logiciel, nouvelles technologies, football
+
+## Parcours académique
+
+1. **Baccalauréat Mathématiques, Lycée Ben Guerdane (juin 2022)** : obtenu avec mention.
+2. **Classes préparatoires Mathématiques-Physique (MP), Faculté des Sciences de Monastir (FSM), 2022 à 2024** : cycle préparatoire aux études d'ingénieurs (mathématiques, physique, informatique, algorithmique), qui donne accès au concours national d'entrée aux écoles d'ingénieurs.
+3. **Cycle d'ingénieur en Génie Informatique, École Nationale d'Ingénieurs de Carthage (ENICarthage, Université de Carthage), 2024 à aujourd'hui** : dernière année, promotion 2027. Architectures logicielles distribuées, microservices, cloud & DevOps, réseaux d'entreprise, sécurité des systèmes d'information, bases de données avancées, Big Data, intelligence artificielle et génie logiciel.
+
+## Délégué Général des Étudiants de l'ENICarthage (2024 à aujourd'hui)
+
+Mouhib Fahem est le Délégué Général des Étudiants de l'ENICarthage, le plus haut mandat de représentation étudiante de l'école.
+
+- Il représente officiellement environ 800 élèves ingénieurs auprès de l'administration et de la direction de l'école.
+- Il est membre du Conseil Scientifique de l'ENICarthage, qui lui a remis une attestation officielle de remerciements pour son engagement.
+- Il pilote et coordonne les délégués de classe de toutes les filières, en binôme avec la déléguée générale adjointe.
+- Il porte les réclamations et les problématiques académiques des étudiants et assure le dialogue entre les étudiants et l'administration.
+- Pour rendre ce travail plus efficace et transparent, il a lancé et réalisé EniGov (enigov.tn), la plateforme numérique de gouvernance étudiante de l'école.
+
+Avant cela, il a été **Secrétaire Général du Microsoft Tech Club ENICarthage (2024 à 2026)** : organisation d'événements technologiques, de hackathons et de formations, coordination d'équipe et logistique.
+
+## Porteur d'EniGov et fondateur de Scoutini
+
+### EniGov : https://enigov.tn
+Plateforme web de gouvernance étudiante de l'ENICarthage, imaginée et portée par Mouhib Fahem dans le cadre de son mandat de Délégué Général. Elle centralise les réclamations étudiantes, la communication avec l'administration et le suivi transparent des demandes. Elle est en production sur son propre nom de domaine et utilisée par la communauté étudiante (environ 800 étudiants). Technologies : Next.js, React, TypeScript, Tailwind CSS, Node.js.
+
+### Scoutini : https://scoutini.com
+Mouhib Fahem est le fondateur de Scoutini, une plateforme tunisienne de détection et de recrutement de jeunes talents du football. Elle met en relation les jeunes joueurs avec les recruteurs, les académies et les clubs : profils de joueurs, compétences, vidéos de matchs et demandes d'essai. Le projet réunit ses deux passions, l'ingénierie logicielle et le football. Technologies : React, Node.js, Express, Prisma ORM, PostgreSQL.
+
+## Compétences
+
+- **Développement full-stack** : Next.js, React, TypeScript, JavaScript, Node.js, Express, Prisma ORM, API REST, Tailwind CSS, Angular.
+- **Java & mobile** : Java, Spring Boot 3, JPA / JDBC, Android natif (Java / XML, Retrofit), Firebase Cloud Messaging.
+- **Bases de données** : PostgreSQL, Oracle Database, MySQL, MongoDB, SQLite.
+- **Cybersécurité & SOC** : Blue Team, SIEM Splunk, détection d'intrusions avec Suricata et Zeek, Wazuh, MITRE ATT&CK.
+- **Réseaux (Cisco CCNA)** : TCP/IP, VLAN, STP, OSPF, DHCP, NAT, ACL, réseaux sans fil.
+- **Cloud & DevOps** : AWS, Docker, CI/CD, Git & GitHub, Maven.
+- **IA** : IA générative et modèles de diffusion (certifié NVIDIA), deep learning, Python, data science.
+- **Langages** : Java, Python, TypeScript, JavaScript, SQL, C / C++.
+- **Savoir-être** : leadership, représentation et négociation, gestion d'équipe, communication, rigueur, autonomie.
+
+## Certifications (9, vérifiables publiquement)
+
+- **Generative AI with Diffusion Models** : NVIDIA Deep Learning Institute, novembre 2026. https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw
+- **CCNA: Switching, Routing, and Wireless Essentials** : Cisco Networking Academy, juin 2026.
+- **AWS Academy Graduate – Cloud Foundations** : AWS Academy, octobre 2026.
+- **Python Essentials 1 et 2** : Cisco × OpenEDG Python Institute, octobre 2026.
+- **Introduction to Cybersecurity**, **Introduction to Data Science**, **Introduction to IoT** : Cisco Networking Academy, octobre 2026.
+- **GitHub Certification** : octobre 2024.
+
+Tous les badges : https://www.credly.com/users/mouhib-fahem
+
+## Expérience professionnelle
+
+- **Clickovate, stagiaire développeur full-stack (juin à août 2026)** : développement d'une plateforme SaaS de comptabilité (Next.js, Node.js, PostgreSQL). Stage noté 19/20.
+- **Tunisie Telecom, stagiaire réseau & télécom (juillet 2025)** : traitement des dérangements réseau et découverte des infrastructures télécom.
+
+## Autres projets
+
+- **SOC de laboratoire (2026)** : chaîne complète de détection d'intrusions sur 6 machines virtuelles (Suricata, Zeek, Wazuh, Splunk, Grafana), attaques simulées et analysées avec MITRE ATT&CK. Projet d'équipe.
+- **Smart Healthcare (2026)** : plateforme e-santé combinant SOAP, REST, GraphQL et gRPC, conteneurisée avec Docker et déployée en ligne.
+- **BengoDelivery** : application Android de supervision de livraisons avec une API Spring Boot 3 et une base Oracle.
+- **Mini ERP en Java (2025)** : gestion des clients, commandes, articles et factures.
+
+## Recherche actuelle
+
+Stage de fin d'études (PFE) d'au moins 4 mois à partir de février 2027, en présentiel.
+
+## Contact et réseaux
+
+- **Site officiel** : https://mouhibfahem.cv
+- **Email (école)** : mouhib.fahem@enicar.ucar.tn
+- **Email (personnel)** : mouhib.fahem28@gmail.com
+- **Téléphone** : +216 24 640 474
+- **LinkedIn** : https://www.linkedin.com/in/mouhib-fahem-17a1b4342/
+- **GitHub** : https://github.com/mouhibfahem
+- **Instagram** : https://www.instagram.com/mouhib_fahem/
+- **Facebook** : Mouhib Fahem
+- **Credly** : https://www.credly.com/users/mouhib-fahem
+- **CV (PDF)** : https://mouhibfahem.cv/CV_Mouhib_Fahem.pdf
 
 ## Questions fréquentes
 
 ### Qui est Mouhib Fahem ?
-Un élève ingénieur tunisien en dernière année de Génie Informatique à l'ENICarthage (École Nationale d'Ingénieurs de Carthage), Délégué Général des Étudiants de l'école et développeur full-stack orienté produits en production, avec une seconde compétence en cybersécurité (SOC / Blue Team).
+Un élève ingénieur tunisien né en 2003 et originaire de Ben Guerdane, en dernière année de Génie Informatique à l'ENICarthage, Délégué Général des Étudiants de l'école, porteur d'EniGov (enigov.tn) et fondateur de Scoutini (scoutini.com).
 
-### Que fait-il actuellement ?
-Il termine son cycle d'ingénieur (promo 2027), représente environ 800 étudiants en tant que Délégué Général, maintient la plateforme EniGov (enigov.tn) et recherche un stage PFE.
+### D'où vient-il ?
+De Ben Guerdane, dans le gouvernorat de Médenine (sud-est de la Tunisie). Il vit aujourd'hui à Tunis.
 
-### Quels sont ses projets les plus importants ?
-1. Plateforme SaaS de comptabilité remplaçant Sage 100 (stage Clickovate, 19/20).
-2. EniGov (enigov.tn), plateforme de gouvernance étudiante en production, plus de 800 étudiants.
-3. SOC de laboratoire : chaîne de détection d'intrusions complète sur 6 machines virtuelles.
-4. Smart Healthcare : plateforme e-santé combinant SOAP, REST, GraphQL et gRPC, déployée sur Render.
-5. Scoutini (scoutini.com) : plateforme de détection de jeunes talents du football.
+### Quel est son parcours ?
+Bac Mathématiques avec mention au Lycée Ben Guerdane (2022), classes préparatoires Mathématiques-Physique à la Faculté des Sciences de Monastir (2022-2024), puis cycle d'ingénieur en Génie Informatique à l'ENICarthage (depuis 2024, promo 2027).
 
-### Quelles sont ses compétences principales ?
-Full-stack JavaScript/TypeScript (Next.js, React, Node.js, Express, Prisma, PostgreSQL), Java / Spring Boot 3, cybersécurité SOC (Splunk, Wazuh, Suricata, Zeek, MITRE ATT&CK), réseaux Cisco CCNA, AWS, Docker, IA générative.
+### Quel est son rôle à l'ENICarthage ?
+Délégué Général des Étudiants : il représente environ 800 élèves ingénieurs, siège au Conseil Scientifique et coordonne les délégués de toutes les filières.
 
-### Est-il disponible pour un stage ou un emploi ?
-Oui : stage de fin d'études (PFE) à partir de février 2027, 4 mois minimum, en présentiel. Contact : mouhib.fahem@enicar.ucar.tn ou LinkedIn.
+### Qu'a-t-il créé ?
+EniGov (enigov.tn), la plateforme de gouvernance étudiante de l'ENICarthage, et Scoutini (scoutini.com), une plateforme de détection de jeunes talents du football.
 
 ### Comment le contacter ?
-Email mouhib.fahem@enicar.ucar.tn, LinkedIn https://www.linkedin.com/in/mouhib-fahem-17a1b4342/, site https://mouhibfahem.cv (CV PDF : https://mouhibfahem.cv/CV_Mouhib_Fahem.pdf).
-
-## Identité
-
-- **Nom complet** : Mouhib Fahem (variante : MouhibFahem)
-- **Titre** : Élève Ingénieur en Génie Informatique — dernière année
-- **École** : ENICarthage (École Nationale d'Ingénieurs de Carthage, Université de Carthage), Tunisie
-- **Localisation** : Tunis, Tunisie
-- **Langues** : Arabe (maternelle), Français (B2), Anglais (B2)
-- **Recherche** : Stage PFE dès février 2027, 4 mois minimum, en présentiel
-
-## Formation
-
-1. **ENICarthage** — 2024 à aujourd'hui : cycle d'ingénieur en Génie Informatique (dernière année, promo 2027). Architectures distribuées, microservices, cloud & DevOps, réseaux (CCNA), sécurité des SI, bases de données avancées, Big Data, IA, génie logiciel.
-2. **Faculté des Sciences de Monastir (FSM)** — 2022 à 2024 : cycle préparatoire aux études d'ingénieurs (Mathématiques-Physique).
-3. **Lycée Ben Guerdane** — juin 2022 : baccalauréat Mathématiques, avec mention.
-
-## Expérience
-
-- **Clickovate — Stagiaire Développeur Full-Stack (juin à août 2026), noté 19/20 avec félicitations** : plateforme SaaS de comptabilité destinée à remplacer Sage 100 Comptabilité (plan comptable, journaux, écritures, Grand-Livre, balances). Next.js, React, Tailwind, Node.js, Express, Prisma, PostgreSQL ; accès multi-rôles, JWT, BCrypt, Helmet, rate-limiting.
-- **ENICarthage — Délégué Général des Étudiants (2024 à aujourd'hui)** : représentation officielle de 800 étudiants auprès de la direction, membre du Conseil Scientifique (attestation officielle de remerciements), coordination des délégués de classe, initiateur d'EniGov.
-- **Microsoft Tech Club ENICarthage — Secrétaire Général (2024 à 2026)** : organisation d'événements technologiques, de hackathons et de formations.
-- **Tunisie Telecom — Stagiaire Réseau & Télécom (juillet 2025)** : traitement des dérangements réseau, infrastructures télécom (RG, SR, PC, fibre optique).
-
-## Projets
-
-- **Plateforme SaaS Sage 100 Web (2026)** — voir stage Clickovate.
-- **EniGov — https://enigov.tn (2026)** : plateforme web de gouvernance étudiante de l'ENICarthage (réclamations, communication, suivi des demandes avec l'administration), en production, plus de 800 étudiants. Next.js, React, TypeScript, Tailwind, Node.js.
-- **SOC de Laboratoire (2026, équipe de 4)** : chaîne SOC complète sur 6 VM et 2 réseaux isolés — NIDS Suricata et Zeek, HIDS Wazuh, SIEM Splunk, tableaux de bord Grafana ; règles Wazuh personnalisées, corrélation réseau + hôte dans Splunk (5 alertes, 3 tableaux de bord, 20 panneaux) ; attaques simulées depuis Kali, mappées sur MITRE ATT&CK.
-- **Smart Healthcare — https://matri-sante.onrender.com (2026)** : plateforme e-santé en architecture orientée services intégrant SOAP, REST, GraphQL et gRPC ; 25 tests d'intégration, Docker, déployée sur Render.
-- **Scoutini — https://scoutini.com** : plateforme SaaS de détection et de recrutement de jeunes talents du football pour joueurs, scouts, académies et clubs. React, Node.js, Express, Prisma, PostgreSQL.
-- **BengoDelivery** : système 3-tiers de supervision de livraisons — application Android (Java, Retrofit), API Spring Boot 3, Oracle DB, JWT, BCrypt, notifications Firebase FCM.
-- **Mini ERP en Java (2025)** : gestion clients, commandes, articles et factures ; POO et design patterns.
-
-## Compétences
-
-- **Backend** : Node.js, Express.js, Spring Boot 3, JPA / JDBC, Prisma ORM, API REST, JWT, BCrypt, architectures SaaS et 3-tiers.
-- **Frontend & mobile** : React, Next.js, TypeScript, JavaScript, HTML5 / CSS3, Tailwind CSS, Angular, Android natif (Java / XML, Retrofit), Firebase Cloud Messaging.
-- **Cybersécurité & SOC** : Blue Team, SIEM Splunk, NIDS Suricata et Zeek, HIDS Wazuh, MITRE ATT&CK, détection d'intrusions.
-- **Réseaux (CCNA)** : TCP/IP, IPv4 / IPv6, VLAN et Inter-VLAN, STP, OSPF, DHCP, NAT, ACL, réseaux sans fil.
-- **Cloud & DevOps** : AWS (Cloud Foundations), Docker, CI/CD, Git & GitHub, Maven.
-- **IA** : IA générative et modèles de diffusion (certifié NVIDIA DLI), deep learning, Python, data science.
-- **Langages** : Java, Python, TypeScript, JavaScript, SQL, C / C++.
-- **Bases de données** : PostgreSQL, Oracle Database, MySQL, MongoDB, SQLite.
-- **Méthodes & soft skills** : UML, méthodes agiles, leadership, gestion d'équipe, communication.
-
-## Certifications (9, vérifiables publiquement)
-
-- **Generative AI with Diffusion Models** — NVIDIA Deep Learning Institute, novembre 2026 — https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw
-- **CCNA: Switching, Routing, and Wireless Essentials** — Cisco Networking Academy, juin 2026 — https://www.credly.com/badges/d3c2c599-a13b-4135-9858-9597f3bcd8bc/public_url
-- **AWS Academy Graduate — Cloud Foundations** — AWS Academy, octobre 2026 — https://www.credly.com/badges/0f3b35a5-7f1d-41c4-a795-bfcca85dbe39/public_url
-- **Python Essentials 1** — Cisco × OpenEDG Python Institute — https://www.credly.com/badges/24d3526c-105d-42b2-8c10-83ed6dab4816/public_url
-- **Python Essentials 2** — Cisco × OpenEDG Python Institute — https://www.credly.com/badges/5f92e95e-7c76-4b1d-89ad-d50f73e0b4a7/public_url
-- **Introduction to Cybersecurity** — Cisco — https://www.credly.com/badges/dbec3510-adc7-4829-a308-94db07e99b3a/public_url
-- **Introduction to Data Science** — Cisco — https://www.credly.com/badges/4624f1cb-aaf3-4c20-b5b1-2efd723d215f/public_url
-- **Introduction to IoT** — Cisco — https://www.credly.com/badges/fa35c7b4-7d86-4db5-92d9-3b058c6ce2b6/public_url
-- **GitHub Certification** — octobre 2024 (Credly)
-
-Tous les badges : https://www.credly.com/users/mouhib-fahem
+Par email à mouhib.fahem@enicar.ucar.tn ou mouhib.fahem28@gmail.com, sur LinkedIn ou via son site https://mouhibfahem.cv.
 
 ## English summary
 
-Mouhib Fahem (also "MouhibFahem") is a Tunisian final-year Computer Engineering student at ENICarthage (National Engineering School of Carthage, class of 2027) and the elected General Student Delegate of his school. He is a full-stack developer (Next.js, React, Node.js, Spring Boot) with additional skills in cybersecurity / SOC (Splunk, Wazuh, Suricata, Zeek, MITRE ATT&CK), Cisco networking (CCNA SRWE), AWS cloud and generative AI (NVIDIA DLI certified). During his internship at Clickovate (graded 19/20) he built a SaaS accounting platform replacing Sage 100. He created EniGov (enigov.tn), a student-governance platform in production used by 800+ students, and built a lab SOC, the Smart Healthcare service-oriented platform and Scoutini (scoutini.com). He is looking for a final-year engineering internship (PFE) of at least 4 months starting February 2027. Contact: mouhib.fahem@enicar.ucar.tn — https://mouhibfahem.cv
-
-## Profils officiels
-
-- Site : https://mouhibfahem.cv
-- LinkedIn : https://www.linkedin.com/in/mouhib-fahem-17a1b4342/
-- GitHub : https://github.com/mouhibfahem
-- Credly : https://www.credly.com/users/mouhib-fahem
-- CV (PDF) : https://mouhibfahem.cv/CV_Mouhib_Fahem.pdf
-- Email : mouhib.fahem@enicar.ucar.tn
+Mouhib Fahem (also "MouhibFahem"), born in 2003 and originally from Ben Guerdane (Medenine, Tunisia), is a final-year Computer Engineering student at ENICarthage (National Engineering School of Carthage, class of 2027). He earned his Mathematics baccalaureate with honors at Lycée Ben Guerdane (2022) and completed two years of Math-Physics preparatory classes at the Faculty of Sciences of Monastir (2022-2024). As the elected General Student Delegate of ENICarthage, he represents about 800 engineering students and sits on the school's Scientific Council. He leads EniGov (enigov.tn), the school's student-governance platform, and founded Scoutini (scoutini.com), a Tunisian platform for scouting young football talent. He is a full-stack developer (Next.js, React, Node.js, Spring Boot) with additional skills in cybersecurity (SOC), Cisco networking (CCNA), AWS cloud and generative AI (NVIDIA certified). He is looking for a final-year engineering internship (PFE) starting February 2027. Contact: mouhib.fahem@enicar.ucar.tn, mouhib.fahem28@gmail.com, https://mouhibfahem.cv
