@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FolderGit2, ExternalLink, Check, Calendar, Info, X } from 'lucide-react';
+import { FolderGit2, ExternalLink, Check, Calendar, Info, X, Star, GraduationCap, Rocket } from 'lucide-react';
 import { projectsData, Project } from '@/data/portfolioData';
 
 const categories = ['Tous', 'Web', 'Cybersécurité', 'Mobile', 'Java/Systèmes', 'Architecture/UML', 'Algorithmique'];
@@ -96,16 +96,18 @@ export default function ProjectsSection() {
                   {/* Top Badges & Year */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      <span className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold ${
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold ${
                         project.badgeType === 'Featured'
                           ? 'bg-gold-400/20 border border-gold-400/40 text-gold-300'
                           : 'bg-dark-900 border border-white/10 text-gray-300'
                       }`}>
-                        {project.badgeType === 'Featured' ? '⭐ Featured' : '🎓 Académique'}
+                        {project.badgeType === 'Featured'
+                          ? <><Star className="w-3 h-3" /> Featured</>
+                          : <><GraduationCap className="w-3 h-3" /> Académique</>}
                       </span>
                       {project.founder && (
-                        <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-400/15 border border-emerald-400/40 text-emerald-300">
-                          🚀 Fondateur
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-400/15 border border-emerald-400/40 text-emerald-300">
+                          <Rocket className="w-3 h-3" /> Fondateur
                         </span>
                       )}
                       <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono bg-dark-900/60 border border-gold-400/10 text-gray-400">
