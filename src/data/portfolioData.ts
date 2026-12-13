@@ -10,6 +10,7 @@ export interface Project {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  founder?: boolean;
 }
 
 export interface EducationItem {
@@ -83,6 +84,7 @@ export const personalData = {
   currentFocus: "Développement Full-Stack (Next.js · React · Node.js · Spring Boot) · Cybersécurité & SOC (Suricata · Wazuh · Splunk · MITRE) · Cloud AWS · Réseaux CCNA · IA générative (NVIDIA)",
   specializationPills: [
     "Délégué Général ENICarthage",
+    "Fondateur de Scoutini",
     "Full-Stack Next.js & Node.js",
     "Spring Boot 3 & Java",
     "Cybersécurité & SOC (SIEM)",
@@ -197,6 +199,7 @@ export const projectsData: Project[] = [
     ],
     tags: ["React", "Node.js", "Express", "Prisma ORM", "PostgreSQL", "Tailwind CSS", "Vite", "JWT"],
     liveUrl: "https://scoutini.com",
+    founder: true,
   },
   {
     id: "soc-lab",

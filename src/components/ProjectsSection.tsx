@@ -103,6 +103,11 @@ export default function ProjectsSection() {
                       }`}>
                         {project.badgeType === 'Featured' ? '⭐ Featured' : '🎓 Académique'}
                       </span>
+                      {project.founder && (
+                        <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-400/15 border border-emerald-400/40 text-emerald-300">
+                          🚀 Fondateur
+                        </span>
+                      )}
                       <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono bg-dark-900/60 border border-gold-400/10 text-gray-400">
                         {project.category}
                       </span>
