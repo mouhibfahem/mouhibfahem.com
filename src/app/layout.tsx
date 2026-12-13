@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Mouhib Fahem — Élève Ingénieur en Génie Informatique | ENICarthage',
+  title: 'Mouhib Fahem (MouhibFahem) — Ingénieur Informatique | Portfolio',
   description: 'Portfolio officiel de Mouhib Fahem, élève ingénieur en Génie Informatique à l\'ENICarthage (Dernière année) et Délégué Général des Étudiants. Développeur full-stack (Next.js, Node.js, Spring Boot), certifié NVIDIA en IA générative, CCNA et AWS Cloud. Recherche un stage PFE dès février 2027.',
   applicationName: 'Mouhib Fahem',
   appleWebApp: {
@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   },
   keywords: [
     'Mouhib Fahem',
+    'MouhibFahem',
+    'mouhibfahem.cv',
     'ENICarthage',
     'Ingénieur Informatique',
     'Génie Informatique Dernière Année',
@@ -51,9 +53,9 @@ export const metadata: Metadata = {
     'Stage PFE 2027',
     'Portfolio'
   ],
-  authors: [{ name: 'Mouhib Fahem', url: 'https://mouhibfahem.vercel.app' }],
+  authors: [{ name: 'Mouhib Fahem', url: 'https://mouhibfahem.cv' }],
   creator: 'Mouhib Fahem',
-  metadataBase: new URL('https://mouhibfahem.vercel.app'),
+  metadataBase: new URL('https://mouhibfahem.cv'),
   alternates: {
     canonical: '/',
   },
@@ -70,16 +72,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Mouhib Fahem — Élève Ingénieur en Génie Informatique (Dernière année)',
     description: 'Portfolio officiel de Mouhib Fahem — Élève ingénieur GI à l\'ENICarthage & Délégué Général des Étudiants. Découvrez mes projets, compétences et stages.',
-    url: 'https://mouhibfahem.vercel.app',
+    url: 'https://mouhibfahem.cv/',
     siteName: 'Mouhib Fahem',
     locale: 'fr_FR',
     type: 'website',
+    images: [{ url: '/mouhibfh.jpg', alt: 'Mouhib Fahem' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mouhib Fahem — Élève Ingénieur en Génie Informatique',
     description: 'Portfolio officiel de Mouhib Fahem - ENICarthage Dernière année GI',
+    images: ['/mouhibfh.jpg'],
   },
+  robots: { index: true, follow: true },
   verification: {
     google: 'gJY-TGj-kIJy4LV73IgKzwO1MEKwVa1OXerpP52piBY',
   },
@@ -91,32 +96,34 @@ const structuredDataGraph = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://mouhibfahem.vercel.app/#website',
-      'url': 'https://mouhibfahem.vercel.app/',
+      '@id': 'https://mouhibfahem.cv/#website',
+      'url': 'https://mouhibfahem.cv/',
       'name': 'Mouhib Fahem',
-      'alternateName': ['Mouhib Fahem', 'Mouhib Fahem Portfolio', 'Mouhib Fahem ENICarthage', 'mouhibfahem'],
+      'alternateName': ['MouhibFahem', 'mouhibfahem.cv', 'Mouhib Fahem Portfolio'],
+      'inLanguage': 'fr-FR',
       'publisher': {
-        '@id': 'https://mouhibfahem.vercel.app/#person',
+        '@id': 'https://mouhibfahem.cv/#person',
       },
     },
     {
       '@type': 'ProfilePage',
-      '@id': 'https://mouhibfahem.vercel.app/#webpage',
-      'url': 'https://mouhibfahem.vercel.app',
+      '@id': 'https://mouhibfahem.cv/#webpage',
+      'url': 'https://mouhibfahem.cv/',
       'name': 'Mouhib Fahem — Portfolio Officiel',
       'isPartOf': {
-        '@id': 'https://mouhibfahem.vercel.app/#website',
+        '@id': 'https://mouhibfahem.cv/#website',
       },
       'mainEntity': {
-        '@id': 'https://mouhibfahem.vercel.app/#person',
+        '@id': 'https://mouhibfahem.cv/#person',
       },
     },
     {
       '@type': 'Person',
-      '@id': 'https://mouhibfahem.vercel.app/#person',
+      '@id': 'https://mouhibfahem.cv/#person',
       'name': 'Mouhib Fahem',
-      'url': 'https://mouhibfahem.vercel.app',
-      'image': 'https://mouhibfahem.vercel.app/mouhibfh.jpg',
+      'alternateName': 'MouhibFahem',
+      'url': 'https://mouhibfahem.cv/',
+      'image': 'https://mouhibfahem.cv/mouhibfh.jpg',
       'sameAs': [
         'https://www.linkedin.com/in/mouhib-fahem-17a1b4342/',
         'https://github.com/mouhibfahem',
@@ -189,22 +196,22 @@ const structuredDataGraph = {
     },
     {
       '@type': 'WebApplication',
-      '@id': 'https://mouhibfahem.vercel.app/#sage100',
+      '@id': 'https://mouhibfahem.cv/#sage100',
       'name': 'Plateforme SaaS Sage 100 Web',
       'applicationCategory': 'BusinessApplication',
       'operatingSystem': 'Web Browser',
       'author': {
-        '@id': 'https://mouhibfahem.vercel.app/#person',
+        '@id': 'https://mouhibfahem.cv/#person',
       },
     },
     {
       '@type': 'WebApplication',
-      '@id': 'https://mouhibfahem.vercel.app/#scoutini',
+      '@id': 'https://mouhibfahem.cv/#scoutini',
       'name': 'Scoutini Platform',
       'applicationCategory': 'SportsApplication',
       'operatingSystem': 'Web Browser',
       'author': {
-        '@id': 'https://mouhibfahem.vercel.app/#person',
+        '@id': 'https://mouhibfahem.cv/#person',
       },
     },
     {
@@ -215,7 +222,7 @@ const structuredDataGraph = {
       'applicationCategory': 'GovernanceApplication',
       'operatingSystem': 'Web Browser',
       'author': {
-        '@id': 'https://mouhibfahem.vercel.app/#person',
+        '@id': 'https://mouhibfahem.cv/#person',
       },
     },
   ],

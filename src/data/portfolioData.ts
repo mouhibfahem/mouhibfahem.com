@@ -69,7 +69,7 @@ export const personalData = {
   grade: "Dernière année (Cycle d'Ingénieur)",
   subtitle: "Dernière année du Cycle d'Ingénieur • Promo 2027",
   institution: "ENICarthage (École Nationale d'Ingénieurs de Carthage)",
-  domain: "mouhibfahem.vercel.app",
+  domain: "mouhibfahem.cv",
   email: "mouhib.fahem@enicar.ucar.tn",
   phone: "+216 24 640 474",
   location: "Tunis, Tunisie",

@@ -16,4 +16,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://mouhibfahem.vercel.app/sitemap.xml
+Sitemap: https://mouhibfahem.cv/sitemap.xml
