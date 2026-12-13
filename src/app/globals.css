@@ -145,6 +145,14 @@ h1 {
   animation: flow 1.8s var(--ease-out) infinite;
 }
 
+/* Ouverture de la palette de commandes */
+@keyframes palette-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+.palette-in {
+  animation: palette-in 180ms var(--ease-out);
+}
+
 /* Entrée unique du haut de page au chargement */
 @keyframes enter {
   from {
@@ -175,7 +183,8 @@ h1 {
   .swap-in,
   .type-line,
   .caret,
-  .flow-dot {
+  .flow-dot,
+  .palette-in {
     animation: none;
   }
   .packets {

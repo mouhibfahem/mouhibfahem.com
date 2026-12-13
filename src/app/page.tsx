@@ -1,6 +1,8 @@
 import LiveFrame from '@/components/LiveFrame';
 import HeroNetwork from '@/components/HeroNetwork';
 import HeroTerminal from '@/components/HeroTerminal';
+import CommandPalette, { PaletteButton } from '@/components/CommandPalette';
+import PingBadge from '@/components/PingBadge';
 import CodeSkills from '@/components/CodeSkills';
 import StatusBar from '@/components/StatusBar';
 import StackFlow from '@/components/StackFlow';
@@ -142,6 +144,7 @@ export default function Home() {
             <a href="#delegue" className="hidden transition-colors hover:text-white md:inline">Délégué</a>
             <a href="#projets" className="hidden transition-colors hover:text-white md:inline">Projets</a>
             <a href="#parcours" className="hidden transition-colors hover:text-white lg:inline">Parcours</a>
+            <PaletteButton />
             <a href="#contact" className="press rounded-full bg-white px-4 py-1.5 font-medium text-night hover:bg-white/90">
               Contact
             </a>
@@ -150,6 +153,7 @@ export default function Home() {
       </header>
 
       <SectionRail />
+      <CommandPalette />
 
       <main id="main">
         {/* Présentation */}
@@ -259,13 +263,7 @@ export default function Home() {
             <div className="wrap">
               <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
                 <div>
-                  <p className="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1 text-sm font-medium text-emerald-300">
-                    <span className="relative flex h-2 w-2" aria-hidden>
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                    </span>
-                    En ligne
-                  </p>
+                  <PingBadge url={p.url} />
                   <h3 className="mt-5 text-6xl font-semibold tracking-[-0.04em] sm:text-7xl">{p.title}</h3>
                   <p className="mt-4 text-lg leading-relaxed text-white/75">{p.text}</p>
                 </div>
