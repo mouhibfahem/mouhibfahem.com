@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
 import './globals.css';
 
-const plex = IBM_Plex_Sans({
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-plex',
+  variable: '--font-sans',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#0B1B33',
 };
 
 export const metadata: Metadata = {
@@ -246,7 +246,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={plex.variable}>
+    <html lang="fr" className={sans.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />

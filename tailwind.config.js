@@ -4,13 +4,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#16181D',
-        muted: '#5A6170',
-        line: '#E3E6EB',
-        navy: { DEFAULT: '#1B3A6B', dark: '#132A4F' },
+        night: '#0B1B33',
+        ink: '#111827',
+        muted: '#596273',
+        line: '#E2E6EC',
+        surface: '#F3F5F8',
+        navy: '#1B3A6B',
+        blue: '#2457C5',
+        teal: '#0F7B78',
       },
       fontFamily: {
-        sans: ['var(--font-plex)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        frame: '0 1px 2px rgba(11,27,51,.06), 0 24px 48px -24px rgba(11,27,51,.25)',
       },
     },
   },

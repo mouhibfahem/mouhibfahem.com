@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -12,13 +16,95 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid #1b3a6b;
+  outline: 2px solid #2457c5;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Boutons : retour immédiat à la pression */
+  .btn {
+    @apply inline-flex items-center rounded-lg px-6 py-3 font-medium;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .btn:active,
+  .press:active {
+    transform: scale(0.97);
+  }
+  .press {
+    transition: transform 160ms var(--ease-out), color 150ms ease, background-color 150ms ease;
+  }
+
+  /* Liens : le soulignement se dessine au survol */
+  .link,
+  .link-light {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 220ms var(--ease-out);
+    padding-bottom: 2px;
+  }
+  .link {
+    @apply text-blue;
+    background-size: 100% 1px;
+    background-image: linear-gradient(rgba(36, 87, 197, 0.3), rgba(36, 87, 197, 0.3)),
+      linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px, 0 1px;
+    background-position: 0 100%, 0 100%;
+  }
+  .link:hover {
+    background-size: 100% 1px, 100% 1px;
+  }
+  .link-light:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Cartes liées : légère élévation au survol */
+  .lift {
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 150ms ease;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    border-color: #c9d1dc;
+    box-shadow: 0 16px 32px -20px rgba(11, 27, 51, 0.3);
+  }
+}
+
+/* Entrée unique du haut de page au chargement */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.enter {
+  animation: enter 600ms var(--ease-out) both;
+}
+
+/* Changement d'onglet des plateformes */
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.swap-in {
+  animation: swap 200ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .enter,
+  .swap-in {
+    animation: none;
+  }
+  .btn,
+  .press,
+  .lift {
+    transition: none;
   }
 }

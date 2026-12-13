@@ -1,352 +1,377 @@
+import LiveProjects from '@/components/LiveProjects';
 import {
   personalData,
   projectsData,
   experienceData,
-  educationData,
   skillCategories,
   certificationsData,
   languagesData,
 } from '@/data/portfolioData';
 
 const project = (id: string) => projectsData.find((p) => p.id === id)!;
-const experience = (id: string) => experienceData.find((e) => e.id === id)!;
+const delegate = experienceData.find((e) => e.id === 'delegue-general')!;
 
-const featured = [
+const live = [
   {
-    ...project('enigov'),
-    image: '/projects/enigov.jpg',
-    role: "Porteur du projet, conception et développement",
-    text: "J'ai lancé EniGov pendant mon mandat de délégué général. Avant, une réclamation passait par des messages éparpillés et il était impossible de savoir où elle en était. Sur EniGov, l'étudiant dépose sa demande, l'administration la traite, et chacun suit son avancement. La plateforme est en production sur son propre domaine.",
+    id: 'enigov',
+    title: 'EniGov',
+    url: 'https://enigov.tn',
+    role: 'Porteur du projet, conception et développement',
+    text: "J'ai lancé EniGov pendant mon mandat de délégué général. Avant, une réclamation passait par des messages éparpillés et personne ne savait où elle en était. Sur EniGov, l'étudiant dépose sa demande, l'administration la traite, et chacun suit son avancement.",
+    tags: project('enigov').tags.filter((t) => !t.includes('.') && t !== 'Production'),
   },
   {
-    ...project('scoutini'),
-    image: '/projects/scoutini.jpg',
+    id: 'scoutini',
+    title: 'Scoutini',
+    url: 'https://www.scoutini.com',
     role: 'Fondateur, développement full-stack',
     text: "Scoutini réunit mes deux passions, le logiciel et le football. Un jeune joueur y crée son CV football avec ses vidéos, et les recruteurs, académies et clubs tunisiens peuvent le trouver et lui proposer un essai.",
+    tags: project('scoutini').tags,
   },
 ];
 
-const secondary = [
+const work = [
   {
-    ...project('soc-lab'),
-    text: "En équipe de 4 : une chaîne complète de détection d'intrusions sur 6 machines virtuelles réparties dans 2 réseaux isolés. Suricata et Zeek côté réseau, Wazuh côté hôte, corrélation dans Splunk et tableaux de bord Grafana. Les attaques simulées depuis Kali sont rattachées à MITRE ATT&CK.",
+    title: 'SOC de laboratoire',
+    when: '2026, équipe de 4',
+    text: "Une chaîne complète de détection d'intrusions sur 6 machines virtuelles et 2 réseaux isolés : Suricata et Zeek côté réseau, Wazuh côté hôte, corrélation dans Splunk, tableaux de bord Grafana. Les attaques simulées depuis Kali sont rattachées à MITRE ATT&CK.",
+    tags: project('soc-lab').tags,
   },
   {
-    ...project('smart-healthcare'),
-    image: '/projects/smart-healthcare.jpg',
-    text: "Une plateforme e-santé qui fait cohabiter SOAP, REST, GraphQL et gRPC dans une même architecture orientée services, avec 25 tests d'intégration, Docker et un déploiement sur Render.",
+    title: 'Smart Healthcare',
+    when: '2026',
+    text: "Une plateforme e-santé qui fait cohabiter SOAP, REST, GraphQL et gRPC dans une même architecture orientée services, avec 25 tests d'intégration et un déploiement Docker sur Render.",
+    tags: project('smart-healthcare').tags,
+    href: project('smart-healthcare').liveUrl,
+  },
+  {
+    title: 'Logiciel comptable SaaS',
+    when: 'Stage Clickovate, 2026',
+    text: 'Des modules comptables (plan comptable, journaux, écritures, Grand-Livre, balances) pour une plateforme destinée à remplacer Sage 100. Stage noté 19/20.',
+    tags: ['Next.js', 'Node.js', 'Prisma', 'PostgreSQL'],
+  },
+  {
+    title: 'BengoDelivery',
+    when: '2025',
+    text: 'Une application Android de suivi des livraisons, deux parcours (contrôleur, livreur), une API Spring Boot 3 sécurisée par JWT et des notifications Firebase.',
+    tags: ['Android', 'Spring Boot 3', 'Oracle', 'Firebase'],
+  },
+  {
+    title: 'Mini ERP en Java',
+    when: '2025',
+    text: 'Clients, commandes, articles et factures, conçus en programmation orientée objet avec des design patterns.',
+    tags: ['Java', 'POO'],
   },
 ];
 
-const others = [
-  { title: 'BengoDelivery', text: 'application Android de suivi des livraisons, API Spring Boot 3 sécurisée par JWT, base Oracle, notifications Firebase.' },
-  { title: 'Mini ERP en Java', text: 'gestion des clients, commandes, articles et factures, en programmation orientée objet.' },
-  { title: 'Modélisation UML', text: "cas d'utilisation, diagrammes de classes et de séquence d'un système complet." },
+const route = [
+  { place: 'Ben Guerdane', when: '2022', what: 'Baccalauréat Mathématiques, avec mention', school: 'Lycée Ben Guerdane' },
+  { place: 'Monastir', when: '2022 à 2024', what: 'Classes préparatoires Mathématiques-Physique', school: 'Faculté des Sciences de Monastir' },
+  { place: 'Tunis', when: '2024 à 2027', what: "Cycle d'ingénieur en génie informatique", school: "École Nationale d'Ingénieurs de Carthage" },
 ];
 
-const delegate = experience('delegue-general');
-const mainCerts = certificationsData.filter((c) => c.featured);
-const otherCerts = certificationsData.filter((c) => !c.featured);
+const certOrder = [
+  'ccna',
+  'aws-cloud-foundations',
+  'nvidia-diffusion-models',
+  'intro-cybersecurity',
+  'python-essentials-2',
+  'python-essentials-1',
+  'intro-data-science',
+  'intro-iot',
+  'github',
+];
+const certs = certOrder.map((id) => certificationsData.find((c) => c.id === id)!).filter(Boolean);
+const [topCerts, moreCerts] = [certs.slice(0, 3), certs.slice(3)];
 
-const linkClass =
-  'text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy';
+const facts = [
+  { value: 'Délégué général', label: 'des étudiants de l’ENICarthage' },
+  { value: '2 plateformes', label: 'en ligne, EniGov et Scoutini' },
+  { value: '9 certifications', label: 'dont Cisco CCNA, AWS et NVIDIA' },
+  { value: 'Février 2027', label: 'début de stage PFE souhaité' },
+];
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function SectionTitle({ title, intro }: { title: string; intro?: string }) {
   return (
-    <section id={id} className="scroll-mt-20 py-14 sm:py-20">
-      <h2 className="border-b-2 border-ink pb-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
-      <div className="mt-10">{children}</div>
-    </section>
+    <div className="max-w-3xl">
+      <h2 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h2>
+      {intro && <p className="mt-5 text-lg leading-relaxed text-muted">{intro}</p>}
+    </div>
   );
-}
-
-function Screenshot({ src, alt, href }: { src: string; alt: string; href?: string }) {
-  const img = (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      width={1440}
-      height={900}
-      className="block w-full rounded-md border border-line"
-    />
-  );
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="block">
-      {img}
-    </a>
-  ) : (
-    img
-  );
-}
-
-function Tags({ tags }: { tags: string[] }) {
-  return <p className="mt-3 text-sm text-muted">{tags.join(', ')}</p>;
 }
 
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur-sm">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
-          <a href="#" className="font-semibold text-ink">
-            Mouhib Fahem
-          </a>
-          <div className="flex items-center gap-5 text-sm text-muted sm:gap-7">
-            <a href="#projets" className="hover:text-ink">Projets</a>
-            <a href="#delegue" className="hidden hover:text-ink sm:inline">Délégué</a>
-            <a href="#parcours" className="hidden hover:text-ink sm:inline">Parcours</a>
-            <a href="#contact" className="hover:text-ink">Contact</a>
-            <a href={personalData.cvPath} className="font-medium text-navy hover:underline">
-              CV
-            </a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-ink">
+        Aller au contenu
+      </a>
+
+      <header className="absolute inset-x-0 top-0 z-20">
+        <nav className="wrap flex items-center justify-between py-6 text-white">
+          <a href="#" className="text-lg font-semibold tracking-tight">Mouhib Fahem</a>
+          <div className="flex items-center gap-6 text-[15px] text-white/75">
+            <a href="#plateformes" className="hidden hover:text-white sm:inline">Plateformes</a>
+            <a href="#projets" className="hidden hover:text-white md:inline">Projets</a>
+            <a href="#delegue" className="hidden hover:text-white md:inline">Délégué</a>
+            <a href="#parcours" className="hidden hover:text-white md:inline">Parcours</a>
+            <a href="#contact" className="hover:text-white">Contact</a>
           </div>
         </nav>
       </header>
 
-      <main className="mx-auto max-w-5xl px-5">
+      <main id="main">
         {/* Présentation */}
-        <section className="grid gap-10 py-16 sm:grid-cols-[1fr_15rem] sm:items-center sm:py-24">
-          <div className="max-w-2xl">
-            <h1 className="text-5xl font-semibold tracking-tighter text-ink sm:text-7xl">Mouhib Fahem</h1>
-            <p className="mt-3 text-lg text-muted">
-              Élève ingénieur en génie informatique à l&apos;ENICarthage, promotion 2027
-            </p>
-            <p className="mt-8 text-lg leading-relaxed text-ink">
-              Je suis originaire de Ben Guerdane et je termine mon cycle d&apos;ingénieur à Tunis. Je
-              développe des applications web complètes, de la base de données à l&apos;interface, et
-              je suis le délégué général des étudiants de mon école. J&apos;ai lancé EniGov, la
-              plateforme de réclamations de l&apos;ENICarthage, et fondé Scoutini, une plateforme de
-              détection de jeunes footballeurs.
-            </p>
-            <p className="mt-6 text-base text-ink">
-              Je cherche un stage de fin d&apos;études de 4 mois minimum, en présentiel, à partir de
-              février 2027.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={personalData.cvPath}
-                className="rounded-md bg-navy px-5 py-2.5 font-medium text-white hover:bg-navy-dark"
-              >
-                Télécharger mon CV
-              </a>
-              <a
-                href={`mailto:${personalData.email}`}
-                className="rounded-md border border-line px-5 py-2.5 font-medium text-ink hover:border-ink/40"
-              >
-                M&apos;écrire
-              </a>
-              <span className="ml-1 flex gap-4 text-sm">
-                <a href={personalData.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  LinkedIn
+        <section className="relative overflow-hidden bg-night text-white">
+          <div className="wrap grid min-h-[100svh] items-center gap-12 pb-16 pt-32 lg:grid-cols-[1.25fr_1fr] lg:pb-20">
+            <div>
+              <p className="enter text-lg text-white/70">Élève ingénieur en génie informatique, ENICarthage</p>
+              <h1 className="enter mt-4 text-6xl font-semibold leading-[0.95] tracking-tighter sm:text-8xl" style={{ animationDelay: '60ms' }}>
+                Mouhib Fahem
+              </h1>
+              <p className="enter mt-8 max-w-xl text-xl leading-relaxed text-white/85" style={{ animationDelay: '120ms' }}>
+                Je développe des applications web complètes et je représente les étudiants de mon école.
+                J&apos;ai lancé EniGov et fondé Scoutini, deux plateformes en ligne aujourd&apos;hui.
+              </p>
+              <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
+                <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">
+                  Télécharger mon CV
                 </a>
-                <a href={personalData.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  GitHub
+                <a href="#plateformes" className="btn text-white ring-1 ring-white/30 hover:ring-white/60">
+                  Voir mes plateformes
                 </a>
-              </span>
+              </div>
+            </div>
+            <div className="enter relative mx-auto w-full max-w-sm lg:max-w-none" style={{ animationDelay: '120ms' }}>
+              <img
+                src="/mouhibfh.jpg"
+                alt="Portrait de Mouhib Fahem"
+                width={600}
+                height={800}
+                className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+              />
             </div>
           </div>
-          <img
-            src="/mouhibfh.jpg"
-            alt="Portrait de Mouhib Fahem"
-            width={480}
-            height={640}
-            className="order-first w-36 rounded-md object-cover sm:order-none sm:w-full"
-          />
+          <div className="border-t border-white/10">
+            <dl className="wrap grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.value} className="pr-6">
+                  <dt className="text-xl font-semibold">{f.value}</dt>
+                  <dd className="mt-1 text-sm text-white/60">{f.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
-        {/* Projets */}
-        <Section id="projets" title="Ce que j'ai construit">
-          <div className="space-y-16">
-            {featured.map((p) => (
-              <article key={p.id}>
-                <Screenshot src={p.image} alt={`Page d'accueil de ${p.title}`} href={p.liveUrl} />
-                <div className="mt-6 max-w-2xl">
-                  <h3 className="text-xl font-semibold text-ink">
-                    {p.title}
-                    {p.liveUrl && (
-                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`ml-3 text-base font-normal ${linkClass}`}>
-                        {p.liveUrl.replace('https://', '')}
-                      </a>
-                    )}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">{p.role}</p>
-                  <p className="mt-4 leading-relaxed text-ink">{p.text}</p>
-                  <Tags tags={p.tags.filter((t) => !t.includes('.') && t !== 'Production')} />
-                </div>
-              </article>
-            ))}
-
-            <div className="grid gap-12 sm:grid-cols-2">
-              {secondary.map((p) => (
-                <article key={p.id}>
-                  {'image' in p && p.image && <Screenshot src={p.image} alt={`Écran de ${p.title}`} href={p.liveUrl} />}
-                  <h3 className={`text-lg font-semibold text-ink ${'image' in p && p.image ? 'mt-5' : ''}`}>{p.title}</h3>
-                  <p className="mt-3 leading-relaxed text-ink">{p.text}</p>
-                  <Tags tags={p.tags} />
-                  {p.liveUrl && (
-                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${linkClass}`}>
-                      Voir la démo
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-ink">Autres projets</h3>
-              <ul className="mt-4 max-w-2xl space-y-2 text-ink">
-                {others.map((o) => (
-                  <li key={o.title}>
-                    <span className="font-medium">{o.title}</span> : {o.text}
-                  </li>
-                ))}
-              </ul>
+        {/* Plateformes en direct */}
+        <section id="plateformes" className="scroll-mt-4 py-24 sm:py-32">
+          <div className="wrap">
+            <SectionTitle
+              title="Mes plateformes en ligne"
+              intro="Ce ne sont pas des captures : les deux sites tournent ici en direct. Faites défiler, cliquez, explorez."
+            />
+            <div className="mt-14">
+              <LiveProjects projects={live} />
             </div>
           </div>
-        </Section>
+        </section>
 
         {/* Délégué */}
-        <Section id="delegue" title="Délégué général des étudiants">
-          <div className="max-w-2xl space-y-4 leading-relaxed text-ink">
-            <p>
-              Depuis 2024, je suis le délégué général des étudiants de l&apos;ENICarthage. Je représente
-              les quelque 800 élèves ingénieurs de l&apos;école auprès de l&apos;administration et de la
-              direction, et je siège au Conseil Scientifique.
-            </p>
-            <p>
-              Avec la déléguée générale adjointe, je coordonne les délégués de classe de toutes les
-              filières : remonter les problèmes, les porter devant la direction et suivre leur
-              résolution. C&apos;est de ce travail qu&apos;est né EniGov.
-            </p>
-            <p>
-              L&apos;école m&apos;a remis une attestation officielle de remerciements pour cet
-              engagement.{' '}
+        <section id="delegue" className="scroll-mt-4 bg-surface py-24 sm:py-32">
+          <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <div>
+              <p className="text-[7rem] font-semibold leading-none tracking-tighter text-navy sm:text-[10rem]">800</p>
+              <p className="mt-4 max-w-xs text-xl text-ink">élèves ingénieurs que je représente à l&apos;ENICarthage</p>
+            </div>
+            <div>
+              <h2 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Délégué général des étudiants</h2>
+              <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink">
+                <p>
+                  Depuis 2024, je porte la voix des étudiants auprès de l&apos;administration et de la
+                  direction de l&apos;école, et je siège au Conseil Scientifique.
+                </p>
+                <p>
+                  Avec la déléguée générale adjointe, je coordonne les délégués de classe de toutes les
+                  filières : faire remonter les problèmes, les défendre devant la direction et suivre
+                  leur résolution. C&apos;est de ce travail qu&apos;est né EniGov.
+                </p>
+                <p>
+                  L&apos;école m&apos;a remis une attestation officielle de remerciements pour cet engagement.
+                  De 2024 à 2026, j&apos;ai aussi été secrétaire général du Microsoft Tech Club ENICarthage.
+                </p>
+              </div>
               {delegate.docUrl && (
-                <a href={delegate.docUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  Voir l&apos;attestation
+                <a href={delegate.docUrl} target="_blank" rel="noopener noreferrer" className="link mt-8 inline-block font-medium">
+                  Voir l&apos;attestation de remerciements
                 </a>
               )}
-            </p>
-            <p>
-              De 2024 à 2026, j&apos;ai aussi été secrétaire général du Microsoft Tech Club ENICarthage,
-              où j&apos;organisais des événements, des hackathons et des formations.
-            </p>
+            </div>
           </div>
-        </Section>
+        </section>
+
+        {/* Autres projets */}
+        <section id="projets" className="scroll-mt-4 py-24 sm:py-32">
+          <div className="wrap">
+            <SectionTitle title="Autres projets" intro="Cybersécurité, architecture logicielle, mobile : ce que j'ai construit en cours, en stage et en équipe." />
+            <ul className="mt-14 border-t border-ink">
+              {work.map((w) => (
+                <li key={w.title} className="grid gap-4 border-b border-line py-9 md:grid-cols-[16rem_1fr_14rem] md:gap-10">
+                  <div>
+                    <h3 className="text-2xl font-semibold tracking-tight text-ink">{w.title}</h3>
+                    <p className="mt-1 text-sm text-muted">{w.when}</p>
+                  </div>
+                  <p className="max-w-2xl leading-relaxed text-ink">{w.text}</p>
+                  <div className="text-sm leading-relaxed text-muted md:text-right">
+                    <p>{w.tags.join(', ')}</p>
+                    {w.href && (
+                      <a href={w.href} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block font-medium">
+                        Voir la démo
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* Parcours */}
-        <Section id="parcours" title="Parcours">
-          <div className="grid gap-12 sm:grid-cols-2">
-            <div>
-              <h3 className="font-semibold text-ink">Formation</h3>
-              <ol className="mt-5 space-y-6">
-                {educationData.map((e) => (
-                  <li key={e.id}>
-                    <p className="text-sm text-muted">{e.period}</p>
-                    <p className="mt-1 font-medium text-ink">{e.degree}</p>
-                    <p className="text-ink">{e.institution}</p>
-                  </li>
+        <section id="parcours" className="scroll-mt-4 bg-night py-24 text-white sm:py-32">
+          <div className="wrap">
+            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">De Ben Guerdane à Tunis</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
+              Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois étapes.
+            </p>
+            <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+              <span aria-hidden className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/20 md:left-2 md:right-8 md:top-[7px] md:h-px md:w-auto" />
+              {route.map((r) => (
+                <li key={r.place} className="relative pl-10 md:pl-0 md:pt-12">
+                  <span aria-hidden className="absolute left-0 top-1 h-4 w-4 rounded-full border-2 border-white bg-night md:top-0" />
+                  <p className="text-4xl font-semibold tracking-tight">{r.place}</p>
+                  <p className="mt-2 text-white/60">{r.when}</p>
+                  <p className="mt-5 text-lg">{r.what}</p>
+                  <p className="mt-1 text-white/60">{r.school}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-20 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-2">
+              {experienceData
+                .filter((e) => e.type === 'Stage')
+                .map((e) => (
+                  <div key={e.id}>
+                    <p className="text-white/60">{e.period}</p>
+                    <p className="mt-2 text-xl font-semibold">
+                      {e.role}, {e.organization}
+                    </p>
+                    <p className="mt-2 leading-relaxed text-white/80">{e.bullets[0]}</p>
+                  </div>
                 ))}
-              </ol>
-            </div>
-            <div>
-              <h3 className="font-semibold text-ink">Expérience</h3>
-              <ol className="mt-5 space-y-6">
-                {experienceData
-                  .filter((e) => e.type === 'Stage')
-                  .map((e) => (
-                    <li key={e.id}>
-                      <p className="text-sm text-muted">{e.period}</p>
-                      <p className="mt-1 font-medium text-ink">
-                        {e.role}, {e.organization}
-                      </p>
-                      <p className="text-ink">{e.bullets[0]}</p>
-                    </li>
-                  ))}
-              </ol>
             </div>
           </div>
-        </Section>
-
-        {/* Compétences */}
-        <Section id="competences" title="Compétences">
-          <dl className="grid max-w-3xl gap-x-10 gap-y-5 sm:grid-cols-[12rem_1fr]">
-            {skillCategories.map((s) => (
-              <div key={s.category} className="contents">
-                <dt className="font-medium text-ink">{s.category}</dt>
-                <dd className="text-ink">{s.skills.map((k) => k.name).join(', ')}</dd>
-              </div>
-            ))}
-            <dt className="font-medium text-ink">Langues</dt>
-            <dd className="text-ink">
-              {languagesData.map((l) => `${l.name} (${l.level.split(' (')[0].replace('Niveau ', '')})`).join(', ')}
-            </dd>
-          </dl>
-        </Section>
+        </section>
 
         {/* Certifications */}
-        <Section id="certifications" title="Certifications">
-          <ul className="grid gap-8 sm:grid-cols-3">
-            {mainCerts.map((c) => (
-              <li key={c.id} className="flex gap-4">
-                {c.image && <img src={c.image} alt="" width={56} height={56} className="h-14 w-14 shrink-0 object-contain" />}
-                <div>
-                  <p className="font-medium text-ink">{c.title}</p>
-                  <p className="text-sm text-muted">
-                    {c.issuer}, {c.date.toLowerCase()}
-                  </p>
-                  {c.verifyUrl && (
-                    <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className={`mt-1 inline-block text-sm ${linkClass}`}>
-                      Vérifier
-                    </a>
-                  )}
+        <section id="certifications" className="scroll-mt-4 py-24 sm:py-32">
+          <div className="wrap">
+            <SectionTitle title="Certifications" intro="Toutes vérifiables en ligne, sur Credly ou auprès de NVIDIA." />
+            <ul className="mt-14 grid gap-6 md:grid-cols-3">
+              {topCerts.map((c) => (
+                <li key={c.id}>
+                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="lift flex h-full flex-col rounded-xl border border-line bg-white p-7">
+                    {c.image && <img src={c.image} alt="" width={96} height={96} className="h-24 w-24 object-contain" />}
+                    <p className="mt-6 text-xl font-semibold leading-snug tracking-tight text-ink">{c.title}</p>
+                    <p className="mt-2 text-muted">
+                      {c.issuer}, {c.date.toLowerCase()}
+                    </p>
+                    <span className="mt-auto pt-6 text-sm font-medium text-blue">Vérifier</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+              {moreCerts.map((c) => (
+                <li key={c.id}>
+                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg p-3 transition-colors duration-150 hover:bg-surface">
+                    {c.image ? (
+                      <img src={c.image} alt="" width={48} height={48} className="h-12 w-12 shrink-0 object-contain" />
+                    ) : (
+                      <span className="h-12 w-12 shrink-0" />
+                    )}
+                    <span>
+                      <span className="block font-medium text-ink">{c.title}</span>
+                      <span className="block text-sm text-muted">{c.issuer.split(' × ')[0]}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Compétences */}
+        <section id="competences" className="scroll-mt-4 bg-surface py-24 sm:py-32">
+          <div className="wrap">
+            <SectionTitle title="Compétences" />
+            <dl className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+              {skillCategories.map((s) => (
+                <div key={s.category} className="border-t border-ink/15 pt-5">
+                  <dt className="font-semibold text-ink">{s.category}</dt>
+                  <dd className="mt-2 leading-relaxed text-muted">{s.skills.map((k) => k.name).join(', ')}</dd>
                 </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 max-w-2xl text-ink">
-            Également : {otherCerts.map((c) => c.title).join(', ')}.{' '}
-            <a href={personalData.credly} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              Tous mes badges sur Credly
-            </a>
-          </p>
-        </Section>
+              ))}
+              <div className="border-t border-ink/15 pt-5">
+                <dt className="font-semibold text-ink">Langues</dt>
+                <dd className="mt-2 leading-relaxed text-muted">
+                  {languagesData.map((l) => `${l.name} (${l.level.split(' (')[0].replace('Niveau ', '').toLowerCase()})`).join(', ')}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
 
         {/* Contact */}
-        <Section id="contact" title="Contact">
-          <p className="max-w-2xl text-lg text-ink">
-            Pour un stage, un projet ou une question, écrivez-moi. Je réponds rapidement.
-          </p>
-          <dl className="mt-8 grid max-w-2xl gap-y-3 sm:grid-cols-[8rem_1fr]">
-            <dt className="text-muted">Email</dt>
-            <dd>
-              <a href={`mailto:${personalData.email}`} className={linkClass}>{personalData.email}</a>
-            </dd>
-            <dt className="text-muted">Téléphone</dt>
-            <dd>
-              <a href={`tel:${personalData.phone.replace(/\s+/g, '')}`} className={linkClass}>{personalData.phone}</a>
-            </dd>
-            <dt className="text-muted">LinkedIn</dt>
-            <dd>
-              <a href={personalData.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>{personalData.linkedinDisplay}</a>
-            </dd>
-            <dt className="text-muted">GitHub</dt>
-            <dd>
-              <a href={personalData.github} target="_blank" rel="noopener noreferrer" className={linkClass}>github.com/mouhibfahem</a>
-            </dd>
-            <dt className="text-muted">CV</dt>
-            <dd>
-              <a href={personalData.cvPath} className={linkClass}>CV_Mouhib_Fahem.pdf</a>
-            </dd>
-          </dl>
-        </Section>
+        <section id="contact" className="scroll-mt-4 bg-night py-24 text-white sm:py-32">
+          <div className="wrap">
+            <h2 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter sm:text-7xl">
+              Je cherche un stage de fin d&apos;études à partir de février 2027.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg text-white/70">4 mois minimum, en présentiel. Écrivez-moi, je réponds rapidement.</p>
+            <div className="mt-12 flex flex-wrap gap-3">
+              <a href={`mailto:${personalData.email}`} className="btn bg-white text-night hover:bg-white/90">
+                Écrire un email
+              </a>
+              <a href={personalData.cvPath} className="btn text-white ring-1 ring-white/30 hover:ring-white/60">
+                Télécharger mon CV
+              </a>
+            </div>
+            <dl className="mt-16 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['Email', personalData.email, `mailto:${personalData.email}`],
+                ['Téléphone', personalData.phone, `tel:${personalData.phone.replace(/\s+/g, '')}`],
+                ['LinkedIn', personalData.linkedinDisplay, personalData.linkedin],
+                ['GitHub', 'github.com/mouhibfahem', personalData.github],
+              ].map(([k, v, href]) => (
+                <div key={k}>
+                  <dt className="text-sm text-white/50">{k}</dt>
+                  <dd className="mt-1">
+                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="link-light break-all">
+                      {v}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-line">
-        <p className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted">
-          © {new Date().getFullYear()} Mouhib Fahem, {personalData.location}
-        </p>
+      <footer className="bg-night text-white/50">
+        <div className="wrap">
+          <p className="border-t border-white/10 py-8 text-sm">
+            © {new Date().getFullYear()} Mouhib Fahem, {personalData.location}
+          </p>
+        </div>
       </footer>
     </>
   );
