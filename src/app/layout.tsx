@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Schibsted_Grotesk } from 'next/font/google';
+import { Bricolage_Grotesque, JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import './globals.css';
 
 const sans = Schibsted_Grotesk({
@@ -8,6 +8,15 @@ const sans = Schibsted_Grotesk({
   variable: '--font-sans',
   display: 'swap',
 });
+
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-mono', display: 'swap' });
 
 export const viewport: Viewport = {
   themeColor: '#0B1B33',
@@ -242,7 +251,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={sans.variable}>
+    <html lang="fr" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />

@@ -1,4 +1,8 @@
 import LiveFrame from '@/components/LiveFrame';
+import HeroNetwork from '@/components/HeroNetwork';
+import HeroTerminal from '@/components/HeroTerminal';
+import SectionRail from '@/components/SectionRail';
+import TunisClock from '@/components/TunisClock';
 import {
   personalData,
   projectsData,
@@ -33,12 +37,14 @@ const live = [
 const work = [
   {
     title: 'SOC de laboratoire',
+    field: 'Cybersécurité',
     when: '2026, équipe de 4',
     text: "Une chaîne complète de détection d'intrusions sur 6 machines virtuelles et 2 réseaux isolés : Suricata et Zeek côté réseau, Wazuh côté hôte, corrélation dans Splunk, tableaux de bord Grafana. Les attaques simulées depuis Kali sont rattachées à MITRE ATT&CK.",
     tags: project('soc-lab').tags,
   },
   {
     title: 'Smart Healthcare',
+    field: 'Architecture',
     when: '2026',
     text: "Une plateforme e-santé qui fait cohabiter SOAP, REST, GraphQL et gRPC dans une même architecture orientée services, avec 25 tests d'intégration et un déploiement Docker sur Render.",
     tags: project('smart-healthcare').tags,
@@ -46,18 +52,21 @@ const work = [
   },
   {
     title: 'Logiciel comptable SaaS',
+    field: 'SaaS',
     when: 'Stage Clickovate, 2026',
     text: 'Des modules comptables (plan comptable, journaux, écritures, Grand-Livre, balances) pour une plateforme destinée à remplacer Sage 100. Stage noté 19/20.',
     tags: ['Next.js', 'Node.js', 'Prisma', 'PostgreSQL'],
   },
   {
     title: 'BengoDelivery',
+    field: 'Mobile',
     when: '2025',
     text: 'Une application Android de suivi des livraisons, deux parcours (contrôleur, livreur), une API Spring Boot 3 sécurisée par JWT et des notifications Firebase.',
     tags: ['Android', 'Spring Boot 3', 'Oracle', 'Firebase'],
   },
   {
     title: 'Mini ERP en Java',
+    field: 'Logiciel',
     when: '2025',
     text: 'Clients, commandes, articles et factures, conçus en programmation orientée objet avec des design patterns.',
     tags: ['Java', 'POO'],
@@ -65,9 +74,9 @@ const work = [
 ];
 
 const route = [
-  { place: 'Ben Guerdane', when: '2022', what: 'Baccalauréat Mathématiques, avec mention', school: 'Lycée Ben Guerdane' },
-  { place: 'Monastir', when: '2022 à 2024', what: 'Classes préparatoires Mathématiques-Physique', school: 'Faculté des Sciences de Monastir' },
-  { place: 'Tunis', when: '2024 à 2027', what: "Cycle d'ingénieur en génie informatique", school: "École Nationale d'Ingénieurs de Carthage" },
+  { place: 'Ben Guerdane', hash: '2f1a9c3', msg: 'bac: mathématiques, mention', when: '2022', what: 'Baccalauréat Mathématiques, avec mention', school: 'Lycée Ben Guerdane' },
+  { place: 'Monastir', hash: '7be04d1', msg: 'prépa: maths-physique', when: '2022 à 2024', what: 'Classes préparatoires Mathématiques-Physique', school: 'Faculté des Sciences de Monastir' },
+  { place: 'Tunis', hash: 'c4e8a12', msg: 'ingénieur: génie informatique', when: '2024 à 2027', what: "Cycle d'ingénieur en génie informatique", school: "École Nationale d'Ingénieurs de Carthage" },
 ];
 
 const certOrder = [
@@ -86,11 +95,22 @@ const certs = certOrder.map((id) => certificationsData.find((c) => c.id === id)!
 const [topCerts, moreCerts] = [certs.slice(0, 4), certs.slice(4)];
 
 const facts = [
-  { value: 'Délégué général', label: 'des étudiants de l’ENICarthage' },
-  { value: '2 plateformes', label: 'en ligne, EniGov et Scoutini' },
-  { value: '10 certifications', label: 'dont Cisco CCNA, AWS et NVIDIA' },
-  { value: 'Promotion 2027', label: 'dernière année du cycle d’ingénieur' },
+  { value: '800', label: 'élèves ingénieurs représentés' },
+  { value: '2', label: 'plateformes en production' },
+  { value: '10', label: 'certifications vérifiables' },
+  { value: '19/20', label: 'note de stage chez Clickovate' },
 ];
+
+const orgs = [
+  { name: 'ENICarthage', note: "École d'ingénieurs" },
+  { name: 'Cisco', note: 'CCNA et 5 badges' },
+  { name: 'AWS', note: 'Cloud Foundations' },
+  { name: 'NVIDIA', note: '2 certificats DLI' },
+  { name: 'Clickovate', note: 'Stage, noté 19/20' },
+  { name: 'Tunisie Telecom', note: 'Stage réseau' },
+];
+
+const roles = ['Délégué général des étudiants', "Porteur d'EniGov", 'Fondateur de Scoutini'];
 
 function SectionTitle({ title, intro }: { title: string; intro?: string }) {
   return (
@@ -108,114 +128,216 @@ export default function Home() {
         Aller au contenu
       </a>
 
-      <header className="absolute inset-x-0 top-0 z-20">
-        <nav className="wrap flex items-center justify-between py-6 text-white">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night/95 backdrop-blur-md">
+        <nav className="wrap flex items-center justify-between py-4 text-white">
           <a href="#" className="text-lg font-semibold tracking-tight">Mouhib Fahem</a>
-          <div className="flex items-center gap-6 text-[15px] text-white/75">
-            <a href="#enigov" className="hidden hover:text-white sm:inline">EniGov</a>
-            <a href="#scoutini" className="hidden hover:text-white sm:inline">Scoutini</a>
-            <a href="#projets" className="hidden hover:text-white md:inline">Projets</a>
-            <a href="#delegue" className="hidden hover:text-white md:inline">Délégué</a>
-            <a href="#parcours" className="hidden hover:text-white md:inline">Parcours</a>
-            <a href="#contact" className="hover:text-white">Contact</a>
+          <div className="flex items-center gap-6 text-[15px] text-white/70">
+            <a href="#enigov" className="hidden transition-colors hover:text-white sm:inline">EniGov</a>
+            <a href="#scoutini" className="hidden transition-colors hover:text-white sm:inline">Scoutini</a>
+            <a href="#delegue" className="hidden transition-colors hover:text-white md:inline">Délégué</a>
+            <a href="#projets" className="hidden transition-colors hover:text-white md:inline">Projets</a>
+            <a href="#parcours" className="hidden transition-colors hover:text-white lg:inline">Parcours</a>
+            <a href="#contact" className="press rounded-full bg-white px-4 py-1.5 font-medium text-night hover:bg-white/90">
+              Contact
+            </a>
           </div>
         </nav>
       </header>
 
+      <SectionRail />
+
       <main id="main">
         {/* Présentation */}
-        <section className="relative overflow-hidden bg-night text-white">
-          <div className="wrap grid min-h-[100svh] items-center gap-12 pb-16 pt-32 lg:grid-cols-[1.25fr_1fr] lg:pb-20">
-            <div>
-              <p className="enter text-lg text-white/70">Élève ingénieur en génie informatique, ENICarthage</p>
-              <h1 className="enter mt-4 text-6xl font-semibold leading-[0.95] tracking-tighter sm:text-8xl" style={{ animationDelay: '60ms' }}>
-                Mouhib Fahem
+        <section id="top" className="relative -mt-[69px] overflow-hidden bg-night pt-[69px] text-white">
+          <HeroNetwork />
+          <div className="wrap relative grid items-end gap-6 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1.15fr_1fr]">
+            <div className="self-center pb-6 pt-16 lg:pb-24 lg:pt-10">
+              <div className="enter flex flex-wrap items-center gap-x-5 gap-y-3">
+                <p className="inline-flex rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm text-white/75">
+                  Élève ingénieur en génie informatique, ENICarthage
+                </p>
+                <TunisClock />
+              </div>
+              <h1
+                className="enter mt-7 text-[clamp(3.75rem,9vw,8.25rem)] font-semibold leading-[0.9] tracking-[-0.04em]"
+                style={{ animationDelay: '60ms' }}
+              >
+                <span className="outline-text">Mouhib</span>
+                <br />
+                Fahem
               </h1>
-              <p className="enter mt-8 max-w-xl text-xl leading-relaxed text-white/85" style={{ animationDelay: '120ms' }}>
-                Je développe des applications web complètes et je représente les étudiants de mon école.
-                J&apos;ai lancé EniGov et fondé Scoutini, deux plateformes en ligne aujourd&apos;hui.
+              <p className="enter mt-8 max-w-xl text-xl leading-relaxed text-white/80" style={{ animationDelay: '120ms' }}>
+                Je conçois des applications web complètes, de l&apos;interface à la base de données, et je les mets
+                en ligne. Deux d&apos;entre elles servent aujourd&apos;hui de vrais utilisateurs.
               </p>
               <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
                 <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">
                   Télécharger mon CV
                 </a>
-                <a href="#enigov" className="btn text-white ring-1 ring-white/30 hover:ring-white/60">
+                <a href="#enigov" className="btn text-white ring-1 ring-white/25 hover:bg-white/[0.06] hover:ring-white/50">
                   Voir mes plateformes
                 </a>
               </div>
+              <ul className="enter mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-white/70" style={{ animationDelay: '240ms' }}>
+                {roles.map((r) => (
+                  <li key={r} className="flex items-center gap-2.5">
+                    <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 fill-sky">
+                      <path d="M6.5 11.2 3.3 8l-1 1 4.2 4.2 7.2-7.2-1-1z" />
+                    </svg>
+                    {r}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="enter relative mx-auto w-full max-w-sm lg:max-w-none" style={{ animationDelay: '120ms' }}>
+            <div className="enter relative mx-auto w-full max-w-md self-end lg:max-w-none" style={{ animationDelay: '100ms' }}>
+              <div aria-hidden className="glow absolute inset-x-[-10%] bottom-0 top-[5%]" />
               <img
-                src="/mouhibfh.jpg"
-                alt="Portrait de Mouhib Fahem"
-                width={600}
-                height={800}
-                className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+                src="/mouhib-cutout.webp"
+                alt="Portrait de Mouhib Fahem en costume"
+                width={906}
+                height={1025}
+                className="fade-bottom relative mx-auto w-full max-w-[34rem]"
               />
+              <div className="enter absolute bottom-16 -left-16 hidden lg:block" style={{ animationDelay: '400ms' }}>
+                <HeroTerminal />
+              </div>
             </div>
           </div>
-          <div className="border-t border-white/10">
-            <dl className="wrap grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4">
-              {facts.map((f) => (
-                <div key={f.value} className="pr-6">
-                  <dt className="text-xl font-semibold">{f.value}</dt>
-                  <dd className="mt-1 text-sm text-white/60">{f.label}</dd>
+          <div className="relative border-t border-white/10 bg-night/60 backdrop-blur-sm">
+            <dl className="wrap grid grid-cols-2 lg:grid-cols-4">
+              {facts.map((f, i) => (
+                <div key={f.label} className={`py-8 ${i % 2 ? 'pl-6' : ''} ${i > 0 ? 'lg:border-l lg:border-white/10 lg:pl-8' : ''}`}>
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd>
+                    <span className="block text-4xl font-semibold tracking-tight sm:text-5xl">{f.value}</span>
+                    <span className="mt-2 block text-sm text-white/60">{f.label}</span>
+                  </dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {live.map((p, i) => (
-          <section key={p.id} id={p.id} className={`scroll-mt-4 py-24 sm:py-32 ${i % 2 ? 'bg-surface' : ''}`}>
+        {/* Organismes */}
+        <section aria-labelledby="orgs" className="border-b border-white/10 bg-night pb-16 text-white">
+          <div className="wrap">
+            <h2 id="orgs" className="pt-14 text-lg font-medium text-white/60">Formé, certifié et passé en stage chez</h2>
+            <ul className="mt-6 grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-3 lg:grid-cols-6">
+              {orgs.map((o) => (
+                <li key={o.name} className="flex h-24 flex-col items-center justify-center border-b border-r border-white/10 px-3 text-center transition-colors duration-200 hover:bg-white/[0.04]">
+                  <span className="font-display text-xl font-semibold tracking-tight">{o.name}</span>
+                  <span className="mt-1 text-xs text-white/50">{o.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Plateformes en ligne */}
+        <div className="overflow-hidden bg-abyss text-white">
+          <div className="wrap pt-24 sm:pt-32">
+            <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Deux plateformes que j&apos;ai construites, en ligne aujourd&apos;hui.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
+              Ce ne sont pas des captures : les sites tournent ici en direct. Faites défiler, cliquez, explorez.
+            </p>
+          </div>
+        {live.map((p) => (
+          <section key={p.id} id={p.id} className="scroll-mt-16 py-20 sm:py-28">
             <div className="wrap">
-              <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-end lg:gap-16">
+              <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
                 <div>
-                  <p className="inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 text-sm font-medium text-teal">
-                    <span className="h-2 w-2 rounded-full bg-teal" aria-hidden />
+                  <p className="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1 text-sm font-medium text-emerald-300">
+                    <span className="relative flex h-2 w-2" aria-hidden>
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                    </span>
                     En ligne
                   </p>
-                  <h2 className="mt-5 text-5xl font-semibold tracking-tighter text-ink sm:text-7xl">{p.title}</h2>
-                  <p className="mt-3 text-lg text-muted">{p.role}</p>
+                  <h3 className="mt-5 text-6xl font-semibold tracking-[-0.04em] sm:text-7xl">{p.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-white/75">{p.text}</p>
                 </div>
-                <div>
-                  <p className="text-lg leading-relaxed text-ink">{p.text}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted">{p.tags.join(', ')}</p>
-                </div>
+                <dl className="grid content-end gap-6 sm:grid-cols-2 lg:pb-2">
+                  <div className="border-t border-white/10 pt-4">
+                    <dt className="text-sm text-white/50">Mon rôle</dt>
+                    <dd className="mt-1 text-white">{p.role}</dd>
+                  </div>
+                  <div className="border-t border-white/10 pt-4">
+                    <dt className="text-sm text-white/50">Adresse</dt>
+                    <dd className="mt-1">
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="link-light text-white">
+                        {p.url.replace(/^https:\/\/(www\.)?/, '')}
+                      </a>
+                    </dd>
+                  </div>
+                  <div className="border-t border-white/10 pt-4 sm:col-span-2">
+                    <dt className="text-sm text-white/50">Technologies</dt>
+                    <dd className="mt-3 flex flex-wrap gap-2">
+                      {p.tags.map((t) => (
+                        <span key={t} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-sm text-white/80 ring-1 ring-white/10">
+                          {t}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
               </div>
-              <div className="mt-12">
+              <div className="mt-14">
                 <LiveFrame url={p.url} title={p.title} />
               </div>
             </div>
           </section>
         ))}
+        </div>
 
         {/* Délégué */}
-        <section id="delegue" className="scroll-mt-4 bg-surface py-24 sm:py-32">
-          <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-            <div>
-              <p className="text-[7rem] font-semibold leading-none tracking-tighter text-navy sm:text-[10rem]">800</p>
-              <p className="mt-4 max-w-xs text-xl text-ink">élèves ingénieurs que je représente à l&apos;ENICarthage</p>
+        <section id="delegue" className="scroll-mt-16 py-24 sm:py-32">
+          <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+            <div className="relative">
+              <img
+                src="/mouhib.jpg"
+                alt="Mouhib Fahem à l'ENICarthage"
+                width={768}
+                height={1024}
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_20%]"
+              />
+              <div className="absolute -bottom-8 right-4 rounded-2xl bg-night px-7 py-6 text-white shadow-frame sm:-right-8">
+                <p className="text-6xl font-semibold tracking-tighter">800</p>
+                <p className="mt-1 max-w-[11rem] text-sm text-white/70">élèves ingénieurs que je représente</p>
+              </div>
             </div>
-            <div>
+            <div className="pt-6 lg:pt-0">
               <h2 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Délégué général des étudiants</h2>
-              <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink">
+              <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink/85">
                 <p>
-                  Depuis 2024, je porte la voix des étudiants auprès de l&apos;administration et de la
-                  direction de l&apos;école, et je siège au Conseil Scientifique.
+                  Depuis 2024, je porte la voix des étudiants de l&apos;ENICarthage auprès de l&apos;administration et
+                  de la direction de l&apos;école, et je siège au Conseil Scientifique.
                 </p>
                 <p>
-                  Avec la déléguée générale adjointe, je coordonne les délégués de classe de toutes les
-                  filières : faire remonter les problèmes, les défendre devant la direction et suivre
-                  leur résolution. C&apos;est de ce travail qu&apos;est né EniGov.
-                </p>
-                <p>
-                  L&apos;école m&apos;a remis une attestation officielle de remerciements pour cet engagement.
-                  De 2024 à 2026, j&apos;ai aussi été secrétaire général du Microsoft Tech Club ENICarthage.
+                  Avec la déléguée générale adjointe, je coordonne les délégués de classe de toutes les filières :
+                  faire remonter les problèmes, les défendre devant la direction et suivre leur résolution.
+                  C&apos;est de ce travail qu&apos;est né EniGov.
                 </p>
               </div>
+              <dl className="mt-10 grid gap-6 sm:grid-cols-2">
+                <div className="border-t border-line pt-4">
+                  <dt className="font-semibold text-ink">Conseil Scientifique</dt>
+                  <dd className="mt-1 text-muted">Membre élu, représentant des étudiants</dd>
+                </div>
+                <div className="border-t border-line pt-4">
+                  <dt className="font-semibold text-ink">Microsoft Tech Club</dt>
+                  <dd className="mt-1 text-muted">Secrétaire général, de 2024 à 2026</dd>
+                </div>
+              </dl>
               {delegate.docUrl && (
-                <a href={delegate.docUrl} target="_blank" rel="noopener noreferrer" className="link mt-8 inline-block font-medium">
+                <a
+                  href={delegate.docUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn mt-10 bg-night text-white hover:bg-navy"
+                >
                   Voir l&apos;attestation de remerciements
                 </a>
               )}
@@ -224,13 +346,14 @@ export default function Home() {
         </section>
 
         {/* Autres projets */}
-        <section id="projets" className="scroll-mt-4 py-24 sm:py-32">
+        <section id="projets" className="scroll-mt-16 bg-surface py-24 sm:py-32">
           <div className="wrap">
             <SectionTitle title="Autres projets" intro="Cybersécurité, architecture logicielle, mobile : ce que j'ai construit en cours, en stage et en équipe." />
-            <ul className="mt-14 border-t border-ink">
+            <ul className="mt-14 border-t border-ink/80">
               {work.map((w) => (
-                <li key={w.title} className="grid gap-4 border-b border-line py-9 md:grid-cols-[16rem_1fr_14rem] md:gap-10">
+                <li key={w.title} className="grid gap-4 border-b border-ink/10 py-9 transition-colors duration-200 hover:bg-white md:grid-cols-[16rem_1fr_14rem] md:gap-10 md:px-4">
                   <div>
+                    <p className="mb-3 inline-flex rounded-full bg-navy/[0.07] px-2.5 py-0.5 text-sm font-medium text-navy">{w.field}</p>
                     <h3 className="text-2xl font-semibold tracking-tight text-ink">{w.title}</h3>
                     <p className="mt-1 text-sm text-muted">{w.when}</p>
                   </div>
@@ -250,18 +373,30 @@ export default function Home() {
         </section>
 
         {/* Parcours */}
-        <section id="parcours" className="scroll-mt-4 bg-night py-24 text-white sm:py-32">
+        <section id="parcours" className="scroll-mt-16 bg-night py-24 text-white sm:py-32">
           <div className="wrap">
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">De Ben Guerdane à Tunis</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
-              Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois étapes.
+              Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois commits.
             </p>
             <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
               <span aria-hidden className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/20 md:left-2 md:right-8 md:top-[7px] md:h-px md:w-auto" />
-              {route.map((r) => (
+              {route.map((r, i) => (
                 <li key={r.place} className="relative pl-10 md:pl-0 md:pt-12">
-                  <span aria-hidden className="absolute left-0 top-1 h-4 w-4 rounded-full border-2 border-white bg-night md:top-0" />
-                  <p className="text-4xl font-semibold tracking-tight">{r.place}</p>
+                  <span
+                    aria-hidden
+                    className={`absolute left-0 top-1 h-4 w-4 rounded-full border-2 md:top-0 ${
+                      i === route.length - 1 ? 'border-sky bg-sky shadow-[0_0_0_6px_rgba(122,167,255,0.18)]' : 'border-white bg-night'
+                    }`}
+                  />
+                  <p className="flex flex-wrap items-center gap-2 font-mono text-[13px] text-white/50">
+                    <span className="text-sky">{r.hash}</span>
+                    {r.msg}
+                    {i === route.length - 1 && (
+                      <span className="rounded border border-sky/50 px-1.5 text-[11px] text-sky">HEAD</span>
+                    )}
+                  </p>
+                  <p className="mt-4 text-4xl font-semibold tracking-tight">{r.place}</p>
                   <p className="mt-2 text-white/60">{r.when}</p>
                   <p className="mt-5 text-lg">{r.what}</p>
                   <p className="mt-1 text-white/60">{r.school}</p>
@@ -285,19 +420,21 @@ export default function Home() {
         </section>
 
         {/* Certifications */}
-        <section id="certifications" className="scroll-mt-4 py-24 sm:py-32">
+        <section id="certifications" className="scroll-mt-16 py-24 sm:py-32">
           <div className="wrap">
             <SectionTitle title="Certifications" intro="Toutes vérifiables en ligne, sur Credly ou auprès de NVIDIA." />
             <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {topCerts.map((c) => (
                 <li key={c.id}>
-                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="lift flex h-full flex-col rounded-xl border border-line bg-white p-7">
-                    {c.image && <img src={c.image} alt="" width={96} height={96} className="h-24 w-24 object-contain" />}
-                    <p className="mt-6 text-xl font-semibold leading-snug tracking-tight text-ink">{c.title}</p>
-                    <p className="mt-2 text-muted">
+                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="lift flex h-full flex-col rounded-xl border border-line bg-white p-4 pb-6">
+                    <span className="flex h-36 items-center justify-center rounded-lg bg-surface">
+                      {c.image && <img src={c.image} alt="" width={96} height={96} className="h-24 w-24 object-contain" />}
+                    </span>
+                    <p className="mt-6 px-2 text-lg font-semibold leading-snug tracking-tight text-ink">{c.title}</p>
+                    <p className="mt-2 px-2 text-sm text-muted">
                       {c.issuer}, {c.date.toLowerCase()}
                     </p>
-                    <span className="mt-auto pt-6 text-sm font-medium text-blue">Vérifier</span>
+                    <span className="mt-auto px-2 pt-6 text-sm font-medium text-blue">Vérifier le certificat</span>
                   </a>
                 </li>
               ))}
@@ -323,14 +460,20 @@ export default function Home() {
         </section>
 
         {/* Compétences */}
-        <section id="competences" className="scroll-mt-4 bg-surface py-24 sm:py-32">
+        <section id="competences" className="scroll-mt-16 bg-surface py-24 sm:py-32">
           <div className="wrap">
             <SectionTitle title="Compétences" />
             <dl className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {skillCategories.map((s) => (
                 <div key={s.category} className="border-t border-ink/15 pt-5">
                   <dt className="font-semibold text-ink">{s.category}</dt>
-                  <dd className="mt-2 leading-relaxed text-muted">{s.skills.map((k) => k.name).join(', ')}</dd>
+                  <dd className="mt-4 flex flex-wrap gap-2">
+                    {s.skills.map((k) => (
+                      <span key={k.name} className="rounded-md bg-white px-2.5 py-1 text-sm text-ink/80 ring-1 ring-line">
+                        {k.name}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
               <div className="border-t border-ink/15 pt-5">
@@ -344,9 +487,10 @@ export default function Home() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="scroll-mt-4 bg-night py-24 text-white sm:py-32">
-          <div className="wrap">
-            <h2 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter sm:text-7xl">
+        <section id="contact" className="relative scroll-mt-16 overflow-hidden bg-night pt-24 text-white sm:pt-32">
+          <div aria-hidden className="glow absolute -right-40 -top-40 h-[36rem] w-[36rem] opacity-60" />
+          <div className="wrap relative">
+            <h2 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
               Un projet, une question, une opportunité ? Écrivez-moi.
             </h2>
             <p className="mt-6 max-w-2xl text-lg text-white/70">Je réponds rapidement, par email ou sur LinkedIn.</p>
@@ -354,21 +498,21 @@ export default function Home() {
               <a href={`mailto:${personalData.email}`} className="btn bg-white text-night hover:bg-white/90">
                 Écrire un email
               </a>
-              <a href={personalData.cvPath} className="btn text-white ring-1 ring-white/30 hover:ring-white/60">
+              <a href={personalData.cvPath} className="btn text-white ring-1 ring-white/25 hover:bg-white/[0.06] hover:ring-white/50">
                 Télécharger mon CV
               </a>
             </div>
-            <dl className="mt-16 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="mt-20 grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ['Email', personalData.email, `mailto:${personalData.email}`],
                 ['Téléphone', personalData.phone, `tel:${personalData.phone.replace(/\s+/g, '')}`],
                 ['LinkedIn', personalData.linkedinDisplay, personalData.linkedin],
                 ['GitHub', 'github.com/mouhibfahem', personalData.github],
               ].map(([k, v, href]) => (
-                <div key={k}>
+                <div key={k} className="border-b border-white/10 py-8 lg:border-b-0">
                   <dt className="text-sm text-white/50">{k}</dt>
-                  <dd className="mt-1">
-                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="link-light break-all">
+                  <dd className="mt-2">
+                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="link-light break-all text-lg">
                       {v}
                     </a>
                   </dd>
@@ -376,16 +520,17 @@ export default function Home() {
               ))}
             </dl>
           </div>
+          <footer className="relative mt-16 border-t border-white/10">
+            <div className="wrap flex flex-wrap justify-between gap-4 py-8 text-sm text-white/50">
+              <p>© {new Date().getFullYear()} Mouhib Fahem</p>
+              <p>{personalData.location}</p>
+            </div>
+            <p aria-hidden className="select-none overflow-hidden whitespace-nowrap text-center text-[19vw] font-semibold leading-[0.78] tracking-[-0.05em] text-white/[0.05]">
+              Mouhib Fahem
+            </p>
+          </footer>
         </section>
       </main>
-
-      <footer className="bg-night text-white/50">
-        <div className="wrap">
-          <p className="border-t border-white/10 py-8 text-sm">
-            © {new Date().getFullYear()} Mouhib Fahem, {personalData.location}
-          </p>
-        </div>
-      </footer>
     </>
   );
 }
