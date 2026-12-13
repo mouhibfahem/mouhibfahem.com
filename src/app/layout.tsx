@@ -129,6 +129,7 @@ const structuredDataGraph = {
         'https://github.com/mouhibfahem',
         'https://www.credly.com/users/mouhib-fahem',
         'https://www.instagram.com/mouhib_fahem/',
+        'https://www.facebook.com/mouhib.fahem.5',
       ],
       'jobTitle': 'Élève Ingénieur en Génie Informatique',
       'description': 'Élève ingénieur tunisien né en 2003, originaire de Ben Guerdane (Médenine), en dernière année de Génie Informatique à l\'ENICarthage (promo 2027) et Délégué Général des Étudiants. Porteur d\'EniGov (enigov.tn) et fondateur de Scoutini (scoutini.com). Développeur full-stack (Next.js, React, Node.js, Spring Boot) avec des compétences en cybersécurité & SOC, réseaux CCNA, cloud AWS et IA générative (NVIDIA). Recherche un stage PFE dès février 2027.',
