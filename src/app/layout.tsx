@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const sans = Schibsted_Grotesk({
+// Une seule famille, déclinée en largeur : normale pour le texte, élargie pour les titres.
+const sans = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: 'variable',
+  axes: ['wdth'],
   variable: '--font-sans',
-  display: 'swap',
-});
-
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
   display: 'swap',
 });
 
@@ -251,7 +246,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+    <html lang="fr" className={`${sans.variable} ${mono.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />

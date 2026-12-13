@@ -84,9 +84,28 @@ html {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
 }
-h1, h2, h3 {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
+h1, h2, h3, .font-display {
+  font-stretch: 118%;
   text-wrap: balance;
+}
+h1 {
+  font-stretch: 125%;
+}
+
+/* Panneau du portrait : bleu profond, plus clair vers le bas */
+.portrait-panel {
+  background: linear-gradient(180deg, #0E1D36 0%, #12284A 100%);
+  box-shadow: 0 40px 100px -40px rgba(74, 124, 255, 0.5);
+}
+
+/* Texte en contour discret derrière le portrait */
+.outline-text-soft {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(160, 190, 255, 0.28);
+}
+/* Contre-jour bleu le long de la silhouette */
+.rim-light {
+  filter: drop-shadow(0 0 1.5px rgba(170, 200, 255, 0.55)) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
 }
 
 /* Lumière derrière le portrait et les vitrines */
@@ -114,6 +133,16 @@ h1, h2, h3 {
 }
 .caret {
   animation: blink 1s steps(1) infinite;
+}
+
+/* Requête qui traverse le schéma d'architecture */
+@keyframes flow {
+  0% { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: calc(100% - 7px); opacity: 0; }
+}
+.flow-dot {
+  animation: flow 1.8s var(--ease-out) infinite;
 }
 
 /* Entrée unique du haut de page au chargement */
@@ -145,7 +174,8 @@ h1, h2, h3 {
   .enter,
   .swap-in,
   .type-line,
-  .caret {
+  .caret,
+  .flow-dot {
     animation: none;
   }
   .packets {

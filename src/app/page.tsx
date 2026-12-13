@@ -1,6 +1,9 @@
 import LiveFrame from '@/components/LiveFrame';
 import HeroNetwork from '@/components/HeroNetwork';
 import HeroTerminal from '@/components/HeroTerminal';
+import CodeSkills from '@/components/CodeSkills';
+import StatusBar from '@/components/StatusBar';
+import StackFlow from '@/components/StackFlow';
 import SectionRail from '@/components/SectionRail';
 import TunisClock from '@/components/TunisClock';
 import {
@@ -20,6 +23,7 @@ const live = [
     id: 'enigov',
     title: 'EniGov',
     url: 'https://enigov.tn',
+    flow: [{ layer: 'client', tech: 'React + Vite' }, { layer: 'api', tech: 'Spring Boot 3' }, { layer: 'données', tech: 'PostgreSQL' }],
     role: 'Porteur du projet, conception et développement',
     text: "J'ai lancé EniGov pendant mon mandat de délégué général. Avant, une réclamation passait par des messages éparpillés et personne ne savait où elle en était. Sur EniGov, l'étudiant dépose sa demande, l'administration la traite, et chacun suit son avancement.",
     tags: project('enigov').tags.filter((t) => !t.includes('.') && t !== 'Production'),
@@ -28,6 +32,7 @@ const live = [
     id: 'scoutini',
     title: 'Scoutini',
     url: 'https://www.scoutini.com',
+    flow: [{ layer: 'client', tech: 'React + Tailwind' }, { layer: 'api', tech: 'Node + Express' }, { layer: 'données', tech: 'Prisma + Postgres' }],
     role: 'Fondateur, développement full-stack',
     text: "Scoutini réunit mes deux passions, le logiciel et le football. Un jeune joueur y crée son CV football avec ses vidéos, et les recruteurs, académies et clubs tunisiens peuvent le trouver et lui proposer un essai.",
     tags: project('scoutini').tags,
@@ -80,10 +85,10 @@ const route = [
 ];
 
 const certOrder = [
-  'ccna',
-  'aws-cloud-foundations',
   'nvidia-agentic-ai',
   'nvidia-diffusion-models',
+  'ccna',
+  'aws-cloud-foundations',
   'intro-cybersecurity',
   'python-essentials-2',
   'python-essentials-1',
@@ -103,9 +108,9 @@ const facts = [
 
 const orgs = [
   { name: 'ENICarthage', note: "École d'ingénieurs" },
+  { name: 'NVIDIA', note: '2 certificats DLI' },
   { name: 'Cisco', note: 'CCNA et 5 badges' },
   { name: 'AWS', note: 'Cloud Foundations' },
-  { name: 'NVIDIA', note: '2 certificats DLI' },
   { name: 'Clickovate', note: 'Stage, noté 19/20' },
   { name: 'Tunisie Telecom', note: 'Stage réseau' },
 ];
@@ -189,16 +194,35 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="enter relative mx-auto w-full max-w-md self-end lg:max-w-none" style={{ animationDelay: '100ms' }}>
-              <div aria-hidden className="glow absolute inset-x-[-10%] bottom-0 top-[5%]" />
-              <img
-                src="/mouhib-cutout.webp"
-                alt="Portrait de Mouhib Fahem en costume"
-                width={906}
-                height={1025}
-                className="fade-bottom relative mx-auto w-full max-w-[34rem]"
-              />
-              <div className="enter absolute bottom-16 -left-16 hidden lg:block" style={{ animationDelay: '400ms' }}>
+            <div className="enter relative mx-auto mb-10 w-full max-w-[26rem] self-center lg:ml-auto xl:mb-40 xl:mt-8" style={{ animationDelay: '100ms' }}>
+              <div className="relative pt-10">
+                {/* Panneau plus bas que le portrait : la tête sort du cadre */}
+                <div className="portrait-panel absolute inset-x-0 bottom-0 top-[22%] overflow-hidden rounded-[28px] border border-white/10">
+                  <div aria-hidden className="hero-grid absolute inset-0 opacity-70" />
+                  <div aria-hidden className="glow absolute inset-x-[-20%] bottom-[-10%] top-[10%]" />
+                  <p
+                    aria-hidden
+                    className="outline-text-soft absolute inset-x-0 top-6 select-none text-center text-[5.5rem] font-bold leading-[0.85] tracking-tight"
+                    style={{ fontStretch: '125%' }}
+                  >
+                    FULL
+                    <br />
+                    STACK
+                  </p>
+                </div>
+                <img
+                  src="/mouhib-cuir.webp"
+                  alt="Portrait de Mouhib Fahem en veste en cuir noire"
+                  width={1000}
+                  height={1547}
+                  className="rim-light fade-bottom relative z-10 mx-auto block w-[84%]"
+                />
+                <p className="absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-full bg-night/70 px-3 py-1 text-xs text-white/80 ring-1 ring-white/10 backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+                  Ben Guerdane, Tunis
+                </p>
+              </div>
+              <div className="enter absolute -bottom-32 -left-32 z-30 hidden xl:block" style={{ animationDelay: '400ms' }}>
                 <HeroTerminal />
               </div>
             </div>
@@ -272,6 +296,12 @@ export default function Home() {
                     </dd>
                   </div>
                   <div className="border-t border-white/10 pt-4 sm:col-span-2">
+                    <dt className="text-sm text-white/50">Architecture</dt>
+                    <dd className="mt-3">
+                      <StackFlow steps={p.flow} />
+                    </dd>
+                  </div>
+                  <div className="border-t border-white/10 pt-4 sm:col-span-2">
                     <dt className="text-sm text-white/50">Technologies</dt>
                     <dd className="mt-3 flex flex-wrap gap-2">
                       {p.tags.map((t) => (
@@ -284,7 +314,7 @@ export default function Home() {
                 </dl>
               </div>
               <div className="mt-14">
-                <LiveFrame url={p.url} title={p.title} />
+                <LiveFrame url={p.url} title={p.title} preview={`/projects/${p.id}.jpg`} />
               </div>
             </div>
           </section>
@@ -296,12 +326,12 @@ export default function Home() {
           <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
             <div className="relative">
               <img
-                src="/mouhib.jpg"
-                alt="Mouhib Fahem à l'ENICarthage"
-                width={768}
-                height={1024}
+                src="/mouhibfh.jpg"
+                alt="Mouhib Fahem en costume, délégué général des étudiants"
+                width={600}
+                height={750}
                 loading="lazy"
-                className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_20%]"
+                className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_15%]"
               />
               <div className="absolute -bottom-8 right-4 rounded-2xl bg-night px-7 py-6 text-white shadow-frame sm:-right-8">
                 <p className="text-6xl font-semibold tracking-tighter">800</p>
@@ -460,29 +490,34 @@ export default function Home() {
         </section>
 
         {/* Compétences */}
-        <section id="competences" className="scroll-mt-16 bg-surface py-24 sm:py-32">
-          <div className="wrap">
-            <SectionTitle title="Compétences" />
-            <dl className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-              {skillCategories.map((s) => (
-                <div key={s.category} className="border-t border-ink/15 pt-5">
-                  <dt className="font-semibold text-ink">{s.category}</dt>
-                  <dd className="mt-4 flex flex-wrap gap-2">
-                    {s.skills.map((k) => (
-                      <span key={k.name} className="rounded-md bg-white px-2.5 py-1 text-sm text-ink/80 ring-1 ring-line">
-                        {k.name}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-              <div className="border-t border-ink/15 pt-5">
-                <dt className="font-semibold text-ink">Langues</dt>
-                <dd className="mt-2 leading-relaxed text-muted">
-                  {languagesData.map((l) => `${l.name} (${l.level.split(' (')[0].replace('Niveau ', '').toLowerCase()})`).join(', ')}
-                </dd>
-              </div>
-            </dl>
+        <section id="competences" className="scroll-mt-16 bg-abyss py-24 text-white sm:py-32">
+          <div className="wrap grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+            <div>
+              <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Compétences</h2>
+              <p className="mt-5 text-lg leading-relaxed text-white/65">
+                Du back-end au réseau, en passant par la sécurité et l&apos;IA : les outils avec lesquels je construis.
+              </p>
+              <dl className="mt-10 space-y-5 border-t border-white/10 pt-6">
+                {languagesData.map((l) => (
+                  <div key={l.name} className="flex items-baseline justify-between gap-4">
+                    <dt className="text-white">{l.name}</dt>
+                    <dd className="text-sm text-white/55">{l.level.split(' (')[0]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <CodeSkills
+              groups={skillCategories.map((c) => ({
+                key: c.category
+                  .normalize('NFD')
+                  .replace(/[\u0300-\u036f]/g, '')
+                  .split(/[^A-Za-z]+/)
+                  .filter(Boolean)
+                  .map((w, i) => (i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase()))
+                  .join(''),
+                items: c.skills.map((k) => k.name),
+              }))}
+            />
           </div>
         </section>
 
@@ -491,7 +526,7 @@ export default function Home() {
           <div aria-hidden className="glow absolute -right-40 -top-40 h-[36rem] w-[36rem] opacity-60" />
           <div className="wrap relative">
             <h2 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
-              Un projet, une question, une opportunité ? Écrivez-moi.
+              Un projet, une question, une opportunité ? Écrivez-moi.
             </h2>
             <p className="mt-6 max-w-2xl text-lg text-white/70">Je réponds rapidement, par email ou sur LinkedIn.</p>
             <div className="mt-12 flex flex-wrap gap-3">
@@ -525,9 +560,10 @@ export default function Home() {
               <p>© {new Date().getFullYear()} Mouhib Fahem</p>
               <p>{personalData.location}</p>
             </div>
-            <p aria-hidden className="select-none overflow-hidden whitespace-nowrap text-center text-[19vw] font-semibold leading-[0.78] tracking-[-0.05em] text-white/[0.05]">
+            <p aria-hidden className="select-none overflow-hidden whitespace-nowrap text-center text-[13.5vw] font-semibold leading-[0.8] tracking-[-0.05em] text-white/[0.05]">
               Mouhib Fahem
             </p>
+            <StatusBar />
           </footer>
         </section>
       </main>

@@ -1,5 +1,6 @@
-// Cadre de navigateur sombre contenant le vrai site en direct (défilable, cliquable).
-export default function LiveFrame({ url, title }: { url: string; title: string }) {
+// Cadre de navigateur sombre. Sur ordinateur : le vrai site en direct (défilable, cliquable).
+// Sur mobile : une capture nette qui ouvre le site, car un site intégré dans 350 px s'affiche mal.
+export default function LiveFrame({ url, title, preview }: { url: string; title: string; preview: string }) {
   const host = url.replace(/^https:\/\/(www\.)?/, '');
   return (
     <div className="relative">
@@ -24,12 +25,20 @@ export default function LiveFrame({ url, title }: { url: string; title: string }
           </a>
           <span className="w-[3.25rem]" aria-hidden />
         </div>
+
+        <a href={url} target="_blank" rel="noopener noreferrer" className="group relative block md:hidden">
+          <img src={preview} alt={`Page d'accueil de ${title}`} width={1440} height={900} loading="lazy" className="block w-full" />
+          <span className="m-4 flex items-center justify-center rounded-lg bg-white py-3 text-sm font-medium text-night shadow-frame transition-transform duration-150 group-active:scale-[0.97]">
+            Ouvrir {host} en direct
+          </span>
+        </a>
+
         <iframe
           title={`Site en direct de ${title}`}
           src={url}
           loading="lazy"
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          className="block h-[36rem] w-full bg-[#0E1A2E] sm:h-[44rem]"
+          className="hidden h-[40rem] w-full bg-[#0E1A2E] md:block lg:h-[44rem]"
         />
       </div>
     </div>
