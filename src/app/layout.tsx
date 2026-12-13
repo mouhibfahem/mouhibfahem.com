@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'Mouhib Fahem (MouhibFahem) — Ingénieur Informatique | Portfolio',
-  description: 'Portfolio officiel de Mouhib Fahem, élève ingénieur en Génie Informatique à l\'ENICarthage (Dernière année) et Délégué Général des Étudiants. Développeur full-stack (Next.js, Node.js, Spring Boot), certifié NVIDIA en IA générative, CCNA et AWS Cloud. Recherche un stage PFE dès février 2027.',
+  description: 'Mouhib Fahem, élève ingénieur en Génie Informatique à l\'ENICarthage, Délégué Général des Étudiants, porteur d\'EniGov et fondateur de Scoutini.',
   applicationName: 'Mouhib Fahem',
   appleWebApp: {
     title: 'Mouhib Fahem',
