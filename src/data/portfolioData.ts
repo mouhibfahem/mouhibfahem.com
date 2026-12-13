@@ -96,7 +96,7 @@ export const personalData = {
   highlights: [
     { label: "Formation Ingénieur", value: "Dernière année", description: "ENICarthage (Promo 2027)" },
     { label: "Dernier Stage", value: "Note 19/20", description: "Clickovate — SaaS Sage 100" },
-    { label: "Certifications", value: "9 certifs", description: "NVIDIA, CCNA, AWS, Python, GitHub" },
+    { label: "Certifications", value: "10 certifs", description: "NVIDIA, CCNA, AWS, Python, GitHub" },
     { label: "En production", value: "enigov.tn", description: "Plateforme EniGov déployée" },
   ]
 };
@@ -464,6 +464,17 @@ export const skillCategories: SkillCategory[] = [
 const credlyBadge = (id: string) => `https://www.credly.com/badges/${id}/public_url`;
 
 export const certificationsData: Certification[] = [
+  {
+    id: "nvidia-agentic-ai",
+    title: "Building Agentic AI Applications with Large Language Models",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "Novembre 2026",
+    badgeText: "IA agentique",
+    description: "Conception d'applications d'IA agentique avec des grands modèles de langage : agents, outils, orchestration et raisonnement en plusieurs étapes.",
+    image: "/badges/nvidia-agentic-ai.svg",
+    verifyUrl: "https://learn.nvidia.com/certificates?id=1L3uDwKhT7Om1mzfmvUCBQ",
+    featured: true,
+  },
   {
     id: "nvidia-diffusion-models",
     title: "Generative AI with Diffusion Models",

@@ -183,6 +183,7 @@ const structuredDataGraph = {
         'Docker',
       ],
       'hasCredential': [
+        ['Building Agentic AI Applications with Large Language Models', 'NVIDIA Deep Learning Institute', 'https://learn.nvidia.com/certificates?id=1L3uDwKhT7Om1mzfmvUCBQ'],
         ['Generative AI with Diffusion Models', 'NVIDIA Deep Learning Institute', 'https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw'],
         ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco', 'https://www.credly.com/badges/d3c2c599-a13b-4135-9858-9597f3bcd8bc/public_url'],
         ['AWS Academy Graduate - Cloud Foundations', 'Amazon Web Services', 'https://www.credly.com/badges/0f3b35a5-7f1d-41c4-a795-bfcca85dbe39/public_url'],

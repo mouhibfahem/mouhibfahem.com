@@ -73,6 +73,7 @@ const route = [
 const certOrder = [
   'ccna',
   'aws-cloud-foundations',
+  'nvidia-agentic-ai',
   'nvidia-diffusion-models',
   'intro-cybersecurity',
   'python-essentials-2',
@@ -82,12 +83,12 @@ const certOrder = [
   'github',
 ];
 const certs = certOrder.map((id) => certificationsData.find((c) => c.id === id)!).filter(Boolean);
-const [topCerts, moreCerts] = [certs.slice(0, 3), certs.slice(3)];
+const [topCerts, moreCerts] = [certs.slice(0, 4), certs.slice(4)];
 
 const facts = [
   { value: 'Délégué général', label: 'des étudiants de l’ENICarthage' },
   { value: '2 plateformes', label: 'en ligne, EniGov et Scoutini' },
-  { value: '9 certifications', label: 'dont Cisco CCNA, AWS et NVIDIA' },
+  { value: '10 certifications', label: 'dont Cisco CCNA, AWS et NVIDIA' },
   { value: 'Promotion 2027', label: 'dernière année du cycle d’ingénieur' },
 ];
 
@@ -287,7 +288,7 @@ export default function Home() {
         <section id="certifications" className="scroll-mt-4 py-24 sm:py-32">
           <div className="wrap">
             <SectionTitle title="Certifications" intro="Toutes vérifiables en ligne, sur Credly ou auprès de NVIDIA." />
-            <ul className="mt-14 grid gap-6 md:grid-cols-3">
+            <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {topCerts.map((c) => (
                 <li key={c.id}>
                   <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="lift flex h-full flex-col rounded-xl border border-line bg-white p-7">
