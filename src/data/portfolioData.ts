@@ -73,8 +73,8 @@ export const personalData = {
   email: "mouhib.fahem@enicar.ucar.tn",
   phone: "+216 24 640 474",
   location: "Tunis, Tunisie",
-  linkedin: "https://www.linkedin.com/in/mouhib-fahem-17a1b4342/",
-  linkedinDisplay: "linkedin.com/in/mouhib-fahem-17a1b4342",
+  linkedin: "https://www.linkedin.com/in/mouhib-fahem/",
+  linkedinDisplay: "linkedin.com/in/mouhib-fahem",
   github: "https://github.com/mouhibfahem",
   credly: "https://www.credly.com/users/mouhib-fahem",
   availability: "Recherche un stage PFE — à partir de février 2027, 4 mois minimum, en présentiel",
@@ -174,10 +174,11 @@ export const projectsData: Project[] = [
     description: "Conception, développement et déploiement en production d'une plateforme web dédiée à la gouvernance étudiante à l'ENICarthage. Accessible sur enigov.tn, elle centralise les réclamations étudiantes, la communication et le suivi des requêtes avec l'administration.",
     detailedPoints: [
       "Conception et développement full-stack réactif et ergonomique pour plus de 800 étudiants.",
+      "Back-end API REST sécurisé en Java Spring Boot 3 (Spring Security / JWT, Spring Data JPA) sur PostgreSQL ; front React (Vite) + Tailwind CSS.",
       "Gestion centralisée des réclamations étudiantes, communication directe et suivi transparent des demandes.",
       "Déploiement en production avec nom de domaine dédié (enigov.tn) et utilisation active par la communauté étudiante."
     ],
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Production", "enigov.tn"],
+    tags: ["React", "Vite", "Spring Boot 3", "Java", "Spring Security (JWT)", "JPA", "PostgreSQL", "Production"],
     liveUrl: "https://enigov.tn",
   },
   {

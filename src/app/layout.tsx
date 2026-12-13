@@ -125,7 +125,7 @@ const structuredDataGraph = {
       'url': 'https://mouhibfahem.cv/',
       'image': 'https://mouhibfahem.cv/mouhibfh.jpg',
       'sameAs': [
-        'https://www.linkedin.com/in/mouhib-fahem-17a1b4342/',
+        'https://www.linkedin.com/in/mouhib-fahem/',
         'https://github.com/mouhibfahem',
         'https://www.credly.com/users/mouhib-fahem',
         'https://www.instagram.com/mouhib_fahem/',

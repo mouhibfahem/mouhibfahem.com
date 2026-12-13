@@ -40,7 +40,7 @@ Avant cela, il a été **Secrétaire Général du Microsoft Tech Club ENICarthag
 ## Porteur d'EniGov et fondateur de Scoutini
 
 ### EniGov : https://enigov.tn
-Plateforme web de gouvernance étudiante de l'ENICarthage, imaginée et portée par Mouhib Fahem dans le cadre de son mandat de Délégué Général. Elle centralise les réclamations étudiantes, la communication avec l'administration et le suivi transparent des demandes. Elle est en production sur son propre nom de domaine et utilisée par la communauté étudiante (environ 800 étudiants). Technologies : Next.js, React, TypeScript, Tailwind CSS, Node.js.
+Plateforme web de gouvernance étudiante de l'ENICarthage, imaginée et portée par Mouhib Fahem dans le cadre de son mandat de Délégué Général. Elle centralise les réclamations étudiantes, la communication avec l'administration et le suivi transparent des demandes. Elle est en production sur son propre nom de domaine et utilisée par la communauté étudiante (environ 800 étudiants). Technologies : React (Vite), Tailwind CSS, Java Spring Boot 3 (Spring Security / JWT, Spring Data JPA), PostgreSQL.
 
 ### Scoutini : https://scoutini.com
 Mouhib Fahem est le fondateur de Scoutini, une plateforme tunisienne de détection et de recrutement de jeunes talents du football. Elle met en relation les jeunes joueurs avec les recruteurs, les académies et les clubs : profils de joueurs, compétences, vidéos de matchs et demandes d'essai. Le projet réunit ses deux passions, l'ingénierie logicielle et le football. Technologies : React, Node.js, Express, Prisma ORM, PostgreSQL.
@@ -90,7 +90,7 @@ Stage de fin d'études (PFE) d'au moins 4 mois à partir de février 2027, en pr
 - **Email (école)** : mouhib.fahem@enicar.ucar.tn
 - **Email (personnel)** : mouhib.fahem28@gmail.com
 - **Téléphone** : +216 24 640 474
-- **LinkedIn** : https://www.linkedin.com/in/mouhib-fahem-17a1b4342/
+- **LinkedIn** : https://www.linkedin.com/in/mouhib-fahem/
 - **GitHub** : https://github.com/mouhibfahem
 - **Instagram** : https://www.instagram.com/mouhib_fahem/
 - **Facebook** : Mouhib Fahem
