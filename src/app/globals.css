@@ -175,17 +175,9 @@ h1 {
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.tn-branch .tn-line {
-  transition-duration: 0.9s;
-  transition-delay: 2.4s;
-}
-.tn-branch > :not(.tn-line),
 .tn-node {
   opacity: 0;
   transition: opacity 0.5s ease;
-}
-.tn-branch > :not(.tn-line) {
-  transition-delay: 3s;
 }
 .tn-packet {
   opacity: 0;
@@ -194,8 +186,7 @@ h1 {
 .tn-on .tn-line {
   stroke-dashoffset: 0;
 }
-.tn-on .tn-node,
-.tn-on .tn-branch > :not(.tn-line) {
+.tn-on .tn-node {
   opacity: 1;
 }
 .tn-on .tn-packet {
@@ -275,8 +266,7 @@ h1 {
     animation: none;
   }
   .tn-line,
-  .tn-node,
-  .tn-branch > * {
+  .tn-node {
     transition: none !important;
   }
   .packets {

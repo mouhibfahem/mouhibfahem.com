@@ -403,6 +403,21 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
               Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois sauts.
             </p>
+            <div className="mt-12 overflow-x-auto rounded-xl border border-white/10 bg-[#0B1424] px-5 py-4 font-mono text-[13px] leading-6">
+              <p>
+                <span className="text-sky">~ $ </span>traceroute tunis
+              </p>
+              <p className="text-white/60">traceroute vers tunis (ENICarthage), 3 sauts maximum</p>
+              {route.map((r, i) => (
+                <p key={r.place} className="whitespace-pre text-white/75">
+                  {` ${i + 1}  `}
+                  <span className="text-white">{r.place.toLowerCase().replace(/\s+/g, '-').padEnd(14)}</span>
+                  <span className="text-sky">{r.when.replace(' à ', '-').padEnd(12)}</span>
+                  {r.msg}
+                  {i === route.length - 1 && <span className="text-emerald-400">{'   ✓ destination atteinte'}</span>}
+                </p>
+              ))}
+            </div>
             <div className="mt-14">
               <TunisiaRoute hops={route} />
             </div>
