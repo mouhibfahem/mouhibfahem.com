@@ -7,7 +7,7 @@ export default function LiveFrame({ url, title, preview }: { url: string; title:
   const [demo, setDemo] = useState(false);
   const host = url.replace(/^https:\/\/(www\.)?/, '');
   return (
-    <div className="relative">
+    <div className="reveal relative">
       <div aria-hidden className="glow absolute -inset-x-10 -top-10 bottom-0 opacity-70" />
       <div className="relative overflow-hidden rounded-2xl bg-[#0E1A2E] shadow-showcase">
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">

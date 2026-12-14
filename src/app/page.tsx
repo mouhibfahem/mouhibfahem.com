@@ -2,6 +2,8 @@ import LiveFrame from '@/components/LiveFrame';
 import HeroNetwork from '@/components/HeroNetwork';
 import HeroTerminal from '@/components/HeroTerminal';
 import CommandPalette, { PaletteButton } from '@/components/CommandPalette';
+import TunisiaRoute from '@/components/TunisiaRoute';
+import Motion from '@/components/Motion';
 import Logo from '@/components/Logo';
 import KeyboardNav from '@/components/KeyboardNav';
 import PingBadge from '@/components/PingBadge';
@@ -88,6 +90,15 @@ const route = [
   { place: 'Tunis', hash: 'c4e8a12', msg: 'ingénieur: génie informatique', when: '2024 à 2027', what: "Cycle d'ingénieur en génie informatique", school: "École Nationale d'Ingénieurs de Carthage" },
 ];
 
+// Pour chaque compétence, les projets qui l'utilisent (affichés dans l'onglet projets.md).
+const allProjects = [...live, ...work].map((p) => ({ title: p.title, tags: p.tags.map((t) => t.toLowerCase()) }));
+const skillUses: Record<string, string[]> = Object.fromEntries(
+  skillCategories
+    .flatMap((c) => c.skills.map((k) => k.name))
+    .map((k) => [k, allProjects.filter((p) => p.tags.includes(k.toLowerCase())).map((p) => p.title)] as const)
+    .filter(([, ps]) => ps.length > 0),
+);
+
 const certOrder = [
   'nvidia-agentic-ai',
   'nvidia-diffusion-models',
@@ -123,7 +134,7 @@ const orgs = [
 function SectionTitle({ title, intro }: { title: string; intro?: string }) {
   return (
     <div className="max-w-3xl">
-      <h2 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h2>
+      <h2 className="reveal text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h2>
       {intro && <p className="mt-5 text-lg leading-relaxed text-muted">{intro}</p>}
     </div>
   );
@@ -158,6 +169,7 @@ export default function Home() {
 
       <SectionRail />
       <CommandPalette />
+      <Motion />
       <KeyboardNav />
 
       <main id="main">
@@ -186,7 +198,7 @@ export default function Home() {
                 Scoutini, je conçois et déploie des applications web de bout en bout.
               </p>
               <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
-                <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">
+                <a href={personalData.cvPath} data-magnetic className="btn magnetic bg-white text-night hover:bg-white/90">
                   Télécharger mon CV
                 </a>
                 <a href="#enigov" className="btn text-white ring-1 ring-white/25 hover:bg-white/[0.06] hover:ring-white/50">
@@ -195,7 +207,7 @@ export default function Home() {
               </div>
             </div>
             <div className="enter relative mx-auto mb-10 w-full max-w-[24rem] self-center lg:ml-auto xl:my-12" style={{ animationDelay: '100ms' }}>
-              <figure className="relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgba(74,124,255,0.55)]">
+              <figure data-tilt className="tilt relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgba(74,124,255,0.55)]">
                 <img
                   src="/mouhib-studio.webp"
                   alt="Portrait de Mouhib Fahem en veste en cuir noire"
@@ -204,6 +216,7 @@ export default function Home() {
                   className="block aspect-[3/4] w-full object-cover"
                 />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/70 to-transparent" />
+                <div aria-hidden className="tilt-sheen absolute inset-0" />
                 <figcaption className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full bg-night/70 px-3 py-1 text-xs text-white/85 ring-1 ring-white/10 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
                   Ben Guerdane, Tunis
@@ -220,7 +233,7 @@ export default function Home() {
                 <div key={f.label} className={`py-8 ${i % 2 ? 'pl-6' : ''} ${i > 0 ? 'lg:border-l lg:border-white/10 lg:pl-8' : ''}`}>
                   <dt className="sr-only">{f.label}</dt>
                   <dd>
-                    <span className="block text-4xl font-semibold tracking-tight sm:text-5xl">{f.value}</span>
+                    <span data-count={f.value} className="block text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">{f.value}</span>
                     <span className="mt-2 block text-sm text-white/60">{f.label}</span>
                   </dd>
                 </div>
@@ -247,7 +260,7 @@ export default function Home() {
         {/* Plateformes en ligne */}
         <div className="overflow-hidden bg-abyss text-white">
           <div className="wrap pt-24 sm:pt-32">
-            <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            <h2 className="reveal max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Deux plateformes que j&apos;ai construites, en ligne aujourd&apos;hui.
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
@@ -320,7 +333,7 @@ export default function Home() {
               </div>
             </div>
             <div className="pt-6 lg:pt-0">
-              <h2 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Délégué général des étudiants</h2>
+              <h2 className="reveal text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Délégué général des étudiants</h2>
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink/85">
                 <p>
                   Depuis 2024, je porte la voix des étudiants de l&apos;ENICarthage auprès de l&apos;administration et
@@ -386,43 +399,13 @@ export default function Home() {
         {/* Parcours */}
         <section id="parcours" className="scroll-mt-16 bg-night py-24 text-white sm:py-32">
           <div className="wrap">
-            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">De Ben Guerdane à Tunis</h2>
+            <h2 className="reveal text-4xl font-semibold tracking-tight sm:text-5xl">De Ben Guerdane à Tunis</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
               Je suis né en 2003 à Ben Guerdane, dans le sud-est tunisien. Trois villes, trois sauts.
             </p>
-            <div className="mt-12 overflow-x-auto rounded-xl border border-white/10 bg-[#0B1424] px-5 py-4 font-mono text-[13px] leading-6">
-              <p>
-                <span className="text-sky">~ $ </span>traceroute tunis
-              </p>
-              <p className="text-white/60">traceroute vers tunis (ENICarthage), 3 sauts maximum</p>
-              {route.map((r, i) => (
-                <p key={r.place} className="whitespace-pre text-white/75">
-                  {` ${i + 1}  `}
-                  <span className="text-white">{r.place.toLowerCase().replace(/\s+/g, '-').padEnd(14)}</span>
-                  <span className="text-sky">{r.when.replace(' à ', '-').padEnd(12)}</span>
-                  {r.msg}
-                  {i === route.length - 1 && <span className="text-emerald-400">{'   ✓ destination atteinte'}</span>}
-                </p>
-              ))}
+            <div className="mt-14">
+              <TunisiaRoute hops={route} />
             </div>
-            <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-              <span aria-hidden className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/20 md:left-2 md:right-8 md:top-[7px] md:h-px md:w-auto" />
-              {route.map((r, i) => (
-                <li key={r.place} className="relative pl-10 md:pl-0 md:pt-12">
-                  <span
-                    aria-hidden
-                    className={`absolute left-0 top-1 h-4 w-4 rounded-full border-2 md:top-0 ${
-                      i === route.length - 1 ? 'border-sky bg-sky shadow-[0_0_0_6px_rgba(122,167,255,0.18)]' : 'border-white bg-night'
-                    }`}
-                  />
-                  <p className="font-mono text-[13px] text-sky">saut {i + 1}</p>
-                  <p className="mt-3 text-4xl font-semibold tracking-tight">{r.place}</p>
-                  <p className="mt-2 text-white/60">{r.when}</p>
-                  <p className="mt-5 text-lg">{r.what}</p>
-                  <p className="mt-1 text-white/60">{r.school}</p>
-                </li>
-              ))}
-            </ol>
             <div className="mt-20 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-2">
               {experienceData
                 .filter((e) => e.type === 'Stage')
@@ -483,7 +466,7 @@ export default function Home() {
         <section id="competences" className="scroll-mt-16 bg-abyss py-24 text-white sm:py-32">
           <div className="wrap grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
-              <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Compétences</h2>
+              <h2 className="reveal text-4xl font-semibold tracking-tight sm:text-5xl">Compétences</h2>
               <p className="mt-5 text-lg leading-relaxed text-white/65">
                 Du back-end au réseau, en passant par la sécurité et l&apos;IA : les outils avec lesquels je construis.
               </p>
@@ -507,6 +490,7 @@ export default function Home() {
                   .join(''),
                 items: c.skills.map((k) => k.name),
               }))}
+              uses={skillUses}
             />
           </div>
         </section>
@@ -515,12 +499,12 @@ export default function Home() {
         <section id="contact" className="relative scroll-mt-16 overflow-hidden bg-night pt-24 text-white sm:pt-32">
           <div aria-hidden className="glow absolute -right-40 -top-40 h-[36rem] w-[36rem] opacity-60" />
           <div className="wrap relative">
-            <h2 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
+            <h2 className="reveal max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
               Un projet, une question, une opportunité ? Écrivez-moi.
             </h2>
             <p className="mt-6 max-w-2xl text-lg text-white/70">Je réponds rapidement, par email ou sur LinkedIn.</p>
             <div className="mt-12 flex flex-wrap gap-3">
-              <a href={`mailto:${personalData.email}`} className="btn bg-white text-night hover:bg-white/90">
+              <a href={`mailto:${personalData.email}`} data-magnetic className="btn magnetic bg-white text-night hover:bg-white/90">
                 Écrire un email
               </a>
               <a href={personalData.cvPath} className="btn text-white ring-1 ring-white/25 hover:bg-white/[0.06] hover:ring-white/50">
