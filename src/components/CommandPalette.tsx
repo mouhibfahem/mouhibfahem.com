@@ -145,13 +145,13 @@ export function PaletteButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event('open-palette'))}
-      className="press hidden items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/70 hover:border-white/35 hover:text-white lg:inline-flex"
-      aria-label="Ctrl K, ouvrir la palette de commandes"
+      className="press inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-white/15 text-sm text-white/70 hover:border-white/35 hover:text-white lg:h-auto lg:w-auto lg:px-3 lg:py-1.5"
+      aria-label="Rechercher (Ctrl K)"
     >
       <svg aria-hidden viewBox="0 0 20 20" className="h-3.5 w-3.5 fill-current">
         <path d="M8.5 3a5.5 5.5 0 0 1 4.38 8.82l3.65 3.65-1.06 1.06-3.65-3.65A5.5 5.5 0 1 1 8.5 3Zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
       </svg>
-      <kbd className="font-mono text-xs">Ctrl K</kbd>
+      <kbd className="hidden font-mono text-xs lg:inline">Ctrl K</kbd>
     </button>
   );
 }

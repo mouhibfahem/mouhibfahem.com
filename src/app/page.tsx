@@ -182,8 +182,9 @@ export default function Home() {
                 Fahem
               </h1>
               <p className="enter mt-8 max-w-xl text-xl leading-relaxed text-white/80" style={{ animationDelay: '120ms' }}>
-                Je conçois des applications web complètes, de l&apos;interface à la base de données, et je les mets
-                en ligne. Deux d&apos;entre elles servent aujourd&apos;hui de vrais utilisateurs.
+                Je conçois et déploie des applications web complètes, de l&apos;interface à la base de données.
+                Délégué général de 800 étudiants, j&apos;ai créé EniGov pour qu&apos;ils suivent leurs réclamations.
+                Avec Scoutini, j&apos;aide les jeunes footballeurs tunisiens à se faire repérer.
               </p>
               <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
                 <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">

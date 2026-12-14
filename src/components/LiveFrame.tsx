@@ -1,6 +1,10 @@
-// Cadre de navigateur sombre. Sur ordinateur : le vrai site en direct (défilable, cliquable).
-// Sur mobile : une capture nette qui ouvre le site, car un site intégré dans 350 px s'affiche mal.
+'use client';
+import { useState } from 'react';
+
+// Cadre de navigateur : une capture d'abord (toujours lisible, même si le site intégré est bloqué),
+// puis le vrai site sur demande. Sur mobile, uniquement la capture et le lien, car un site intégré dans 350 px s'affiche mal.
 export default function LiveFrame({ url, title, preview }: { url: string; title: string; preview: string }) {
+  const [demo, setDemo] = useState(false);
   const host = url.replace(/^https:\/\/(www\.)?/, '');
   return (
     <div className="relative">
@@ -26,20 +30,33 @@ export default function LiveFrame({ url, title, preview }: { url: string; title:
           <span className="w-[3.25rem]" aria-hidden />
         </div>
 
-        <a href={url} target="_blank" rel="noopener noreferrer" className="group relative block md:hidden">
-          <img src={preview} alt={`Page d'accueil de ${title}`} width={1440} height={900} loading="lazy" className="block w-full" />
-          <span className="m-4 flex items-center justify-center rounded-lg bg-white py-3 text-sm font-medium text-night shadow-frame transition-transform duration-150 group-active:scale-[0.97]">
-            Ouvrir {host} en direct
-          </span>
-        </a>
-
-        <iframe
-          title={`Site en direct de ${title}`}
-          src={url}
-          loading="lazy"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          className="hidden h-[40rem] w-full bg-[#0E1A2E] md:block lg:h-[44rem]"
-        />
+        {demo ? (
+          <>
+            <iframe
+              title={`Site en direct de ${title}`}
+              src={url}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              className="block h-[40rem] w-full bg-[#0E1A2E] lg:h-[44rem]"
+            />
+            <div className="flex justify-center border-t border-white/10 py-3">
+              <button type="button" onClick={() => setDemo(false)} className="link-light text-sm text-white/70">
+                Le site ne s&apos;affiche pas ? Revenir à la capture
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="relative">
+            <img src={preview} alt={`Page d'accueil de ${title}`} width={1440} height={900} loading="lazy" className="block w-full" />
+            <div className="flex flex-wrap justify-center gap-3 p-4 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-[#0E1A2E] md:to-transparent md:pb-8 md:pt-24">
+              <button type="button" onClick={() => setDemo(true)} className="btn press hidden bg-white text-night md:inline-flex">
+                Lancer la démo
+              </button>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="btn press w-full justify-center border border-white/25 text-white hover:border-white/50 md:w-auto">
+                Ouvrir le site
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
