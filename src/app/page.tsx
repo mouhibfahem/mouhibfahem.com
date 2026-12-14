@@ -183,9 +183,8 @@ export default function Home() {
               </h1>
               <p className="enter mt-8 max-w-xl text-xl leading-relaxed text-white/80" style={{ animationDelay: '120ms' }}>
                 Élève ingénieur en dernière année de génie informatique à l&apos;École Nationale d&apos;Ingénieurs de
-                Carthage, j&apos;y suis délégué général des 800 étudiants. J&apos;ai créé EniGov pour suivre leurs
-                réclamations, et Scoutini pour aider les jeunes footballeurs tunisiens à se faire repérer. Je les ai
-                conçues et déployées de bout en bout, et elles sont en ligne aujourd&apos;hui.
+                Carthage, j&apos;y suis délégué général des 800 étudiants. Porteur d&apos;EniGov et fondateur de
+                Scoutini, je conçois et déploie des applications web de bout en bout.
               </p>
               <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
                 <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">
