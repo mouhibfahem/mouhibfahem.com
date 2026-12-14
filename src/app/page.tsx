@@ -118,7 +118,7 @@ const facts = [
   { value: '800', label: 'élèves ingénieurs représentés' },
   { value: '2', label: 'plateformes en production' },
   { value: '10', label: 'certifications vérifiables' },
-  { value: '19/20', label: 'note de stage chez Clickovate' },
+  { value: '2', label: 'stages en entreprise' },
 ];
 
 const orgs = [
@@ -264,7 +264,7 @@ export default function Home() {
               Deux plateformes que j&apos;ai construites, en ligne aujourd&apos;hui.
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
-              Ce ne sont pas des captures : les sites tournent ici en direct. Faites défiler, cliquez, explorez.
+              Lancez la démo pour utiliser les vrais sites, en direct, sans quitter cette page.
             </p>
           </div>
         {live.map((p) => (
@@ -431,6 +431,11 @@ export default function Home() {
                       {e.role}, {e.organization}
                     </p>
                     <p className="mt-2 leading-relaxed text-white/80">{e.bullets[0]}</p>
+                    {e.score && (
+                      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1 text-sm text-emerald-300">
+                        <span className="font-semibold">{e.score.replace(/\s/g, '')}</span> note de stage, avec les félicitations de l&apos;entreprise
+                      </p>
+                    )}
                   </div>
                 ))}
             </div>
