@@ -15,6 +15,10 @@ export default function StatusBar() {
           <span><span className="text-emerald-400">●</span> scoutini.com</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          {/* Scores Lighthouse mesurés le 13/12/2026 (ordinateur ; mobile : perf 93, accessibilité 96) */}
+          <span title="Lighthouse, version ordinateur : performance, accessibilité, bonnes pratiques, SEO">
+            Lighthouse <span className="text-emerald-400">100 · 97 · 100 · 100</span>
+          </span>
           <span>Next.js · Tailwind</span>
           <span>UTF-8</span>
           <span>fr-TN</span>
