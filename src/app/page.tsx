@@ -119,7 +119,6 @@ const orgs = [
   { name: 'Tunisie Telecom', note: 'Stage réseau' },
 ];
 
-const roles = ['Délégué général des étudiants', "Porteur d'EniGov", 'Fondateur de Scoutini'];
 
 function SectionTitle({ title, intro }: { title: string; intro?: string }) {
   return (
@@ -194,16 +193,6 @@ export default function Home() {
                   Voir mes plateformes
                 </a>
               </div>
-              <ul className="enter mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-white/70" style={{ animationDelay: '240ms' }}>
-                {roles.map((r) => (
-                  <li key={r} className="flex items-center gap-2.5">
-                    <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 fill-sky">
-                      <path d="M6.5 11.2 3.3 8l-1 1 4.2 4.2 7.2-7.2-1-1z" />
-                    </svg>
-                    {r}
-                  </li>
-                ))}
-              </ul>
             </div>
             <div className="enter relative mx-auto mb-10 w-full max-w-[24rem] self-center lg:ml-auto xl:my-12" style={{ animationDelay: '100ms' }}>
               <figure className="relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgba(74,124,255,0.55)]">
