@@ -182,9 +182,10 @@ export default function Home() {
                 Fahem
               </h1>
               <p className="enter mt-8 max-w-xl text-xl leading-relaxed text-white/80" style={{ animationDelay: '120ms' }}>
-                Je conçois et déploie des applications web complètes, de l&apos;interface à la base de données.
-                Délégué général de 800 étudiants, j&apos;ai créé EniGov pour qu&apos;ils suivent leurs réclamations.
-                Avec Scoutini, j&apos;aide les jeunes footballeurs tunisiens à se faire repérer.
+                Élève ingénieur en dernière année de génie informatique à l&apos;ENICarthage et délégué général de
+                800 étudiants. J&apos;ai créé EniGov pour qu&apos;ils suivent leurs réclamations, et Scoutini pour aider
+                les jeunes footballeurs tunisiens à se faire repérer. Je conçois et déploie mes applications de bout
+                en bout, de l&apos;interface à la base de données.
               </p>
               <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
                 <a href={personalData.cvPath} className="btn bg-white text-night hover:bg-white/90">
