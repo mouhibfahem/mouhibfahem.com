@@ -69,7 +69,7 @@ export default function HeroTerminal() {
 
   return (
     <div
-      className="w-[19.5rem] overflow-hidden rounded-xl border border-white/10 bg-[#0B1424]/95 font-mono text-[13px] shadow-showcase backdrop-blur"
+      className="w-[min(19.5rem,calc(100vw-2.5rem))] overflow-hidden rounded-xl border border-white/10 bg-[#0B1424]/95 font-mono text-[13px] shadow-showcase backdrop-blur"
       onClick={() => input.current?.focus()}
     >
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden>
@@ -78,7 +78,7 @@ export default function HeroTerminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]/80" />
         <span className="ml-2 text-xs text-white/40">mouhib@enicarthage: ~</span>
       </div>
-      <div ref={body} className="h-[13.5rem] space-y-1.5 overflow-y-auto p-4" aria-live="polite">
+      <div ref={body} className="h-44 space-y-1.5 xl:h-[13.5rem] overflow-y-auto p-4" aria-live="polite">
         {lines.map((l, i) => (
           <p key={i} className="type-line break-words">
             {l.kind === 'cmd' && <span className="text-sky">~ $ </span>}
@@ -108,6 +108,22 @@ export default function HeroTerminal() {
             />
           </form>
         )}
+      </div>
+      {/* Sur écran tactile, des commandes à toucher plutôt qu'à taper */}
+      <div className="flex flex-wrap gap-1.5 border-t border-white/10 px-3 py-2.5 xl:hidden">
+        {['whoami', 'cv', 'enigov', 'scoutini', 'contact'].map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              run(c);
+            }}
+            className="press rounded-md border border-white/15 px-2.5 py-1.5 text-xs text-white/80 active:bg-white/10"
+          >
+            {c}
+          </button>
+        ))}
       </div>
     </div>
   );

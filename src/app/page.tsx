@@ -222,7 +222,7 @@ export default function Home() {
                   Ben Guerdane, Tunis
                 </figcaption>
               </figure>
-              <div className="enter relative z-30 -mt-12 -ml-24 hidden xl:block" style={{ animationDelay: '400ms' }}>
+              <div className="enter relative z-30 -mt-24 flex justify-center xl:-ml-24 xl:-mt-12 xl:block" style={{ animationDelay: '400ms' }}>
                 <HeroTerminal />
               </div>
             </div>
