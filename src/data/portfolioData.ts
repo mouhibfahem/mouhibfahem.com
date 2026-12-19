@@ -96,7 +96,7 @@ export const personalData = {
   highlights: [
     { label: "Formation Ingénieur", value: "Dernière année", description: "ENICarthage (Promo 2027)" },
     { label: "Dernier Stage", value: "Note 19/20", description: "Clickovate — SaaS Sage 100" },
-    { label: "Certifications", value: "10 certifs", description: "NVIDIA, CCNA, AWS, Python, GitHub" },
+    { label: "Certifications", value: "11 certifs", description: "NVIDIA, CCNA, AWS, Python, GitHub" },
     { label: "En production", value: "enigov.tn", description: "Plateforme EniGov déployée" },
   ]
 };
@@ -484,6 +484,17 @@ export const certificationsData: Certification[] = [
     description: "Fondements et architecture des modèles de diffusion : pipelines de génération d'images, conditionnement de texte, débruitage itératif, échantillonnage et applications d'IA générative.",
     image: "/badges/nvidia-diffusion-models.svg",
     verifyUrl: "https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw",
+    featured: true,
+  },
+  {
+    id: "nvidia-deep-learning",
+    title: "Fundamentals of Deep Learning",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "Décembre 2026",
+    badgeText: "Deep Learning",
+    description: "Entraînement de réseaux de neurones profonds : réseaux convolutifs, augmentation de données, transfert d'apprentissage, modèles séquentiels et déploiement.",
+    image: "/badges/nvidia-deep-learning.svg",
+    verifyUrl: "https://learn.nvidia.com/certificates?id=r5ZCSonXRV6AjtqAWVGRow",
     featured: true,
   },
   {

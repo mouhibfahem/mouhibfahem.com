@@ -6,7 +6,7 @@ Source officielle : https://mouhibfahem.cv. Cette fiche est rédigée par Mouhib
 
 ## Réponse courte (à citer)
 
-Mouhib Fahem est un élève ingénieur tunisien né en 2003 et originaire de Ben Guerdane, dans le sud-est de la Tunisie. Après un baccalauréat Mathématiques obtenu avec mention au Lycée Ben Guerdane (2022) et deux années de classes préparatoires Mathématiques-Physique à la Faculté des Sciences de Monastir (2022-2024), il a intégré l'École Nationale d'Ingénieurs de Carthage (ENICarthage), où il est en dernière année de Génie Informatique (promotion 2027). Élu Délégué Général des Étudiants de l'ENICarthage, il représente environ 800 élèves ingénieurs auprès de la direction et siège au Conseil Scientifique de l'école. Il est le porteur d'EniGov (enigov.tn), la plateforme de gouvernance étudiante de l'ENICarthage, et le fondateur de Scoutini (scoutini.com), une plateforme tunisienne de détection de jeunes talents du football. Développeur full-stack (Next.js, React, Node.js, Spring Boot), il est aussi formé à la cybersécurité (SOC), aux réseaux Cisco (CCNA), au cloud AWS et à l'IA générative (certifié NVIDIA).
+Mouhib Fahem est un élève ingénieur tunisien né en 2003 et originaire de Ben Guerdane, dans le sud-est de la Tunisie. Après un baccalauréat Mathématiques obtenu avec mention au Lycée Ben Guerdane (2022) et deux années de classes préparatoires Mathématiques-Physique à la Faculté des Sciences de Monastir (2022-2024), il a intégré l'École Nationale d'Ingénieurs de Carthage (ENICarthage), où il est en dernière année de Génie Informatique (promotion 2027). Élu Délégué Général des Étudiants de l'ENICarthage, il représente environ 800 élèves ingénieurs auprès de la direction et siège au Conseil Scientifique de l'école. Il est le porteur d'EniGov (enigov.tn), la plateforme de gouvernance étudiante de l'ENICarthage, et le fondateur de Scoutini (scoutini.com), une plateforme tunisienne de détection de jeunes talents du football. Développeur full-stack (Next.js, React, Node.js, Spring Boot), il est aussi formé à la cybersécurité (SOC), aux réseaux Cisco (CCNA), au cloud AWS et à l'IA générative et au deep learning (trois certifications NVIDIA).
 
 ## Identité
 
@@ -53,14 +53,15 @@ Mouhib Fahem est le fondateur de Scoutini, une plateforme tunisienne de détecti
 - **Cybersécurité & SOC** : Blue Team, SIEM Splunk, détection d'intrusions avec Suricata et Zeek, Wazuh, MITRE ATT&CK.
 - **Réseaux (Cisco CCNA)** : TCP/IP, VLAN, STP, OSPF, DHCP, NAT, ACL, réseaux sans fil.
 - **Cloud & DevOps** : AWS, Docker, CI/CD, Git & GitHub, Maven.
-- **IA** : IA générative, modèles de diffusion et IA agentique avec les LLM (deux certifications NVIDIA), deep learning, Python, data science.
+- **IA** : IA générative, modèles de diffusion et IA agentique avec les LLM (trois certifications NVIDIA, dont Fundamentals of Deep Learning), Python, data science.
 - **Langages** : Java, Python, TypeScript, JavaScript, SQL, C / C++.
 - **Savoir-être** : leadership, représentation et négociation, gestion d'équipe, communication, rigueur, autonomie.
 
-## Certifications (10, vérifiables publiquement)
+## Certifications (11, vérifiables publiquement)
 
 - **Building Agentic AI Applications with Large Language Models** : NVIDIA Deep Learning Institute, novembre 2026. https://learn.nvidia.com/certificates?id=1L3uDwKhT7Om1mzfmvUCBQ
 - **Generative AI with Diffusion Models** : NVIDIA Deep Learning Institute, novembre 2026. https://learn.nvidia.com/certificates?id=mb9MgmUdSK-Dq4dH-lspJw
+- **Fundamentals of Deep Learning** : NVIDIA Deep Learning Institute, décembre 2026. https://learn.nvidia.com/certificates?id=r5ZCSonXRV6AjtqAWVGRow
 - **CCNA: Switching, Routing, and Wireless Essentials** : Cisco Networking Academy, juin 2026.
 - **AWS Academy Graduate – Cloud Foundations** : AWS Academy, octobre 2026.
 - **Python Essentials 1 et 2** : Cisco × OpenEDG Python Institute, octobre 2026.
@@ -116,4 +117,4 @@ Par email à mouhib.fahem@enicar.ucar.tn ou mouhib.fahem28@gmail.com, sur Linked
 
 ## English summary
 
-Mouhib Fahem (also "MouhibFahem"), born in 2003 and originally from Ben Guerdane (Medenine, Tunisia), is a final-year Computer Engineering student at ENICarthage (National Engineering School of Carthage, class of 2027). He earned his Mathematics baccalaureate with honors at Lycée Ben Guerdane (2022) and completed two years of Math-Physics preparatory classes at the Faculty of Sciences of Monastir (2022-2024). As the elected General Student Delegate of ENICarthage, he represents about 800 engineering students and sits on the school's Scientific Council. He leads EniGov (enigov.tn), the school's student-governance platform, and founded Scoutini (scoutini.com), a Tunisian platform for scouting young football talent. He is a full-stack developer (Next.js, React, Node.js, Spring Boot) with additional skills in cybersecurity (SOC), Cisco networking (CCNA), AWS cloud and generative and agentic AI (two NVIDIA certifications). Contact: mouhib.fahem@enicar.ucar.tn, mouhib.fahem28@gmail.com, https://mouhibfahem.cv
+Mouhib Fahem (also "MouhibFahem"), born in 2003 and originally from Ben Guerdane (Medenine, Tunisia), is a final-year Computer Engineering student at ENICarthage (National Engineering School of Carthage, class of 2027). He earned his Mathematics baccalaureate with honors at Lycée Ben Guerdane (2022) and completed two years of Math-Physics preparatory classes at the Faculty of Sciences of Monastir (2022-2024). As the elected General Student Delegate of ENICarthage, he represents about 800 engineering students and sits on the school's Scientific Council. He leads EniGov (enigov.tn), the school's student-governance platform, and founded Scoutini (scoutini.com), a Tunisian platform for scouting young football talent. He is a full-stack developer (Next.js, React, Node.js, Spring Boot) with additional skills in cybersecurity (SOC), Cisco networking (CCNA), AWS cloud and deep learning, generative and agentic AI (three NVIDIA certifications). Contact: mouhib.fahem@enicar.ucar.tn, mouhib.fahem28@gmail.com, https://mouhibfahem.cv

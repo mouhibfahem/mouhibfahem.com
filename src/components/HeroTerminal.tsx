@@ -25,7 +25,7 @@ const commands: Record<string, () => string | null> = {
   enigov: () => (go('enigov'), '→ EniGov, en direct'),
   scoutini: () => (go('scoutini'), '→ Scoutini, en direct'),
   parcours: () => (go('parcours'), '→ De Ben Guerdane à Tunis'),
-  certifs: () => (go('certifications'), '→ 10 certifications vérifiables'),
+  certifs: () => (go('certifications'), '→ 11 certifications vérifiables'),
   cv: () => (open(personalData.cvPath), 'Ouverture du CV…'),
   contact: () => (go('contact'), personalData.email),
   github: () => (open(personalData.github), 'Ouverture de GitHub…'),

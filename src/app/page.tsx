@@ -102,6 +102,7 @@ const skillUses: Record<string, string[]> = Object.fromEntries(
 const certOrder = [
   'nvidia-agentic-ai',
   'nvidia-diffusion-models',
+  'nvidia-deep-learning',
   'ccna',
   'aws-cloud-foundations',
   'intro-cybersecurity',
@@ -117,13 +118,13 @@ const [topCerts, moreCerts] = [certs.slice(0, 4), certs.slice(4)];
 const facts = [
   { value: '800', label: 'élèves ingénieurs représentés' },
   { value: '2', label: 'plateformes en production' },
-  { value: '10', label: 'certifications vérifiables' },
+  { value: '11', label: 'certifications vérifiables' },
   { value: '2', label: 'stages en entreprise' },
 ];
 
 const orgs = [
   { name: 'ENICarthage', note: "École d'ingénieurs" },
-  { name: 'NVIDIA', note: '2 certificats DLI' },
+  { name: 'NVIDIA', note: '3 certificats DLI' },
   { name: 'Cisco', note: 'CCNA et 5 badges' },
   { name: 'AWS', note: 'Cloud Foundations' },
   { name: 'Clickovate', note: 'Stage, noté 19/20' },
