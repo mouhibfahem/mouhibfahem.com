@@ -19,6 +19,7 @@ import {
   skillCategories,
   certificationsData,
   languagesData,
+  varResults,
 } from '@/data/portfolioData';
 
 const project = (id: string) => projectsData.find((p) => p.id === id)!;
@@ -84,6 +85,23 @@ const work = [
   },
 ];
 
+const varFacts = [
+  {
+    title: 'Vérifier les explications',
+    text: "Quand on cache les 20 % de l'image que Grad-CAM désigne, la confiance sur le type de faute chute de 21 points, contre 13 avec le même cache déplacé ailleurs. En moyenne, la carte montre bien ce qui compte pour lui.",
+  },
+  {
+    title: 'Les cartons rouges manquent',
+    text: "27 rouges seulement pour l'entraînement, et aucun des 5 du test n'est retrouvé. Nous avons cherché 34 rouges de plus dans de vrais matchs : le gain n'est pas encore démontré.",
+  },
+  {
+    title: 'La saison actuelle est plus dure',
+    text: 'Sur 15 actions de 2025/26, le type est juste 5 fois sur 15 et la sanction 4 fois sur 13. Les vidéos d\'entraînement datent de 2014 à 2017 : c\'est notre prochain chantier.',
+  },
+];
+const fr = (n: number) => n.toFixed(2).replace('.', ',');
+const scale = (n: number) => `${(n / 0.42) * 100}%`;
+
 const route = [
   { place: 'Ben Guerdane', hash: '2f1a9c3', msg: 'bac: mathématiques, mention', when: '2022', what: 'Baccalauréat Mathématiques, avec mention', school: 'Lycée Ben Guerdane' },
   { place: 'Monastir', hash: '7be04d1', msg: 'prépa: maths-physique', when: '2022 à 2024', what: 'Classes préparatoires Mathématiques-Physique', school: 'Faculté des Sciences de Monastir' },
@@ -91,7 +109,7 @@ const route = [
 ];
 
 // Pour chaque compétence, les projets qui l'utilisent (affichés dans l'onglet projets.md).
-const allProjects = [...live, ...work].map((p) => ({ title: p.title, tags: p.tags.map((t) => t.toLowerCase()) }));
+const allProjects = [...live, { title: 'VAR explicable', tags: project('var').tags }, ...work].map((p) => ({ title: p.title, tags: p.tags.map((t) => t.toLowerCase()) }));
 const skillUses: Record<string, string[]> = Object.fromEntries(
   skillCategories
     .flatMap((c) => c.skills.map((k) => k.name))
@@ -158,6 +176,7 @@ export default function Home() {
             <a href="#enigov" className="hidden transition-colors hover:text-white sm:inline">EniGov</a>
             <a href="#scoutini" className="hidden transition-colors hover:text-white sm:inline">Scoutini</a>
             <a href="#delegue" className="hidden transition-colors hover:text-white md:inline">Délégué</a>
+            <a href="#var" className="hidden transition-colors hover:text-white lg:inline">VAR</a>
             <a href="#projets" className="hidden transition-colors hover:text-white md:inline">Projets</a>
             <a href="#parcours" className="hidden transition-colors hover:text-white lg:inline">Parcours</a>
             <PaletteButton />
@@ -366,6 +385,99 @@ export default function Home() {
                   Voir l&apos;attestation de remerciements
                 </a>
               )}
+            </div>
+          </div>
+        </section>
+
+        {/* VAR explicable */}
+        <section id="var" className="scroll-mt-16 overflow-hidden bg-abyss py-24 text-white sm:py-32">
+          <div className="wrap">
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+              <div>
+                <p className="inline-flex rounded-full bg-sky/10 px-3 py-1 text-sm font-medium text-sky">Intelligence artificielle, en cours</p>
+                <h2 className="reveal mt-5 text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">VAR explicable</h2>
+                <p className="mt-5 text-lg leading-relaxed text-white/75">
+                  Une action, plusieurs caméras, une décision à justifier. Notre système regarde tous les angles, propose
+                  le type de faute et la sanction, puis montre l&apos;endroit de l&apos;image qui l&apos;a convaincu.
+                </p>
+              </div>
+              <dl className="grid content-end gap-6 sm:grid-cols-2 lg:pb-2">
+                <div className="border-t border-white/10 pt-4">
+                  <dt className="text-sm text-white/60">Équipe</dt>
+                  <dd className="mt-1 text-white">4 élèves ingénieurs, ENICarthage</dd>
+                </div>
+                <div className="border-t border-white/10 pt-4">
+                  <dt className="text-sm text-white/60">Données</dt>
+                  <dd className="mt-1 text-white">SoccerNet-MVFoul, vidéos obtenues sous accord de confidentialité avec KAUST</dd>
+                </div>
+                <div className="border-t border-white/10 pt-4 sm:col-span-2">
+                  <dt className="text-sm text-white/60">Architecture</dt>
+                  <dd className="mt-3">
+                    <StackFlow steps={[{ layer: 'entrée', tech: '1 à 4 angles' }, { layer: 'modèle', tech: 'MViT-v2-S' }, { layer: 'sortie', tech: 'Faute + sanction' }]} />
+                  </dd>
+                </div>
+                <div className="border-t border-white/10 pt-4 sm:col-span-2">
+                  <dt className="text-sm text-white/60">Technologies</dt>
+                  <dd className="mt-3 flex flex-wrap gap-2">
+                    {project('var').tags.map((t) => (
+                      <span key={t} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-sm text-white/80 ring-1 ring-white/10">
+                        {t}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="mt-24 grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Neuf modèles, un même test</h3>
+                <p className="mt-3 max-w-xl leading-relaxed text-white/70">
+                  Score sur 251 actions jamais vues, moyenne du type et de la sanction, où chaque classe compte autant.
+                  Le meilleur est le seul à lire le mouvement.
+                </p>
+                <div className="mt-8 grid grid-cols-[6.5rem_1fr_2.5rem] gap-x-3 text-sm sm:grid-cols-[9.5rem_1fr_2.5rem]">
+                  <div className="relative col-start-2 h-11 text-xs text-white/70">
+                    <span className="absolute bottom-1 -translate-x-1/2 whitespace-nowrap text-center" style={{ left: scale(varResults.chance) }}>
+                      Hasard
+                      <br />
+                      {fr(varResults.chance)}
+                    </span>
+                    <span className="absolute bottom-1 -translate-x-1/2 whitespace-nowrap text-center" style={{ left: scale(varResults.reference) }}>
+                      VARS, publié
+                      <br />
+                      {fr(varResults.reference)}
+                    </span>
+                  </div>
+                </div>
+                <ul className="text-sm">
+                  {varResults.models.map((m, i) => (
+                    <li key={m.name} className="grid grid-cols-[6.5rem_1fr_2.5rem] items-center gap-x-3 sm:grid-cols-[9.5rem_1fr_2.5rem]">
+                      <span className={i === 0 ? 'font-semibold text-white' : 'text-white/80'}>
+                        {m.name} <span className="hidden font-normal text-white/60 sm:inline">{m.kind}</span>
+                      </span>
+                      <span aria-hidden className="relative block py-2.5">
+                        <span className={`block h-3 rounded-r ${i === 0 ? 'bg-sky' : 'bg-white/25'}`} style={{ width: scale(m.score) }} />
+                        {[varResults.chance, varResults.reference].map((r) => (
+                          <span key={r} className="absolute inset-y-0 w-px bg-white/45" style={{ left: scale(r) }} />
+                        ))}
+                      </span>
+                      <span className="text-right font-mono tabular-nums text-white/85">{fr(m.score)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Ce que les tests nous ont appris</h3>
+                <dl className="mt-6">
+                  {varFacts.map((f) => (
+                    <div key={f.title} className="border-t border-white/10 py-5">
+                      <dt className="text-lg font-semibold">{f.title}</dt>
+                      <dd className="mt-2 leading-relaxed text-white/75">{f.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
         </section>

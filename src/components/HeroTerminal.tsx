@@ -19,11 +19,12 @@ const open = (url: string) => window.open(url, '_blank', 'noopener');
 
 // Chaque commande renvoie sa réponse et, au besoin, déclenche une action.
 const commands: Record<string, () => string | null> = {
-  help: () => 'whoami  projets  enigov  scoutini  parcours  certifs  cv  contact  github  linkedin  clear   (raccourcis : ?)',
+  help: () => 'whoami  projets  enigov  scoutini  var  parcours  certifs  cv  contact  github  linkedin  clear   (raccourcis : ?)',
   whoami: () => 'Mouhib Fahem, élève ingénieur en génie informatique à l’ENICarthage',
   projets: () => (go('projets'), '→ section Projets'),
   enigov: () => (go('enigov'), '→ EniGov, en direct'),
   scoutini: () => (go('scoutini'), '→ Scoutini, en direct'),
+  var: () => (go('var'), '→ VAR explicable, vision par ordinateur'),
   parcours: () => (go('parcours'), '→ De Ben Guerdane à Tunis'),
   certifs: () => (go('certifications'), '→ 11 certifications vérifiables'),
   cv: () => (open(personalData.cvPath), 'Ouverture du CV…'),

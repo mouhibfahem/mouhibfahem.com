@@ -6,6 +6,7 @@ const sections = [
   ['enigov', 'EniGov'],
   ['scoutini', 'Scoutini'],
   ['delegue', 'Délégué'],
+  ['var', 'VAR explicable'],
   ['projets', 'Projets'],
   ['parcours', 'Parcours'],
   ['certifications', 'Certifications'],

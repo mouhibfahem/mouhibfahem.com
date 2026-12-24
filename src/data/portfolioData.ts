@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Web' | 'Mobile' | 'Cybersécurité' | 'Java/Systèmes' | 'Architecture/UML' | 'Algorithmique';
+  category: 'Web' | 'Mobile' | 'Cybersécurité' | 'Java/Systèmes' | 'Architecture/UML' | 'Algorithmique' | 'IA';
   badgeType: 'Featured' | 'Académique' | 'Production';
   year: string;
   description: string;
@@ -147,6 +147,22 @@ export const educationData: EducationItem[] = [
 ];
 
 export const projectsData: Project[] = [
+  {
+    id: "var",
+    title: "VAR explicable",
+    subtitle: "Reconnaissance de Fautes de Football par Vidéo Multi-vues",
+    category: "IA",
+    badgeType: "Académique",
+    year: "2026",
+    description: "Système de vision par ordinateur qui regarde une action de football sous plusieurs angles, propose le type de faute et la sanction, puis montre ce qui a motivé sa décision. Projet académique en cours, réalisé en équipe de 4.",
+    detailedPoints: [
+      "9 modèles comparés sur SoccerNet-MVFoul : CNN, ResNet-18 et 50, ViT, Swin, MViT, CLIP, DINOv2 et Qwen2-VL.",
+      "Meilleur modèle : MViT-v2-S, score 0,372 sur 251 actions de test (hasard 0,19 ; référence publiée VARS 0,39).",
+      "Explication des décisions par Grad-CAM, contrôlée par un test de fidélité.",
+      "Application Streamlit testée sur 15 actions réelles de la saison 2025/26."
+    ],
+    tags: ["Python", "PyTorch", "Vision par ordinateur", "Deep Learning", "Hugging Face", "Grad-CAM", "Streamlit"],
+  },
   {
     id: "sage100-web",
     title: "Plateforme SaaS Sage 100 Web",
@@ -294,6 +310,23 @@ export const projectsData: Project[] = [
   }
 ];
 
+// VAR explicable : tous les chiffres affichés. Un nouveau résultat = une ligne à changer ici.
+export const varResults = {
+  chance: 0.19,
+  reference: 0.385,
+  models: [
+    { name: "MViT-v2-S", kind: "vidéo", score: 0.372 },
+    { name: "ResNet-50", kind: "image", score: 0.323 },
+    { name: "DINOv2", kind: "gelé", score: 0.299 },
+    { name: "Swin-T", kind: "image", score: 0.271 },
+    { name: "ResNet-18", kind: "image", score: 0.267 },
+    { name: "ViT-B/16", kind: "image", score: 0.262 },
+    { name: "CLIP", kind: "gelé", score: 0.259 },
+    { name: "Qwen2-VL", kind: "QLoRA", score: 0.253 },
+    { name: "CNN maison", kind: "de zéro", score: 0.199 },
+  ],
+};
+
 export const experienceData: ExperienceItem[] = [
   {
     id: "clickovate",
@@ -386,6 +419,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "Modèles de diffusion", level: "Certifié NVIDIA" },
       { name: "IA Générative", level: "Certifié NVIDIA" },
       { name: "Deep Learning", level: "Pratique" },
+      { name: "PyTorch", level: "Pratique" },
+      { name: "Vision par ordinateur", level: "Pratique" },
       { name: "Python", level: "Certifié PE1 & PE2" },
       { name: "Data Science", level: "Certifié Cisco" }
     ]

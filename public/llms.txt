@@ -53,7 +53,7 @@ Mouhib Fahem est le fondateur de Scoutini, une plateforme tunisienne de détecti
 - **Cybersécurité & SOC** : Blue Team, SIEM Splunk, détection d'intrusions avec Suricata et Zeek, Wazuh, MITRE ATT&CK.
 - **Réseaux (Cisco CCNA)** : TCP/IP, VLAN, STP, OSPF, DHCP, NAT, ACL, réseaux sans fil.
 - **Cloud & DevOps** : AWS, Docker, CI/CD, Git & GitHub, Maven.
-- **IA** : IA générative, modèles de diffusion et IA agentique avec les LLM (trois certifications NVIDIA, dont Fundamentals of Deep Learning), Python, data science.
+- **IA** : IA générative, modèles de diffusion et IA agentique avec les LLM (trois certifications NVIDIA, dont Fundamentals of Deep Learning), vision par ordinateur avec PyTorch, Python, data science.
 - **Langages** : Java, Python, TypeScript, JavaScript, SQL, C / C++.
 - **Savoir-être** : leadership, représentation et négociation, gestion d'équipe, communication, rigueur, autonomie.
 
@@ -77,6 +77,7 @@ Tous les badges : https://www.credly.com/users/mouhib-fahem
 
 ## Autres projets
 
+- **VAR explicable (2026, en cours)** : système de vision par ordinateur qui reconnaît le type de faute et la sanction d'une action de football filmée sous plusieurs angles, puis explique sa décision (Grad-CAM). Neuf modèles comparés avec PyTorch sur le dataset de recherche SoccerNet-MVFoul, dont les vidéos ont été obtenues sous accord de confidentialité avec KAUST. Meilleur score : 0,37 avec MViT-v2-S (hasard 0,19 ; référence publiée VARS 0,39). Application Streamlit testée sur 15 actions réelles de 2025/26. Projet académique de l'ENICarthage, en équipe de 4.
 - **SOC de laboratoire (2026)** : chaîne complète de détection d'intrusions sur 6 machines virtuelles (Suricata, Zeek, Wazuh, Splunk, Grafana), attaques simulées et analysées avec MITRE ATT&CK. Projet d'équipe.
 - **Smart Healthcare (2026)** : plateforme e-santé combinant SOAP, REST, GraphQL et gRPC, conteneurisée avec Docker et déployée en ligne.
 - **BengoDelivery** : application Android de supervision de livraisons avec une API Spring Boot 3 et une base Oracle.

@@ -20,6 +20,7 @@ export default function CommandPalette() {
       { label: 'EniGov', hint: 'Section', run: () => go('enigov') },
       { label: 'Scoutini', hint: 'Section', run: () => go('scoutini') },
       { label: 'Délégué général', hint: 'Section', run: () => go('delegue') },
+      { label: 'VAR explicable', hint: 'Section', run: () => go('var') },
       { label: 'Projets', hint: 'Section', run: () => go('projets') },
       { label: 'Parcours', hint: 'Section', run: () => go('parcours') },
       { label: 'Certifications', hint: 'Section', run: () => go('certifications') },

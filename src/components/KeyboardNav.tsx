@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-const ids = ['top', 'enigov', 'scoutini', 'delegue', 'projets', 'parcours', 'certifications', 'competences', 'contact'];
+const ids = ['top', 'enigov', 'scoutini', 'delegue', 'var', 'projets', 'parcours', 'certifications', 'competences', 'contact'];
 
 const keys = [
   ['j', 'section suivante'],
