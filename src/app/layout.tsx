@@ -100,7 +100,7 @@ const structuredDataGraph = {
       '@id': 'https://mouhibfahem.cv/#website',
       'url': 'https://mouhibfahem.cv/',
       'name': 'Mouhib Fahem',
-      'alternateName': ['MouhibFahem', 'mouhibfahem.cv', 'Mouhib Fahem Portfolio'],
+      'alternateName': ['MouhibFahem', 'Mouhib Fahem Portfolio'],
       'inLanguage': 'fr-FR',
       'publisher': {
         '@id': 'https://mouhibfahem.cv/#person',
